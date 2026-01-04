@@ -30,12 +30,7 @@ function App() {
             <span>{t('title')}</span>
           </div>
           
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-gray-500">
-            <a href="#" className="text-blue-700 font-semibold">{t('convert_button')}</a>
-            <a href="#" className="hover:text-blue-900 transition-colors uppercase tracking-wider text-xs">{t('history')}</a>
-            <a href="#" className="hover:text-blue-900 transition-colors uppercase tracking-wider text-xs">{t('features')}</a>
-            <a href="#" className="hover:text-blue-900 transition-colors uppercase tracking-wider text-xs">{t('about')}</a>
-          </nav>
+       
         </div>
 
         <div className="flex items-center gap-3">
@@ -44,12 +39,13 @@ function App() {
             <select 
               id="language-select" 
               onChange={changeLanguage} 
-              value={i18n.language} 
+              value={i18n.language.startsWith('pt') ? 'pt-BR' : 'en'} 
               className="bg-transparent text-xs font-semibold text-gray-700 outline-none cursor-pointer"
             >
               <option value="pt-BR">PT</option>
               <option value="en">EN</option>
             </select>
+
           </div>
         </div>
       </header>
