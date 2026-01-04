@@ -1,47 +1,64 @@
-import express from 'express';
-import cors from 'cors';
-import dotenv from 'dotenv';
+import { Hono } from 'hono';
+import { cors } from 'hono/cors';
+import { createClient } from '@supabase/supabase-js';
 import i18next from 'i18next';
-import middleware from 'i18next-http-middleware';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import fs from 'fs';
 
-dotenv.config();
+import ptBRTranslations from './locales/pt-BR/translation.json' with { type: 'json' };
+import enTranslations from './locales/en/translation.json' with { type: 'json' };
 
-// i18n configuration
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
+import converterRoutes from './routes/converterRoutes.js';
+
+// Load environment variables for local Node.js development
+if (typeof process !== 'undefined' && process.env.NODE_ENV !== 'production') {
+  try {
+    const dotenv = await import('dotenv');
+    dotenv.config();
+  } catch (e) {
+    // dotenv might not be available in Worker environment even in dev
+  }
+}
+
+const app = new Hono();
+
+// i18n initialization
 i18next.init({
   fallbackLng: 'pt-BR',
   preload: ['pt-BR', 'en'],
   resources: {
-    'pt-BR': {
-      translation: JSON.parse(fs.readFileSync(path.join(__dirname, 'locales', 'pt-BR', 'translation.json'), 'utf8'))
-    },
-    en: {
-      translation: JSON.parse(fs.readFileSync(path.join(__dirname, 'locales', 'en', 'translation.json'), 'utf8'))
-    }
+    'pt-BR': { translation: ptBRTranslations },
+    'en': { translation: enTranslations }
   }
 });
 
-const app = express();
-const port = process.env.PORT || 3000;
-
-import converterRoutes from './routes/converterRoutes.js';
-
-app.use(cors());
-app.use(express.json());
-// i18next middleware to handle language detection via Accept-Language header
-app.use(middleware.handle(i18next));
-
-app.use('/api', converterRoutes);
-
-app.get('/', (req, res) => {
-  res.send('PDF Bank Statement Converter API');
+app.use('*', cors());
+app.use('*', async (c, next) => {
+  const lang = c.req.header('accept-language')?.split(',')[0] || 'pt-BR';
+  c.set('t', (key, options) => i18next.t(key, { ...options, lng: lang }));
+  
+  const supabaseUrl = c.env?.SUPABASE_URL || (typeof process !== 'undefined' ? process.env.SUPABASE_URL : undefined);
+  const supabaseKey = c.env?.SUPABASE_KEY || (typeof process !== 'undefined' ? process.env.SUPABASE_KEY : undefined);
+  
+  if (supabaseUrl && supabaseKey) {
+    c.set('supabase', createClient(supabaseUrl, supabaseKey));
+  }
+  
+  return await next();
 });
 
-app.listen(port, () => {
-  console.log(`Server running on port ${port}`);
+app.get('/', (c) => c.text('PDF Bank Statement Converter API'));
+
+app.onError((err, c) => {
+  console.error('Hono Error:', err);
+  return c.json({ error: 'Internal Server Error', message: err.message }, 500);
 });
+
+app.route('/api', converterRoutes);
+
+export default app;
+
+
+
+
+
+

@@ -1,3 +1,13 @@
 {
-    "compatibility_date":"2026-01-03"
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ia-doc-converter-client",
+  "main": "src/index.worker.ts",
+  "compatibility_date": "2026-01-03",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
 }
