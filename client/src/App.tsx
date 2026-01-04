@@ -80,7 +80,8 @@ function App() {
               </div>
 
               {lastResult.transactions && lastResult.transactions.length > 0 && (
-                <div className="overflow-hidden border border-gray-100 rounded-xl shadow-sm">
+                <div className="overflow-hidden border border-gray-100 rounded-xl shadow-sm overflow-y-auto max-h-[400px]">
+                  <div className="overflow-x-auto">
                   <table className="min-w-full divide-y divide-gray-200">
                     <thead className="bg-gray-50">
                       <tr>
@@ -104,12 +105,13 @@ function App() {
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 </div>
               )}
             </div>
           )}
         </div>
-        <div id="footer" className='flex justify-center gap-4 mt-10 items-center h-16 text-gray-500 flex-col w-xl'>
+        <div id="footer" className='flex justify-center gap-4 mt-10 items-center h-16 text-gray-500 flex-col w-100'>
           <div id="text-seo" className='text-sm text-center'>
             {t('footer_text')}
           </div>
