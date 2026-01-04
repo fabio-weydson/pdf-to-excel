@@ -1,15 +1,22 @@
-import fs from 'fs';
-import { createRequire } from 'module';
-const require = createRequire(import.meta.url);
-const pdf = require('pdf-parse');
+import { extractText } from 'unpdf';
+
 
 /**
  * Extract raw text from a PDF buffer.
  */
-export const extractTextFromPdf = async (buffer) => {
+export const extractTextFromPdf = async (data) => {
   try {
-    const data = await pdf(buffer);
-    return data.text;
+    const pdfData = data instanceof Uint8Array ? data : new Uint8Array(data);
+    const result = await extractText(pdfData);
+    
+    // unpdf might return an object with a text property that could be a string or an array
+    if (result && typeof result.text === 'string') {
+      return result.text;
+    } else if (result && Array.isArray(result.text)) {
+      return result.text.join('\n');
+    }
+    
+    return '';
   } catch (error) {
     console.error('Error extracting text from PDF. details:', error);
     if (error.stack) console.error(error.stack);
@@ -19,12 +26,15 @@ export const extractTextFromPdf = async (buffer) => {
 
 /**
  * Parse the extracted PDF text into an array of transaction objects.
- * Handles lines where the amount may be on a separate line from the description.
- * Attempts to associate a date (numeric or textual) with each transaction.
  */
 export const parseBankStatementStr = (text) => {
+  if (typeof text !== 'string') {
+    console.error('parseBankStatementStr: Expected string, got', typeof text);
+    return [];
+  }
   console.log('--- Parsing PDF Text (first 500 chars) ---');
   console.log(text.slice(0, 500));
+
   console.log('--- End of snippet ---');
 
   const transactions = [];

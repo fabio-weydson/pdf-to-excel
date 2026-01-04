@@ -1,8 +1,11 @@
-import express from 'express';
-import { convertFile } from '../controllers/converterController.js';
+import { Hono } from 'hono';
+import { convertFile, proxyDownload } from '../controllers/converterController.js';
 
-const router = express.Router();
+const router = new Hono();
 
 router.post('/convert', convertFile);
+router.get('/download', proxyDownload);
 
 export default router;
+
+
