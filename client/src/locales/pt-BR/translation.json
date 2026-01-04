@@ -1,6 +1,7 @@
 {
   "title": "Conversor de Extrato Bancário",
-  "description": "Carregue seus PDFs de extratos bancários e converta-os para Excel, CSV ou Texto instantaneamente.",
+  "meta_title": "Conversor de Extrato Bancário PDF para Excel, CSV ou Texto",
+  "description": "Carregue seus PDFs de extratos bancários e converta-os para Excel, CSV ou Texto instantaneamente. Analise seus gastos com o poder da IA (em breve).",
   "upload_label": "Carregar Extrato Bancário (PDF)",
   "output_format_label": "Formato de Saída",
   "convert_button": "Converter",
@@ -27,5 +28,6 @@
   "table_amount": "Valor",
   "converter": "Conversor",
   "about": "Sobre",
-  "features": "Funcionalidades"
+  "features": "Funcionalidades",
+  "footer_text": "Converta extratos bancários PDF para Excel, CSV ou Texto com rapidez e precisão. O melhor conversor online para organizar suas finanças, exportar dados para planilhas e analisar gastos com Inteligência Artificial (em breve)."
 }

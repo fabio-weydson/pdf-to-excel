@@ -1,5 +1,6 @@
 {
   "title": "Bank Statement Converter",
+  "meta_title": "Bank Statement Converter PDF to Excel, CSV or Text",
   "description": "Upload your PDF bank statements and convert them to Excel, CSV, or Text instantly.",
   "upload_label": "Upload Bank Statement (PDF)",
   "output_format_label": "Output Format",
@@ -27,5 +28,6 @@
   "table_amount": "Amount",
   "converter": "Conversor",
   "about": "Sobre",
-  "features": "Funcionalidades"
+  "features": "Funcionalidades",
+  "footer_text": "Convert PDF bank statements to Excel, CSV, or Text instantly. The best online converter for organizing your finances, exporting data to spreadsheets, and analyzing expenses with Artificial Intelligence (coming soon)."
 }

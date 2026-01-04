@@ -1,10 +1,10 @@
 {
-  "conversion_success": "Conversion successful",
-  "missing_params": "Missing filePath or format",
-  "download_error": "Failed to download file",
-  "upload_error": "Failed to upload converted file",
-  "url_error": "Failed to generate download URL",
-  "no_transactions": "No transactions found or unauthorized format",
-  "invalid_format": "Invalid format",
-  "internal_error": "Internal server error"
+  "conversion_success": "Conversão bem-sucedida",
+  "missing_params": "Arquivo ou formato ausente",
+  "download_error": "Falha ao baixar o arquivo",
+  "upload_error": "Falha ao enviar o arquivo convertido",
+  "url_error": "Falha ao gerar URL de download",
+  "no_transactions": "Nenhuma transação encontrada ou formato não autorizado",
+  "invalid_format": "Formato inválido",
+  "internal_error": "Erro interno do servidor"
 }

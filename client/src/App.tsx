@@ -16,6 +16,9 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col">
+      <title>{t('meta_title')}</title>
+      <meta name="description" content={t('description')} />
+      <meta name="keywords" content="IA Doc Converter, PDF to CSV, PDF to Excel, PDF to JSON, PDF to Text, PDF to XML, PDF to YAML, PDF to JSON Lines, PDF to JSON Lines, PDF to JSON Lines, PDF to JSON Lines" />
       {/* Horizontal Navbar */}
       <header className="w-full bg-white shadow-sm px-6 py-3 flex items-center justify-between sticky top-0 z-50">
         <div className="flex items-center gap-8">
@@ -109,6 +112,12 @@ function App() {
               )}
             </div>
           )}
+        </div>
+        <div id="footer" className='flex justify-center gap-4 mt-10 items-center h-16 text-gray-500 flex-col w-xl'>
+          <div id="text-seo" className='text-sm text-center'>
+            {t('footer_text')}
+          </div>
+          <div className='text-xs mt-2'>© {new Date().getFullYear()} IA Doc Converter. Todos os direitos reservados.</div>
         </div>
       </main>
     </div>
