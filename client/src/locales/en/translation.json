@@ -29,5 +29,77 @@
   "converter": "Conversor",
   "about": "Sobre",
   "features": "Funcionalidades",
-  "footer_text": "Convert PDF bank statements to Excel, CSV, or Text instantly. The best online converter for organizing your finances, exporting data to spreadsheets, and analyzing expenses with Artificial Intelligence (coming soon)."
+  "footer_text": "Convert PDF bank statements to Excel, CSV, or Text instantly. The best online converter for organizing your finances, exporting data to spreadsheets, and analyzing expenses with Artificial Intelligence (coming soon).",
+  "seo": {
+    "default": {
+      "title": "Bank Statement PDF to Excel Converter",
+      "description": "Upload your bank statement PDFs and convert them to Excel, CSV, or Text instantly.",
+      "keywords": "Bank Statement Converter, PDF to Excel, PDF to CSV, Finance Tools"
+    },
+    "pdf_to_csv": {
+      "title": "Convert PDF to CSV Online - Free & Fast",
+      "description": "Easily convert your PDF files to CSV format. Perfect for importing data into spreadsheets and banking systems.",
+      "keywords": "PDF to CSV, convert PDF, CSV online, extract PDF data"
+    },
+    "pdf_to_excel": {
+      "title": "Convert PDF to Excel (XLSX) Online",
+      "description": "Transform your PDF documents into editable Excel spreadsheets (.xlsx) in seconds. Keep your data formatting intact.",
+      "keywords": "PDF to Excel, PDF to XLSX, convert PDF to spreadsheet, extract PDF to Excel"
+    },
+    "extrato_para_csv": {
+      "title": "Bank Statement PDF to CSV Converter",
+      "description": "Extract transactions from your bank statement PDF and save as CSV. Compatible with most banks and finance software.",
+      "keywords": "Statement to CSV, Bank PDF to CSV, extract transactions, finance CSV"
+    },
+    "extrato_para_excel": {
+      "title": "Bank Statement PDF to Excel Converter",
+      "description": "Convert bank statements to Excel spreadsheets. Organize your personal or business finances with ease.",
+      "keywords": "Statement to Excel, Bank PDF to Excel, finance spreadsheet, organize expenses"
+    },
+    "analisador_de_gastos": {
+      "title": "AI Spending Analyzer - Coming Soon",
+      "description": "Analyze your spending with AI directly from your credit card bill or bank statement. Accurate insights into your financial life.",
+      "keywords": "Spending analysis, financial AI, artificial intelligence finance, track spending"
+    },
+    "fatura_para_csv": {
+      "title": "Convert Credit Card Statement PDF to CSV",
+      "description": "Quickly and securely convert your credit card statement PDF to CSV. Organize your expenses in spreadsheets easily.",
+      "keywords": "Statement to CSV, PDF statement, credit statement to CSV, expense tracking"
+    },
+    "fatura_para_excel": {
+      "title": "Convert Credit Card Statement PDF to Excel",
+      "description": "Transform credit card statements into Excel spreadsheets (.xlsx). Perfect for personal or business financial control.",
+      "keywords": "Statement to Excel, statement PDF to XLSX, extract bill data, credit card spreadsheet"
+    },
+    "fatura_para_txt": {
+      "title": "Convert Credit Card Statement PDF to Text (TXT)",
+      "description": "Convert PDF credit card bills into simple text files. Fast, free, and completely secure.",
+      "keywords": "Statement to TXT, extract bill text, PDF to plain text, bill converter"
+    }
+  },
+  "nav": {
+    "pdf_to_csv": "PDF to CSV",
+    "pdf_to_excel": "PDF to Excel",
+    "extrato_para_csv": "Bank Statement to CSV",
+    "extrato_para_excel": "Bank Statement to Excel",
+    "analisador_de_gastos": "AI Analyzer",
+    "fatura_para_csv": "Credit Card Statement to CSV",
+    "fatura_para_excel": "Credit Card Statement to Excel",
+    "fatura_para_txt": "Credit Card Statement to TXT"
+  },
+  "coming_soon": {
+    "analyzer_title": "Analyze your spending with AI directly from your credit card bill or bank statement",
+    "analyzer_description": "We are working on a powerful tool that will use Artificial Intelligence to categorize your spending, identify consumption patterns, and suggest real savings. Soon you'll be able to upload your files and receive a complete report.",
+    "soon_badge": "soon"
+  },
+  "cookie_banner": {
+    "message": "We use cookies and process data in accordance with privacy regulations to improve your experience. By continuing, you agree to our",
+    "policy_link": "Privacy and Data Policy",
+    "accept": "Accept all"
+  },
+  "privacy_policy": {
+    "title": "Privacy and Data Protection Policy",
+    "content": "Your privacy is important to us. This policy describes how we handle your data:\n\n1. No bank statement data is stored on our servers after processing.\n2. We use cookies only for traffic analysis and service improvements.\n3. Your documents are processed securely and discarded immediately.\n4. Your data won't be shared with third parties or used for AI training.",
+    "contact": "Get in touch if you have any questions or concerns regarding your data or this policy: info@meugasto.app.br"
+  }
 }

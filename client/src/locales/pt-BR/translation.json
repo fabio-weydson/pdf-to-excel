@@ -29,5 +29,77 @@
   "converter": "Conversor",
   "about": "Sobre",
   "features": "Funcionalidades",
-  "footer_text": "Converta extratos bancários PDF para Excel, CSV ou Texto com rapidez e precisão. O melhor conversor online para organizar suas finanças, exportar dados para planilhas e analisar gastos com Inteligência Artificial (em breve)."
+  "footer_text": "Converta extratos bancários PDF para Excel, CSV ou Texto com rapidez e precisão. O melhor conversor online para organizar suas finanças, exportar dados para planilhas e analisar gastos com Inteligência Artificial (em breve).",
+  "seo": {
+    "default": {
+      "title": "Conversor de Extrato Bancário PDF para Excel",
+      "description": "Carregue seus PDFs de extratos bancários e converta-os para Excel, CSV ou Texto instantaneamente.",
+      "keywords": "Conversor de Extrato, PDF para Excel, PDF para CSV, Extrato Bancário"
+    },
+    "pdf_to_csv": {
+      "title": "Converter PDF para CSV Online - Grátis e Rápido",
+      "description": "Converta seus arquivos PDF para o formato CSV de forma simples e rápida. Ideal para importar dados em planilhas e sistemas bancários.",
+      "keywords": "PDF para CSV, converter PDF, CSV online, extrair dados PDF"
+    },
+    "pdf_to_excel": {
+      "title": "Converter PDF para Excel (XLSX) Online",
+      "description": "Transforme seus documentos PDF em planilhas Excel editáveis (.xlsx) em segundos. Mantenha a formatação dos dados intacta.",
+      "keywords": "PDF para Excel, PDF para XLSX, converter PDF para planilha, extrair PDF para Excel"
+    },
+    "extrato_para_csv": {
+      "title": "Converter Extrato Bancário PDF para CSV",
+      "description": "Extraia as transações do seu extrato bancário em PDF e salve em CSV. Compatível com a maioria dos bancos e softwares financeiros.",
+      "keywords": "Extrato para CSV, Extrato PDF, separar transações, bancário para CSV"
+    },
+    "extrato_para_excel": {
+      "title": "Converter Extrato Bancário PDF para Excel",
+      "description": "Converta extratos de bancos brasileiros para planilhas Excel. Organize suas finanças pessoais ou empresariais com facilidade.",
+      "keywords": "Extrato para Excel, Extrato Bancário Excel, organizar finanças, PDF para planilha financeira"
+    },
+    "analisador_de_gastos": {
+      "title": "Analisador de Gastos com IA - Em Breve",
+      "description": "Analise seus gastos com IA diretamente da fatura do seu cartão ou extrato bancário. Insight precisos sobre sua vida financeira.",
+      "keywords": "Analise de gastos, IA financeira, inteligência artificial finanças, controlar gastos"
+    },
+    "fatura_para_csv": {
+      "title": "Converter Fatura de Cartão PDF para CSV",
+      "description": "Converta seu PDF de fatura de cartão de crédito para CSV de forma rápida e segura. Organize seus gastos em planilhas.",
+      "keywords": "Fatura para CSV, PDF fatura, crédito para CSV, organizar cartão"
+    },
+    "fatura_para_excel": {
+      "title": "Converter Fatura de Cartão PDF para Excel",
+      "description": "Transforme faturas de cartão de crédito em planilhas Excel (.xlsx). Ideal para controle financeiro pessoal ou empresarial.",
+      "keywords": "Fatura para Excel, fatura PDF para XLSX, extrair dados fatura, planilha cartão"
+    },
+    "fatura_para_txt": {
+      "title": "Converter Fatura de Cartão PDF para Texto (TXT)",
+      "description": "Converta faturas de cartão PDF em arquivos de texto simples. Rápido, gratuito e totalmente seguro.",
+      "keywords": "Fatura para TXT, extrair texto fatura, PDF para texto, conversor fatura"
+    }
+  },
+  "nav": {
+    "pdf_to_csv": "PDF para CSV",
+    "pdf_to_excel": "PDF para Excel",
+    "extrato_para_csv": "Extrato para CSV",
+    "extrato_para_excel": "Extrato para Excel",
+    "analisador_de_gastos": "Analisador IA",
+    "fatura_para_csv": "Fatura para CSV",
+    "fatura_para_excel": "Fatura para Excel",
+    "fatura_para_txt": "Fatura para TXT"
+  },
+  "coming_soon": {
+    "analyzer_title": "Analise seus gastos com IA diretamente da fatura do seu cartão ou extrato bancário",
+    "analyzer_description": "Estamos trabalhando em uma ferramenta poderosa que usará Inteligência Artificial para categorizar seus gastos, identificar padrões de consumo e sugerir economias reais. Em breve você poderá carregar seus arquivos e receber um relatório completo.",
+    "soon_badge": "breve"
+  },
+  "cookie_banner": {
+    "message": "Utilizamos cookies e processamos dados de acordo com a LGPD para melhorar sua experiência. Ao continuar, você concorda com nossa",
+    "policy_link": "Política de Privacidade e Dados",
+    "accept": "Aceitar tudo"
+  },
+  "privacy_policy": {
+    "title": "Política de Privacidade e Proteção de Dados (LGPD)",
+    "content": "Sua privacidade é importante para nós. Esta política descreve como tratamos seus dados:\n\n1. Nenhum dado de extrato bancário é armazenado em nossos servidores após o processamento.\n2. Utilizamos cookies apenas para análise de tráfego e melhorias no serviço.\n3. Seus documentos são processados de forma segura e descartados imediatamente.\n4. Seus documentos não são compartilhados com terceiros ou usados para treinamento de IA.",
+    "contact": "Entre em contato conosco se tiver alguma outra dúvida ou preocupação: info@meugasto.app.br"
+  }
 }
