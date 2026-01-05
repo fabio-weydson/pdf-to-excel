@@ -7,7 +7,7 @@
     "dev": "vite",
     "dev:worker": "wrangler dev",
     "build": "tsc -b && vite build",
-    "deploy": "wrangler deploy",
+    "deploy": "npm run build && wrangler pages deploy",
     "lint": "eslint .",
     "preview": "vite preview"
   },
