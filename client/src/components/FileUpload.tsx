@@ -48,9 +48,15 @@ export const FileUpload = ({ onConversionComplete, onUploadStart }: FileUploadPr
 
       // 2. Call Backend API
       const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
+      const apiSecret = import.meta.env.VITE_API_SECRET;
+      
       const response = await axios.post(`${apiUrl}/convert`, {
         filePath,
         format
+      }, {
+        headers: {
+          'X-API-Key': apiSecret
+        }
       });
 
       onConversionComplete(response.data);

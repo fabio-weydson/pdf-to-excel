@@ -31,7 +31,62 @@ i18next.init({
   }
 });
 
-app.use('*', cors());
+// Security: Restrict CORS
+app.use('*', cors({
+  origin: (origin) => {
+    const allowed = ['https://www.meugasto.app.br', 'https://meugasto.app.br', 'http://localhost:5173', 'http://localhost:3000'];
+    if (allowed.includes(origin) || !origin) return origin; // !origin allows tools like curl/postman if needed, but we'll check API Key
+    return null;
+  },
+  allowMethods: ['GET', 'POST', 'OPTIONS'],
+  allowHeaders: ['Content-Type', 'X-API-Key', 'Accept-Language'],
+  maxAge: 86400,
+}));
+
+// Basic In-Memory Rate Limiter (Note: In Workers, this is per-instance)
+const rateLimitMap = new Map();
+const RATE_LIMIT = 20; // 20 requests
+const WINDOW_MS = 60 * 1000; // per 1 minute
+
+app.use('*', async (c, next) => {
+  const ip = c.req.header('cf-connecting-ip') || 'anon';
+  const now = Date.now();
+  const userData = rateLimitMap.get(ip) || { count: 0, start: now };
+
+  if (now - userData.start > WINDOW_MS) {
+    userData.count = 1;
+    userData.start = now;
+  } else {
+    userData.count++;
+  }
+
+  rateLimitMap.set(ip, userData);
+
+  if (userData.count > RATE_LIMIT) {
+    return c.json({ error: 'Too many requests', message: 'Rate limit exceeded. Try again in a minute.' }, 429);
+  }
+
+  return await next();
+});
+
+// API Key Validation
+app.use('/api/*', async (c, next) => {
+  const apiKey = c.req.header('X-API-Key');
+  const validApiKey = c.env?.API_SECRET || (typeof process !== 'undefined' ? process.env.API_SECRET : undefined);
+  
+  if (!validApiKey) {
+    console.warn('API_SECRET not configured');
+    return await next(); // Allow if not configured yet to prevent breaking changes, but warn
+  }
+
+  if (apiKey !== validApiKey) {
+    return c.json({ error: 'Unauthorized', message: 'Invalid API Key' }, 401);
+  }
+  
+  return await next();
+});
+
+// Context Setup
 app.use('*', async (c, next) => {
   const lang = c.req.header('accept-language')?.split(',')[0] || 'pt-BR';
   c.set('t', (key, options) => i18next.t(key, { ...options, lng: lang }));
