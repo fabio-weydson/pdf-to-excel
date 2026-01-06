@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
 export const CookieBanner = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [isVisible, setIsVisible] = useState(false);
+  
+  const lngPrefix = i18n.language.startsWith('en') ? '/en' : '';
 
   useEffect(() => {
     const consent = localStorage.getItem('cookie-consent');
@@ -24,9 +27,9 @@ export const CookieBanner = () => {
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="text-sm text-gray-600 leading-relaxed text-center md:text-left">
           {t('cookie_banner.message')}{' '}
-          <a href="/politica-de-dados" className="text-blue-600 font-semibold hover:underline">
+          <Link to={`${lngPrefix}/politica-de-dados`} className="text-blue-600 font-semibold hover:underline">
             {t('cookie_banner.policy_link')}
-          </a>.
+          </Link>.
         </div>
         <button
           onClick={acceptCookies}
