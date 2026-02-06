@@ -11,9 +11,9 @@ compatibility_flags = ["nodejs_compat"]
 
 # API_SECRET = "your-secret"
 
-[[routes]]
-pattern = "backend.meugasto.app.br"
-zone_name = "meugasto.app.br"
-custom_domain = true
 preview_urls = true
 workers_dev = true
+
+[[routes]]
+pattern = "backend.meugasto.app.br"
+custom_domain = true

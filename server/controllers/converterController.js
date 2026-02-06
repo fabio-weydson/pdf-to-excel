@@ -2,37 +2,43 @@ import { extractTextFromPdf, parseBankStatementStr } from '../services/pdfServic
 import { convertToCsv, convertToExcel, convertToText } from '../services/conversionService.js';
 
 export const convertFile = async (c) => {
-  const { filePath, format, userId } = await c.req.json();
-
+  const body = await c.req.parseBody();
+  const file = body['file']; // Should be a File/Blob object
+  const format = body['format'];
+  const userId = body['userId'] || 'anonymous';
 
   const t = c.get('t');
   const supabase = c.get('supabase');
-
 
   if (!supabase) {
     return c.json({ error: 'Supabase client not initialized' }, 500);
   }
 
-
-  if (!filePath || !format) {
-    return c.json({ error: t('missing_params') }, 400);
+  if (!file || !format) {
+    return c.json({ error: t('missing_params') || 'File or format missing' }, 400);
   }
 
   try {
-    console.log('--- Downloading file from Supabase ---');
-    // 1. Download file from Supabase
-    const { data: fileData, error: downloadError } = await supabase
-      .storage
-      .from('bank-statements')
-      .download(filePath);
+    // 1. Upload input file to Supabase from backend
+    const fileExt = file.name ? file.name.split('.').pop() : 'pdf';
+    const inputFileName = file.name || `file_${Date.now()}.pdf`;
+    const inputFilePath = `uploads/${Math.random().toString(36).substring(2, 15)}_${Date.now()}.${fileExt}`;
 
-    if (downloadError) {
-      console.error('Supabase download error:', downloadError);
-      return c.json({ error: t('download_error'), details: downloadError }, 500);
+    console.log('--- Uploading input file to Supabase from backend ---');
+    const { error: uploadInputError } = await supabase.storage
+      .from('bank-statements')
+      .upload(inputFilePath, file, {
+        contentType: 'application/pdf',
+        upsert: false
+      });
+
+    if (uploadInputError) {
+      console.error('Supabase input upload error:', uploadInputError);
+      return c.json({ error: t('upload_error') || 'Upload error', details: uploadInputError }, 500);
     }
 
     // 2. Parse PDF
-    const arrayBuffer = await fileData.arrayBuffer();
+    const arrayBuffer = await file.arrayBuffer();
     const pdfData = new Uint8Array(arrayBuffer);
     const text = await extractTextFromPdf(pdfData);
     const transactions = parseBankStatementStr(text);
@@ -41,7 +47,7 @@ export const convertFile = async (c) => {
     console.log('Transactions count:', transactions.length);
     
     if (transactions.length === 0) {
-      return c.json({ error: t('no_transactions') }, 400);
+      return c.json({ error: t('no_transactions') || 'No transactions found' }, 400);
     }
 
     // 3. Convert
@@ -70,10 +76,9 @@ export const convertFile = async (c) => {
     }
 
     // 4. Upload result to Supabase
-    // Using simple regex to get filename instead of path.basename which might not be available
-    const fileNameMatch = filePath.match(/\/([^\/]+)\.[^\.]+$/);
-    const fileName = fileNameMatch ? fileNameMatch[1] : 'file';
-    const outputFilePath = `${userId || 'anonymous'}/converted/${fileName}_${Date.now()}.${extension}`;
+    // Use the input file name for the output file
+    const baseName = inputFileName.split('.')[0] || 'file';
+    const outputFilePath = `${userId || 'anonymous'}/converted/${baseName}_${Date.now()}.${extension}`;
 
     const { data: uploadData, error: uploadError } = await supabase
       .storage
@@ -85,7 +90,7 @@ export const convertFile = async (c) => {
 
     if (uploadError) {
       console.error('Supabase upload error:', uploadError);
-      return c.json({ error: t('upload_error'), details: uploadError }, 500);
+      return c.json({ error: t('upload_error') || 'Upload error', details: uploadError }, 500);
     }
 
     // 5. Get Signed URL
@@ -97,7 +102,7 @@ export const convertFile = async (c) => {
 
     if (urlError) {
       console.error('Supabase URL error object:', JSON.stringify(urlError, null, 2));
-      return c.json({ error: t('url_error'), details: urlError }, 500);
+      return c.json({ error: t('url_error') || 'URL error', details: urlError }, 500);
     }
 
     console.log('Signed URL:', signedUrlData?.signedUrl);
@@ -106,7 +111,7 @@ export const convertFile = async (c) => {
     const proxiedUrl = `${baseUrl}/api/download?path=${encodeURIComponent(outputFilePath)}`;
 
     return c.json({
-      message: t('conversion_success'),
+      message: t('conversion_success') || 'Conversion successful',
       downloadUrl: proxiedUrl,
       transactionsCount: transactions.length,
       transactions: transactions

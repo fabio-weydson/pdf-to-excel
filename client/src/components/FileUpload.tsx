@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { supabase } from '../supabase';
-import axios from 'axios';
 import { useTranslation } from 'react-i18next';
+import { apiService } from '../services/apiService';
 
 interface FileUploadProps {
   onConversionComplete: (result: any) => void;
@@ -33,33 +32,10 @@ export const FileUpload = ({ onConversionComplete, onUploadStart }: FileUploadPr
     onUploadStart();
 
     try {
-      // 1. Upload to Supabase Storage
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${Math.random().toString(36).substring(2, 15)}_${Date.now()}.${fileExt}`;
-      const filePath = `uploads/${fileName}`;
+      // Direct call to API with file
+      const result = await apiService.convertFile(file, format);
 
-      const { error: uploadError } = await supabase.storage
-        .from('bank-statements')
-        .upload(filePath, file);
-
-      if (uploadError) {
-        throw new Error(`${t('upload_failed')}: ${uploadError.message}`);
-      }
-
-      // 2. Call Backend API
-      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
-      const apiSecret = import.meta.env.VITE_API_SECRET;
-      
-      const response = await axios.post(`${apiUrl}/convert`, {
-        filePath,
-        format
-      }, {
-        headers: {
-          'X-API-Key': apiSecret
-        }
-      });
-
-      onConversionComplete(response.data);
+      onConversionComplete(result);
       setFile(null);
 
     } catch (err: any) {

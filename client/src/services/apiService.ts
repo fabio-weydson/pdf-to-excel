@@ -1,0 +1,33 @@
+import axios from 'axios';
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
+const API_SECRET = import.meta.env.VITE_API_SECRET;
+
+export interface ConversionResult {
+  transactions: any[];
+  transactionsCount: number;
+  downloadUrl: string;
+}
+
+export const apiService = {
+  /**
+   * Sends a request to the backend to convert a file
+   * @param file The file object to convert
+   * @param format The desired output format (xlsx, csv, txt)
+   * @returns The conversion results
+   */
+  async convertFile(file: File, format: string): Promise<ConversionResult> {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('format', format);
+
+    const response = await axios.post(`${API_URL}/convert`, formData, {
+      headers: {
+        'X-API-Key': API_SECRET,
+        'Content-Type': 'multipart/form-data'
+      }
+    });
+
+    return response.data;
+  }
+};
