@@ -13,6 +13,7 @@ import { LgpdBadge } from "./components/LgpdBadge";
 import { LiveStats } from "./components/LiveStats";
 import { Testimonials } from "./components/Testimonials";
 import { TestimonialForm } from "./components/TestimonialForm";
+import { FeedbackWidget } from "./components/FeedbackWidget";
 import "./i18n";
 import { useTranslation } from "react-i18next";
 
@@ -445,6 +446,8 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
       <div className="max-w-4xl w-full mx-auto mt-8 flex justify-center">
         <LgpdBadge />
       </div>
+
+      <FeedbackWidget />
     </div>
   );
 }

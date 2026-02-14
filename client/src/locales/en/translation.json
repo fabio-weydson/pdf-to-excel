@@ -68,6 +68,13 @@
     "thank_you_message": "Your testimonial has been received successfully. You are now on our priority list.",
     "queue_joined": "YOU JOINED THE FREE ACCESS QUEUE"
   },
+  "feedback_widget": {
+    "title": "Feedback & Support",
+    "send_btn": "Send Feedback",
+    "rating_label": "How would you rate your experience?",
+    "thank_you": "Thank you!",
+    "success_message": "Your opinion is very important to us."
+  },
   "seo": {
     "default": {
       "title": "Bank Statement PDF to Excel Converter",

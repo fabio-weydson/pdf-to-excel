@@ -3,6 +3,13 @@ import axios from "axios";
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3001/api";
 const API_SECRET = import.meta.env.VITE_API_SECRET;
 
+export interface FeedbackData {
+  name: string;
+  email: string;
+  message: string;
+  rating?: number | null;
+}
+
 export interface ConversionResult {
   transactions: any[];
   transactionsCount: number;
@@ -48,5 +55,18 @@ export const apiService = {
         },
       },
     );
+  },
+
+  /**
+   * Submits feedback to the server
+   * @param data The feedback data
+   */
+  async submitFeedback(data: FeedbackData): Promise<void> {
+    await axios.post(`${API_URL}/feedback`, data, {
+      headers: {
+        "X-API-Key": API_SECRET,
+        "Content-Type": "application/json",
+      },
+    });
   },
 };

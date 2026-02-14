@@ -68,6 +68,15 @@
     "thank_you_message": "Seu depoimento foi recebido com sucesso. Seu depoimento está sendo analisado.",
     "queue_joined": "VOCÊ ENTROU NA FILA DE ACESSO GRATUITO"
   },
+  "feedback_widget": {
+    "title": "Feedback & Suporte",
+    "send_btn": "Enviar Comentário",
+    "rating_label": "Como você avalia sua experiência?",
+    "thank_you": "Obrigado!",
+    "success_message": "Sua opinião é muito importante para nós.",
+    "error_message": "Ocorreu um erro ao enviar seu comentário. Tente novamente mais tarde.",
+    "error_title": "Erro ao enviar comentário"
+  },
   "seo": {
     "default": {
       "title": "Conversor de Extrato Bancário PDF para Excel",
