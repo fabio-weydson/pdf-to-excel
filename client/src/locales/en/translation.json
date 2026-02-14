@@ -30,6 +30,44 @@
   "about": "Sobre",
   "features": "Funcionalidades",
   "footer_text": "Convert PDF bank statements to Excel, CSV, or Text instantly. The best online converter for organizing your finances, exporting data to spreadsheets, and analyzing expenses with Artificial Intelligence (coming soon).",
+  "sensitive_data_warning": "Test first with a document without sensitive data.",
+  "auto_delete_in": "Auto-delete in:",
+  "file_will_be_removed": "File will be permanently removed",
+  "delete_now": "Delete Now",
+  "delete_error": "Error deleting file",
+  "delete_success": "File deleted",
+  "files_converted_count": "files securely processed today",
+  "lgpd": {
+    "title": "Data Protection Guaranteed",
+    "description": "We are LGPD/GDPR compliant. Your data is processed securely and is never stored."
+  },
+  "testimonials": {
+    "title": "What our users say",
+    "roles": {
+      "analyst": "Financial Analyst",
+      "freelancer": "Freelancer",
+      "accountant": "Accountant"
+    },
+    "ana": "Saved hours of manual work. The PDF to Excel conversion is perfect and the formatting comes ready to use.",
+    "carlos": "I use it every month to organize my finances. Simple, fast, and worked with all the banks I tested.",
+    "mariana": "Essential tool for my office. The accuracy in data extraction is impressive."
+  },
+  "feedback": {
+    "title": "Want to use our AI for free?",
+    "description": "Leave a quick testimonial about your experience and join the priority waitlist to test our AI Spending Analyzer completely free.",
+    "name_label": "Your Name",
+    "name_placeholder": "What should we call you?",
+    "email_label": "Your Email",
+    "email_placeholder": "To unlock your access",
+    "message_label": "What did you think?",
+    "message_placeholder": "Tell us about your experience...",
+    "submit_btn": "Submit Testimonial & Join Waitlist",
+    "submitting": "Sending...",
+    "privacy_note": "Don't worry, no spam. Only AI updates.",
+    "thank_you_title": "Thanks for the support! 🚀",
+    "thank_you_message": "Your testimonial has been received successfully. You are now on our priority list.",
+    "queue_joined": "YOU JOINED THE FREE ACCESS QUEUE"
+  },
   "seo": {
     "default": {
       "title": "Bank Statement PDF to Excel Converter",

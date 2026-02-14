@@ -30,6 +30,44 @@
   "about": "Sobre",
   "features": "Funcionalidades",
   "footer_text": "Converta extratos bancários PDF para Excel, CSV ou Texto com rapidez e precisão. O melhor conversor online para organizar suas finanças, exportar dados para planilhas e analisar gastos com Inteligência Artificial (em breve).",
+  "sensitive_data_warning": "Teste primeiro com um documento sem dados sensíveis.",
+  "auto_delete_in": "Apagando em:",
+  "file_will_be_removed": "O arquivo será removido permanentemente",
+  "delete_now": "Apagar Agora",
+  "delete_error": "Erro ao apagar arquivo",
+  "delete_success": "Arquivo apagado",
+  "files_converted_count": "arquivos processados com segurança hoje",
+  "lgpd": {
+    "title": "Proteção de Dados Garantida",
+    "description": "Estamos em conformidade com a LGPD. Seus dados são processados de forma segura e não são armazenados."
+  },
+  "testimonials": {
+    "title": "O que dizem nossos usuários",
+    "roles": {
+      "analyst": "Analista Financeiro",
+      "freelancer": "Autônomo",
+      "accountant": "Contadora"
+    },
+    "ana": "Economizei horas de trabalho manual. A conversão de PDF para Excel é perfeita e a formatação vem pronta para uso.",
+    "carlos": "Uso todo mês para organizar minhas finanças. Simples, rápido e funcinou com todos os bancos que testei.",
+    "mariana": "Ferramenta essencial para meu escritório. A precisão na extração dos dados é impressionante."
+  },
+  "feedback": {
+    "title": "Quer usar nossa IA gratuitamente?",
+    "description": "Deixe um depoimento rápido sobre sua experiência e entre na lista de espera prioritária para testar nosso Analisador de Gastos com IA totalmente grátis.",
+    "name_label": "Seu Nome",
+    "name_placeholder": "Como devemos te chamar?",
+    "email_label": "Seu E-mail",
+    "email_placeholder": "Para liberar seu acesso",
+    "message_label": "O que achou da ferramenta?",
+    "message_placeholder": "Conta pra gente como foi sua experiência...",
+    "submit_btn": "Enviar Depoimento e Entrar na Fila",
+    "submitting": "Enviando...",
+    "privacy_note": "Não se preocupe, não enviamos spam. Apenas novidades sobre a IA.",
+    "thank_you_title": "Obrigado pelo apoio! 🚀",
+    "thank_you_message": "Seu depoimento foi recebido com sucesso. Seu depoimento está sendo analisado.",
+    "queue_joined": "VOCÊ ENTROU NA FILA DE ACESSO GRATUITO"
+  },
   "seo": {
     "default": {
       "title": "Conversor de Extrato Bancário PDF para Excel",

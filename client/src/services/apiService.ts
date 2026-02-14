@@ -1,12 +1,14 @@
-import axios from 'axios';
+import axios from "axios";
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3001/api";
 const API_SECRET = import.meta.env.VITE_API_SECRET;
 
 export interface ConversionResult {
   transactions: any[];
   transactionsCount: number;
   downloadUrl: string;
+  filePath: string;
+  validUntil: number;
 }
 
 export const apiService = {
@@ -18,16 +20,33 @@ export const apiService = {
    */
   async convertFile(file: File, format: string): Promise<ConversionResult> {
     const formData = new FormData();
-    formData.append('file', file);
-    formData.append('format', format);
+    formData.append("file", file);
+    formData.append("format", format);
 
     const response = await axios.post(`${API_URL}/convert`, formData, {
       headers: {
-        'X-API-Key': API_SECRET,
-        'Content-Type': 'multipart/form-data'
-      }
+        "X-API-Key": API_SECRET,
+        "Content-Type": "multipart/form-data",
+      },
     });
 
     return response.data;
-  }
+  },
+
+  /**
+   * Deletes a file from the server
+   * @param path The path of the file to delete
+   */
+  async deleteFile(path: string): Promise<void> {
+    await axios.post(
+      `${API_URL}/delete`,
+      { path },
+      {
+        headers: {
+          "X-API-Key": API_SECRET,
+          "Content-Type": "application/json",
+        },
+      },
+    );
+  },
 };
