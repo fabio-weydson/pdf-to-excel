@@ -80,8 +80,8 @@
   "seo": {
     "default": {
       "title": "Conversor de Extrato Bancário PDF para Excel",
-      "description": "Carregue seus PDFs de extratos bancários e converta-os para Excel, CSV ou Texto instantaneamente.",
-      "keywords": "Conversor de Extrato, PDF para Excel, PDF para CSV, Extrato Bancário"
+      "description": "Carregue seus PDFs de extratos bancários (com ou sem senha) e converta-os para Excel, CSV ou Texto instantaneamente.",
+      "keywords": "Conversor de Extrato, PDF para Excel, PDF para CSV, Extrato Bancário, PDF com senha"
     },
     "pdf_to_csv": {
       "title": "Converter PDF para CSV Online - Grátis e Rápido",
@@ -122,6 +122,11 @@
       "title": "Converter Fatura de Cartão PDF para Texto (TXT)",
       "description": "Converta faturas de cartão PDF em arquivos de texto simples. Rápido, gratuito e totalmente seguro.",
       "keywords": "Fatura para TXT, extrair texto fatura, PDF para texto, conversor fatura"
+    },
+    "pdf_com_senha": {
+      "title": "Converter PDF com Senha para Excel e CSV",
+      "description": "Possui um extrato ou fatura em PDF protegido por senha? Nosso conversor suporta arquivos criptografados de forma segura e privada.",
+      "keywords": "PDF com senha, converter PDF protegido, extrair dados PDF senha, extrato com senha"
     }
   },
   "nav": {
@@ -132,7 +137,8 @@
     "analisador_de_gastos": "Analisador IA",
     "fatura_para_csv": "Fatura para CSV",
     "fatura_para_excel": "Fatura para Excel",
-    "fatura_para_txt": "Fatura para TXT"
+    "fatura_para_txt": "Fatura para TXT",
+    "pdf_com_senha": "PDF com Senha"
   },
   "coming_soon": {
     "analyzer_title": "Analise seus gastos com IA diretamente da fatura do seu cartão ou extrato bancário",
@@ -148,5 +154,9 @@
     "title": "Política de Privacidade e Proteção de Dados (LGPD)",
     "content": "Sua privacidade é importante para nós. Esta política descreve como tratamos seus dados:\n\n1. Nenhum dado de extrato bancário é armazenado em nossos servidores após o processamento.\n2. Utilizamos cookies apenas para análise de tráfego e melhorias no serviço.\n3. Seus documentos são processados de forma segura e descartados imediatamente.\n4. Seus documentos não são compartilhados com terceiros ou usados para treinamento de IA.",
     "contact": "Entre em contato conosco se tiver alguma outra dúvida ou preocupação: info@meugasto.app.br"
-  }
+  },
+  "password_label": "Senha do PDF (se houver)",
+  "password_placeholder": "Digite a senha do arquivo",
+  "password_required_error": "Este PDF está protegido por senha. Por favor, informe a senha.",
+  "incorrect_password_error": "Senha incorreta ou arquivo corrompido. Tente novamente."
 }

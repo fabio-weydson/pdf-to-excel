@@ -25,19 +25,33 @@ export const apiService = {
    * @param format The desired output format (xlsx, csv, txt)
    * @returns The conversion results
    */
-  async convertFile(file: File, format: string): Promise<ConversionResult> {
+  async convertFile(
+    file: File,
+    format: string,
+    password?: string,
+  ): Promise<ConversionResult> {
     const formData = new FormData();
     formData.append("file", file);
     formData.append("format", format);
+    if (password) {
+      formData.append("password", password);
+    }
 
-    const response = await axios.post(`${API_URL}/convert`, formData, {
-      headers: {
-        "X-API-Key": API_SECRET,
-        "Content-Type": "multipart/form-data",
-      },
-    });
+    try {
+      const response = await axios.post(`${API_URL}/convert`, formData, {
+        headers: {
+          "X-API-Key": API_SECRET,
+          "Content-Type": "multipart/form-data",
+        },
+      });
 
-    return response.data;
+      return response.data;
+    } catch (error: any) {
+      if (axios.isAxiosError(error) && error.response?.data?.error) {
+        throw new Error(error.response.data.error);
+      }
+      throw error;
+    }
   },
 
   /**

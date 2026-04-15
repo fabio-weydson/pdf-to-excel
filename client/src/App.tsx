@@ -64,6 +64,9 @@ function MainLayout() {
         return "fatura_para_excel";
       case "/fatura-de-cartao-pdf-para-txt":
         return "fatura_para_txt";
+      case "/pdf-com-senha":
+      case "/pdf-with-password":
+        return i18n.language === "en" ? "pdf_with_password" : "pdf_com_senha";
       case "/politica-de-dados":
         return "privacy_policy";
       default:
@@ -300,6 +303,28 @@ function MainLayout() {
           />
 
           <Route
+            path="pdf-com-senha"
+            element={
+              <Home
+                setLastResult={setLastResult}
+                lastResult={lastResult}
+                handleUploadStart={handleUploadStart}
+                seoKey="pdf_com_senha"
+              />
+            }
+          />
+          <Route
+            path="pdf-with-password"
+            element={
+              <Home
+                setLastResult={setLastResult}
+                lastResult={lastResult}
+                handleUploadStart={handleUploadStart}
+                seoKey="pdf_with_password"
+              />
+            }
+          />
+          <Route
             path="*"
             element={
               <Home
@@ -316,8 +341,26 @@ function MainLayout() {
           className="flex justify-center gap-4 mt-20 items-center text-gray-500 flex-col w-full max-w-4xl px-4 mx-auto"
         >
           <div className="w-full border-t border-gray-200 pt-10">
-            <div id="text-seo" className="text-sm leading-relaxed text-center">
+            <div id="text-seo" className="text-sm leading-relaxed text-center mb-8">
               {t("footer_text")}
+            </div>
+            
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-6 text-sm text-center mb-6">
+              <div className="flex flex-col gap-3">
+                <h4 className="font-bold text-gray-800">{t("features")}</h4>
+                <Link to={l("/extrato-para-excel")} className="hover:text-blue-600 transition-colors">{t("nav.extrato_para_excel")}</Link>
+                <Link to={l("/extrato-para-csv")} className="hover:text-blue-600 transition-colors">{t("nav.extrato_para_csv")}</Link>
+              </div>
+              <div className="flex flex-col gap-3">
+                <h4 className="font-bold text-transparent select-none opacity-0">Hidden</h4>
+                <Link to={l("/fatura-de-cartao-pdf-para-excel")} className="hover:text-blue-600 transition-colors">{t("nav.fatura_para_excel")}</Link>
+                <Link to={l("/fatura-de-cartao-pdf-para-csv")} className="hover:text-blue-600 transition-colors">{t("nav.fatura_para_csv")}</Link>
+              </div>
+              <div className="flex flex-col gap-3">
+                 <h4 className="font-bold text-transparent select-none opacity-0">Hidden</h4>
+                <Link to={l(isEnglish ? "/pdf-with-password" : "/pdf-com-senha")} className="hover:text-blue-600 transition-colors">{t(isEnglish ? "nav.pdf_with_password" : "nav.pdf_com_senha")}</Link>
+                <Link to={l("/analisador-de-gastos")} className="hover:text-purple-600 transition-colors">{t("nav.analisador_de_gastos")}</Link>
+              </div>
             </div>
           </div>
           <div className="text-xs mt-10 pb-10 border-t border-gray-100 w-full text-center pt-6 flex flex-col items-center gap-2">

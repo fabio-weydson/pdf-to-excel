@@ -16,11 +16,32 @@ export const FileUpload = ({
   const [format, setFormat] = useState<string>("xlsx");
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showPasswordPrompt, setShowPasswordPrompt] = useState(false);
+  const [password, setPassword] = useState("");
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const checkIfEncrypted = async (f: File): Promise<boolean> => {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const text = e.target?.result as string;
+        // Basic check for /Encrypt in the PDF trailer/body
+        resolve(text.includes("/Encrypt"));
+      };
+      // Read the last 50KB where the trailer usually is
+      const start = Math.max(0, f.size - 50000);
+      reader.readAsText(f.slice(start));
+    });
+  };
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
-      setFile(e.target.files[0]);
+      const selectedFile = e.target.files[0];
+      setFile(selectedFile);
       setError(null);
+      setPassword("");
+
+      const isEncrypted = await checkIfEncrypted(selectedFile);
+      setShowPasswordPrompt(isEncrypted);
     }
   };
 
@@ -35,11 +56,13 @@ export const FileUpload = ({
     onUploadStart();
 
     try {
-      // Direct call to API with file
-      const result = await apiService.convertFile(file, format);
+      // Direct call to API with file and optional password
+      const result = await apiService.convertFile(file, format, password);
 
       onConversionComplete(result);
       setFile(null);
+      setPassword("");
+      setShowPasswordPrompt(false);
     } catch (err: any) {
       console.error(err);
       setError(err.message || t("unexpected_error"));
@@ -112,6 +135,24 @@ export const FileUpload = ({
           <option value="txt">{t("format_txt")}</option>
         </select>
       </div>
+
+      {showPasswordPrompt && (
+        <div className="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+          <label className="block text-amber-800 text-sm font-bold mb-2">
+            {t("password_label")}
+          </label>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder={t("password_placeholder")}
+            className="block w-full p-2.5 bg-white border border-amber-300 text-gray-900 text-sm rounded-lg focus:ring-amber-500 focus:border-amber-500"
+          />
+          <p className="mt-2 text-xs text-amber-700">
+            {t("password_required_error")}
+          </p>
+        </div>
+      )}
 
       {error && <div className="mb-4 text-red-500 text-sm">{error}</div>}
 

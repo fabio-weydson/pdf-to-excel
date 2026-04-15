@@ -78,8 +78,8 @@
   "seo": {
     "default": {
       "title": "Bank Statement PDF to Excel Converter",
-      "description": "Upload your bank statement PDFs and convert them to Excel, CSV, or Text instantly.",
-      "keywords": "Bank Statement Converter, PDF to Excel, PDF to CSV, Finance Tools"
+      "description": "Upload your bank statement PDFs (including password-protected ones) and convert them to Excel, CSV, or Text instantly.",
+      "keywords": "Bank Statement Converter, PDF to Excel, PDF to CSV, Finance Tools, password protected PDF"
     },
     "pdf_to_csv": {
       "title": "Convert PDF to CSV Online - Free & Fast",
@@ -120,6 +120,11 @@
       "title": "Convert Credit Card Statement PDF to Text (TXT)",
       "description": "Convert PDF credit card bills into simple text files. Fast, free, and completely secure.",
       "keywords": "Statement to TXT, extract bill text, PDF to plain text, bill converter"
+    },
+    "pdf_with_password": {
+      "title": "Convert Password Protected PDF to Excel & CSV",
+      "description": "Have a password protected bank statement or bill PDF? Our converter supports encrypted files securely and privately.",
+      "keywords": "password protected PDF, convert encrypted PDF, extract locked PDF data, bank statement password"
     }
   },
   "nav": {
@@ -130,7 +135,8 @@
     "analisador_de_gastos": "AI Analyzer",
     "fatura_para_csv": "Credit Card Statement to CSV",
     "fatura_para_excel": "Credit Card Statement to Excel",
-    "fatura_para_txt": "Credit Card Statement to TXT"
+    "fatura_para_txt": "Credit Card Statement to TXT",
+    "pdf_with_password": "PDF with Password"
   },
   "coming_soon": {
     "analyzer_title": "Analyze your spending with AI directly from your credit card bill or bank statement",
@@ -146,5 +152,9 @@
     "title": "Privacy and Data Protection Policy",
     "content": "Your privacy is important to us. This policy describes how we handle your data:\n\n1. No bank statement data is stored on our servers after processing.\n2. We use cookies only for traffic analysis and service improvements.\n3. Your documents are processed securely and discarded immediately.\n4. Your data won't be shared with third parties or used for AI training.",
     "contact": "Get in touch if you have any questions or concerns regarding your data or this policy: info@meugasto.app.br"
-  }
+  },
+  "password_label": "PDF Password (if any)",
+  "password_placeholder": "Enter file password",
+  "password_required_error": "This PDF is password protected. Please provide the password.",
+  "incorrect_password_error": "Incorrect password or corrupted file. Please try again."
 }
