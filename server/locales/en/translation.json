@@ -6,5 +6,7 @@
   "url_error": "Failed to generate download URL",
   "no_transactions": "No transactions found or unauthorized format",
   "invalid_format": "Invalid format",
-  "internal_error": "Internal server error"
+  "internal_error": "Internal server error",
+  "password_required_error": "This PDF is password protected. Please provide the password.",
+  "incorrect_password_error": "Incorrect password or corrupted file. Please try again."
 }

@@ -6,5 +6,7 @@
   "url_error": "Falha ao gerar URL de download",
   "no_transactions": "Nenhuma transação encontrada ou formato não autorizado",
   "invalid_format": "Formato inválido",
-  "internal_error": "Erro interno do servidor"
+  "internal_error": "Erro interno do servidor",
+  "password_required_error": "Este PDF está protegido por senha. Por favor, informe a senha.",
+  "incorrect_password_error": "Senha incorreta ou arquivo corrompido. Tente novamente."
 }

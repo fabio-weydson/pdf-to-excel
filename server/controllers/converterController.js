@@ -12,6 +12,7 @@ export const convertFile = async (c) => {
   const body = await c.req.parseBody();
   const file = body["file"]; // Should be a File/Blob object
   const format = body["format"];
+  const password = body["password"];
   const userId = body["userId"] || "anonymous";
 
   const t = c.get("t");
@@ -56,7 +57,7 @@ export const convertFile = async (c) => {
     // 2. Parse PDF
     const arrayBuffer = await file.arrayBuffer();
     const pdfData = new Uint8Array(arrayBuffer);
-    const text = await extractTextFromPdf(pdfData);
+    const text = await extractTextFromPdf(pdfData, password);
     const transactions = parseBankStatementStr(text);
 
     console.log("--- Transactions parsed ---");
@@ -153,6 +154,12 @@ export const convertFile = async (c) => {
     });
   } catch (error) {
     console.error("Conversion error:", error);
+    if (error.message === 'PASSWORD_REQUIRED') {
+      return c.json({ error: t("password_required_error") || "Password required" }, 401);
+    }
+    if (error.message === 'INVALID_PASSWORD') {
+      return c.json({ error: t("incorrect_password_error") || "Incorrect password" }, 401);
+    }
     return c.json({ error: t("internal_error"), details: error.message }, 500);
   }
 };
