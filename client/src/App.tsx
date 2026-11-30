@@ -330,8 +330,7 @@ function MainLayout() {
           </div>
           <div className="text-xs mt-10 pb-10 border-t border-gray-100 w-full text-center pt-6 flex flex-col items-center gap-2">
             <div>
-              © {new Date().getFullYear()} IA Doc Converter. Todos os direitos
-              reservados.
+              {t("copyright", { year: new Date().getFullYear() })}
             </div>
             <Link
               to={l("/politica-de-dados")}
@@ -369,14 +368,13 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
           </div>
           <div>
             <div className="inline-block px-2.5 py-0.5 bg-blue-500/20 text-blue-200 text-[10px] font-bold rounded-full border border-blue-400/30 uppercase tracking-wider mb-1">
-              NOVA FUNCIONALIDADE
+              {t("nfce_card.badge")}
             </div>
             <h3 className="text-xl font-black">
-              Conversor de Nota Fiscal (NFC-e)
+              {t("nfce_card.title")}
             </h3>
             <p className="text-xs text-blue-200 mt-1 max-w-lg">
-              Escaneie o QR Code com a câmera do celular ou digite a chave de 44
-              dígitos para exportar seus cupons fiscais para Excel, CSV e TXT.
+              {t("nfce_card.description")}
             </p>
           </div>
         </div>
@@ -384,7 +382,7 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
           to={localizedPath("/conversor-nota-fiscal", i18n.language === "en" ? "en" : "pt-BR")}
           className="w-full sm:w-auto px-6 py-3.5 bg-white text-blue-900 font-bold text-xs rounded-2xl shadow-lg hover:bg-blue-50 transition-all text-center whitespace-nowrap active:scale-95"
         >
-          Converter Nota Fiscal →
+          {t("nfce_card.cta")}
         </Link>
       </div>
 

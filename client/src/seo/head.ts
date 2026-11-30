@@ -26,6 +26,9 @@ const MANAGED_ATTR = "data-seo";
 
 const OG_LOCALE: Record<Lang, string> = { "pt-BR": "pt_BR", en: "en_US" };
 
+/** Shared 1200x630 share image, served from client/public. */
+const OG_IMAGE_URL = absoluteUrl("/og-image.png");
+
 export function buildHead(pathname: string, t: Translate): HeadData {
   const route = findSeoRoute(pathname);
   const lang = route?.lang ?? langFromPath(pathname);
@@ -62,9 +65,13 @@ export function buildHead(pathname: string, t: Translate): HeadData {
       { tag: "meta", attrs: { property: "og:title", content: title } },
       { tag: "meta", attrs: { property: "og:description", content: description } },
       { tag: "meta", attrs: { property: "og:locale", content: OG_LOCALE[route.lang] } },
-      { tag: "meta", attrs: { name: "twitter:card", content: "summary" } },
+      { tag: "meta", attrs: { property: "og:image", content: OG_IMAGE_URL } },
+      { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
+      { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
+      { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
       { tag: "meta", attrs: { name: "twitter:title", content: title } },
       { tag: "meta", attrs: { name: "twitter:description", content: description } },
+      { tag: "meta", attrs: { name: "twitter:image", content: OG_IMAGE_URL } },
     );
   }
 

@@ -381,5 +381,12 @@
     "message": "A página que você procura não existe ou foi movida.",
     "back_home": "Voltar para o conversor"
   },
-  "faq_heading": "Perguntas frequentes"
+  "faq_heading": "Perguntas frequentes",
+  "nfce_card": {
+    "badge": "NOVA FUNCIONALIDADE",
+    "title": "Conversor de Nota Fiscal (NFC-e)",
+    "description": "Escaneie o QR Code com a câmera do celular ou digite a chave de 44 dígitos para exportar seus cupons fiscais para Excel, CSV e TXT.",
+    "cta": "Converter Nota Fiscal →"
+  },
+  "copyright": "© {{year}} IA Doc Converter. Todos os direitos reservados."
 }

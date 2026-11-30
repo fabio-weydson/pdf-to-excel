@@ -303,5 +303,12 @@
     "message": "The page you are looking for does not exist or has moved.",
     "back_home": "Back to the converter"
   },
-  "faq_heading": "Frequently asked questions"
+  "faq_heading": "Frequently asked questions",
+  "nfce_card": {
+    "badge": "NEW FEATURE",
+    "title": "NFC-e Receipt Converter",
+    "description": "Scan the QR code with your phone camera or type the 44-digit key to export your Brazilian receipts to Excel, CSV or TXT.",
+    "cta": "Convert a Receipt →"
+  },
+  "copyright": "© {{year}} IA Doc Converter. All rights reserved."
 }
