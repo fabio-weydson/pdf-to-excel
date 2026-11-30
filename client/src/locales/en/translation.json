@@ -88,6 +88,10 @@
           "a": "PDF bank statements and credit card bills. You choose the output format: Excel (.xlsx), CSV or TXT."
         },
         {
+          "q": "Can I convert several PDFs at once?",
+          "a": "Yes. Upload up to 10 PDFs at once and get a single file: in Excel, one sheet per PDF plus a \"Todos\" (all) sheet with every entry and its source file."
+        },
+        {
           "q": "Do I need to install anything?",
           "a": "No. Just upload the file from your browser, on your phone or computer."
         },
@@ -164,6 +168,10 @@
           "a": "Download the statement as PDF from your online banking, upload it here and choose Excel. You get the date, description and amount of each entry."
         },
         {
+          "q": "Can I convert several PDFs at once?",
+          "a": "Yes. Upload up to 10 PDFs at once and get a single file: in Excel, one sheet per PDF plus a \"Todos\" (all) sheet with every entry and its source file."
+        },
+        {
           "q": "Can I use the spreadsheet to track my spending?",
           "a": "Yes. Use Excel filters and pivot tables to group entries by period or spending type."
         },
@@ -205,6 +213,10 @@
         {
           "q": "How do I convert a credit card bill to Excel?",
           "a": "Download the bill as PDF from the bank's app or website, upload it here and choose Excel."
+        },
+        {
+          "q": "Can I convert several PDFs at once?",
+          "a": "Yes. Upload up to 10 PDFs at once and get a single file: in Excel, one sheet per PDF plus a \"Todos\" (all) sheet with every entry and its source file."
         },
         {
           "q": "Which bills work?",
@@ -277,7 +289,9 @@
     "fatura_para_excel": "Credit Card Statement to Excel",
     "fatura_para_txt": "Credit Card Statement to TXT",
     "pdf_with_password": "PDF with Password",
-    "nfc_e": "NF-e Converter"
+    "nfc_e": "NF-e Converter",
+    "nfce_short": "Receipts (NFC-e)",
+    "new_badge": "New"
   },
   "coming_soon": {
     "analyzer_title": "Analyze your spending with AI directly from your credit card bill or bank statement",

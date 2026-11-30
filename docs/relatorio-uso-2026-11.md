@@ -102,7 +102,10 @@ Tamanho dos arquivos: mediana de 196 KB, máximo de 6,7 MB.
 3. **PDF com senha é parte central do fluxo.** Muitas tentativas envolvem PDF protegido. Vale manter a mensagem de senha bem clara e com uma dica de onde encontrar a senha.
 4. **As páginas de banco devem seguir o uso real.** Itaú, Bradesco e Santander aparecem nos dados, e Nubank e Banco do Brasil não. Uma página de **fatura Santander** e de **fatura Bradesco** tem mais evidência a favor do que a de Nubank.
 5. **Cerca de 16% dos documentos legíveis não convertem.** Os 9 documentos "Outro" e os 20 sem banco identificado indicam formatos que o parser ainda não cobre. Daqui em diante, como os arquivos não são mais guardados, esse acompanhamento precisa vir de métricas anônimas (por exemplo, "conversão com 0 lançamentos"), não de cópias.
-6. **O uso caiu a quase zero depois de maio.** Março a maio concentram 55 dos 67 envios. Vale cruzar com o histórico de Google Ads e de indexação para entender o que trouxe esse tráfego e por que ele parou.
+6. **O uso caiu a quase zero depois de maio.** Março a maio concentram 55 dos 67 envios.
+   - **Causa:** o Supabase pausava o projeto por inatividade, e o conversor parava de funcionar.
+   - **Correção:** já foi feita, com um cron que consulta o banco periodicamente para mantê-lo ativo.
+   - **Observação:** a queda não indica perda de interesse. Vale acompanhar se o uso volta com o serviço estável.
 
 ## Limitações
 

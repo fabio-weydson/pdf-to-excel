@@ -90,6 +90,10 @@
           "a": "PDFs de extratos bancários e faturas de cartão de crédito. Você escolhe o formato de saída: Excel (.xlsx), CSV ou TXT."
         },
         {
+          "q": "Posso converter vários PDFs de uma vez?",
+          "a": "Sim. Envie até 10 PDFs de uma vez e receba um só arquivo: no Excel, uma aba para cada PDF e uma aba \"Todos\" com todos os lançamentos e o nome do arquivo de origem."
+        },
+        {
           "q": "Preciso instalar algum programa?",
           "a": "Não. Basta enviar o arquivo pelo navegador, no celular ou no computador."
         },
@@ -166,6 +170,10 @@
           "a": "Baixe o extrato em PDF no internet banking, envie aqui e escolha Excel. Você recebe data, descrição e valor de cada lançamento."
         },
         {
+          "q": "Posso converter vários PDFs de uma vez?",
+          "a": "Sim. Envie até 10 PDFs de uma vez e receba um só arquivo: no Excel, uma aba para cada PDF e uma aba \"Todos\" com todos os lançamentos e o nome do arquivo de origem."
+        },
+        {
           "q": "Posso usar a planilha para controlar meus gastos?",
           "a": "Sim. Use filtros e tabelas dinâmicas do Excel para agrupar os lançamentos por período ou tipo de gasto."
         },
@@ -207,6 +215,10 @@
         {
           "q": "Como converter fatura de cartão para Excel?",
           "a": "Baixe a fatura em PDF no app ou no site do banco, envie aqui e escolha Excel."
+        },
+        {
+          "q": "Posso converter vários PDFs de uma vez?",
+          "a": "Sim. Envie até 10 PDFs de uma vez e receba um só arquivo: no Excel, uma aba para cada PDF e uma aba \"Todos\" com todos os lançamentos e o nome do arquivo de origem."
         },
         {
           "q": "Quais faturas funcionam?",
@@ -412,7 +424,9 @@
     "fatura_para_excel": "Fatura para Excel",
     "fatura_para_txt": "Fatura para TXT",
     "pdf_com_senha": "PDF com Senha",
-    "nfc_e": "Conversor de Nota Fiscal"
+    "nfc_e": "Conversor de Nota Fiscal",
+    "nfce_short": "Nota Fiscal (NFC-e)",
+    "new_badge": "Novo"
   },
   "coming_soon": {
     "analyzer_title": "Analise seus gastos com IA diretamente da fatura do seu cartão ou extrato bancário",

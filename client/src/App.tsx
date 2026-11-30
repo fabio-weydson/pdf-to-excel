@@ -105,9 +105,9 @@ function MainLayout() {
               to={l("/conversor-nota-fiscal")}
               className="flex items-center gap-1.5 text-sm font-bold text-blue-900 hover:text-blue-600 transition-colors"
             >
-              <span>🧾 Nota Fiscal (NFC-e)</span>
+              <span>🧾 {t("nav.nfce_short")}</span>
               <span className="text-[9px] uppercase px-1.5 py-0.5 bg-blue-100 text-blue-700 rounded-full font-bold">
-                NOVO
+                {t("nav.new_badge")}
               </span>
             </Link>
             <Link
@@ -296,9 +296,9 @@ function MainLayout() {
                 </Link>
               </div>
               <div className="flex flex-col gap-3">
-                <h4 className="font-bold text-transparent select-none opacity-0">
-                  Hidden
-                </h4>
+                <span aria-hidden="true" className="block font-bold select-none">
+                  &nbsp;
+                </span>
                 <Link
                   to={l("/fatura-de-cartao-pdf-para-excel")}
                   className="hover:text-blue-600 transition-colors"
@@ -313,9 +313,9 @@ function MainLayout() {
                 </Link>
               </div>
               <div className="flex flex-col gap-3">
-                <h4 className="font-bold text-transparent select-none opacity-0">
-                  Hidden
-                </h4>
+                <span aria-hidden="true" className="block font-bold select-none">
+                  &nbsp;
+                </span>
                 <Link
                   to={l("/pdf-com-senha")}
                   className="hover:text-blue-600 transition-colors"
