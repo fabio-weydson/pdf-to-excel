@@ -4,13 +4,20 @@ import {
   apiService,
   BatchError,
   MAX_BATCH_FILES,
-  type BatchFailure,
+  type BatchFailureReason,
   type ConversionResult,
 } from "../services/apiService";
+import { extractPdfText, PdfPasswordError, toTextFile } from "../services/pdfText";
 
 interface FileUploadProps {
   onConversionComplete: (result: ConversionResult) => void;
   onUploadStart: () => void;
+}
+
+interface Failure {
+  id: string;
+  name: string;
+  reason: BatchFailureReason;
 }
 
 interface SelectedFile {
@@ -40,7 +47,7 @@ export const FileUpload = ({
   const [format, setFormat] = useState<string>("xlsx");
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [failed, setFailed] = useState<BatchFailure[]>([]);
+  const [failed, setFailed] = useState<Failure[]>([]);
   const [summary, setSummary] = useState<string | null>(null);
 
   const addFiles = async (list: FileList | null) => {
@@ -76,6 +83,32 @@ export const FileUpload = ({
   const setPassword = (id: string, password: string) =>
     setItems((prev) => prev.map((i) => (i.id === id ? { ...i, password } : i)));
 
+  /**
+   * Protected PDFs are opened here, in the browser, with the password the user
+   * typed; only their text goes to the server. Unprotected PDFs are uploaded as is.
+   */
+  const prepare = async () => {
+    const ready: { item: SelectedFile; file: File }[] = [];
+    const local: Failure[] = [];
+    for (const item of items) {
+      if (!item.encrypted) {
+        ready.push({ item, file: item.file });
+        continue;
+      }
+      try {
+        const text = await extractPdfText(item.file, item.password);
+        ready.push({ item, file: toTextFile(text, item.file.name) });
+      } catch (err) {
+        local.push({
+          id: item.id,
+          name: item.file.name,
+          reason: err instanceof PdfPasswordError ? err.reason : "unreadable",
+        });
+      }
+    }
+    return { ready, local };
+  };
+
   const handleUploadAndConvert = async () => {
     if (items.length === 0) {
       setError(t("error_missing_file"));
@@ -86,26 +119,42 @@ export const FileUpload = ({
     setError(null);
     setFailed([]);
     setSummary(null);
+
+    const { ready, local } = await prepare();
+    const keepFailed = (list: Failure[]) => {
+      setFailed(list);
+      const ids = new Set(list.map((f) => f.id));
+      setItems((prev) => prev.filter((i) => ids.has(i.id)));
+    };
+
+    if (ready.length === 0) {
+      keepFailed(local);
+      setUploading(false);
+      return;
+    }
+
     onUploadStart();
+    const serverFailures = (list: { index: number; reason: BatchFailureReason }[] = []) =>
+      list
+        .map((f) => ready[f.index] && { id: ready[f.index].item.id, name: ready[f.index].item.file.name, reason: f.reason })
+        .filter((f): f is Failure => Boolean(f));
 
     try {
       const result =
-        items.length === 1
-          ? await apiService.convertFile(items[0].file, format, items[0].password)
-          : await apiService.convertBatch(items, format);
+        ready.length === 1
+          ? await apiService.convertFile(ready[0].file, format)
+          : await apiService.convertBatch(ready.map(({ file }) => ({ file })), format);
 
       onConversionComplete(result);
-      if (result.files) {
-        setSummary(t("batch.summary", { ok: result.files.length, total: items.length }));
+      if (result.files || local.length > 0) {
+        setSummary(t("batch.summary", { ok: result.files?.length ?? 1, total: items.length }));
       }
       // Keep only the files that failed, so the user can fix the password and retry.
-      const failedNow = result.failed ?? [];
-      setFailed(failedNow);
-      const failedIds = new Set(failedNow.map((f) => items[f.index]?.id));
-      setItems((prev) => prev.filter((i) => failedIds.has(i.id)));
+      keepFailed([...local, ...serverFailures(result.failed)]);
     } catch (err: unknown) {
       console.error(err);
-      if (err instanceof BatchError) setFailed(err.failed);
+      const fromServer = err instanceof BatchError ? serverFailures(err.failed) : [];
+      setFailed([...local, ...fromServer]);
       setError(err instanceof Error ? err.message : t("unexpected_error"));
     } finally {
       setUploading(false);
@@ -232,7 +281,7 @@ export const FileUpload = ({
           <p className="font-semibold mb-1">{t("batch.failed_title")}</p>
           <ul className="list-disc pl-5">
             {failed.map((f) => (
-              <li key={`${f.index}-${f.name}`}>
+              <li key={f.id}>
                 {f.name}: {t(`batch.reason.${f.reason}`)}
               </li>
             ))}

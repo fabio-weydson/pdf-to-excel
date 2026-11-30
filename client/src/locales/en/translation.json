@@ -131,7 +131,7 @@
         },
         {
           "q": "My PDF is password protected. Can I convert it?",
-          "a": "Yes. Enter the password before converting. It is used only to open the file for this conversion."
+          "a": "Yes. Enter the password before converting. The file is opened in your browser, and the password is never sent to our server."
         }
       ]
     },
@@ -246,7 +246,7 @@
         },
         {
           "q": "Is the password stored?",
-          "a": "No. The password is used only to open the PDF for this conversion and is not saved."
+          "a": "No. The protected PDF is opened in your own browser: the password is never sent to our server, and only the document text is processed."
         },
         {
           "q": "I forgot the PDF password. Can I still convert it?",

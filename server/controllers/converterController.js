@@ -75,10 +75,15 @@ const storeOutput = async (c, supabase, baseName, output, userId = "anonymous") 
   };
 };
 
-/** Reads one PDF in memory. Throws PASSWORD_REQUIRED / INVALID_PASSWORD / NO_TRANSACTIONS. */
+/**
+ * Reads one upload in memory. Throws PASSWORD_REQUIRED / INVALID_PASSWORD / NO_TRANSACTIONS.
+ * A text/plain upload is text the browser already extracted from a password-protected
+ * PDF (client/src/services/pdfText.ts), so the password never reaches the server.
+ */
 const parsePdf = async (file, password) => {
-  const pdfData = new Uint8Array(await file.arrayBuffer());
-  const text = await extractTextFromPdf(pdfData, password || undefined);
+  const text = String(file.type || "").startsWith("text/plain")
+    ? await file.text()
+    : await extractTextFromPdf(new Uint8Array(await file.arrayBuffer()), password || undefined);
   const transactions = parseBankStatementStr(text);
   if (transactions.length === 0) throw new Error("NO_TRANSACTIONS");
   return transactions;

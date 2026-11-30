@@ -133,7 +133,7 @@
         },
         {
           "q": "Meu PDF tem senha. Consigo converter?",
-          "a": "Sim. Informe a senha antes de converter. Ela é usada só para abrir o arquivo nesta conversão."
+          "a": "Sim. Informe a senha antes de converter. O arquivo é aberto no seu navegador, e a senha não é enviada ao nosso servidor."
         }
       ]
     },
@@ -248,7 +248,7 @@
         },
         {
           "q": "A senha fica armazenada?",
-          "a": "Não. A senha é usada somente para abrir o PDF nesta conversão e não é salva."
+          "a": "Não. O PDF com senha é aberto no seu próprio navegador: a senha não é enviada ao nosso servidor, e só o texto do documento é processado."
         },
         {
           "q": "Esqueci a senha do PDF. Dá para converter?",
@@ -355,7 +355,7 @@
         },
         {
           "q": "A fatura do Santander tem senha. Consigo converter?",
-          "a": "Sim. Informe a senha antes de converter. Ela é usada só para abrir o arquivo nesta conversão e não é salva. Se não souber a senha, consulte o banco."
+          "a": "Sim. Informe a senha antes de converter. O arquivo é aberto no seu navegador, e a senha não é enviada ao nosso servidor. Se não souber a senha, consulte o banco."
         },
         {
           "q": "O que vem na planilha?",
@@ -374,7 +374,7 @@
         },
         {
           "q": "A fatura do Bradesco tem senha. Consigo converter?",
-          "a": "Sim. Informe a senha antes de converter. Ela é usada só para abrir o arquivo nesta conversão e não é salva. Se não souber a senha, consulte o banco."
+          "a": "Sim. Informe a senha antes de converter. O arquivo é aberto no seu navegador, e a senha não é enviada ao nosso servidor. Se não souber a senha, consulte o banco."
         },
         {
           "q": "O que vem na planilha?",
@@ -393,7 +393,7 @@
         },
         {
           "q": "A fatura do Itaú tem senha. Consigo converter?",
-          "a": "Sim. Informe a senha antes de converter. Ela é usada só para abrir o arquivo nesta conversão e não é salva. Se não souber a senha, consulte o banco."
+          "a": "Sim. Informe a senha antes de converter. O arquivo é aberto no seu navegador, e a senha não é enviada ao nosso servidor. Se não souber a senha, consulte o banco."
         },
         {
           "q": "O que vem na planilha?",
