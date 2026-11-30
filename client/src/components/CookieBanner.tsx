@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import { CONSENT_KEY, loadAnalytics } from '../analytics';
 
 export const CookieBanner = () => {
   const { t, i18n } = useTranslation();
@@ -9,14 +10,20 @@ export const CookieBanner = () => {
   const lngPrefix = i18n.language.startsWith('en') ? '/en' : '';
 
   useEffect(() => {
-    const consent = localStorage.getItem('cookie-consent');
+    const consent = localStorage.getItem(CONSENT_KEY);
     if (!consent) {
       setIsVisible(true);
     }
   }, []);
 
   const acceptCookies = () => {
-    localStorage.setItem('cookie-consent', 'true');
+    localStorage.setItem(CONSENT_KEY, 'true');
+    loadAnalytics();
+    setIsVisible(false);
+  };
+
+  const declineCookies = () => {
+    localStorage.setItem(CONSENT_KEY, 'false');
     setIsVisible(false);
   };
 
@@ -31,12 +38,20 @@ export const CookieBanner = () => {
             {t('cookie_banner.policy_link')}
           </Link>.
         </div>
+        <div className="flex gap-3">
+        <button
+          onClick={declineCookies}
+          className="whitespace-nowrap border border-gray-300 text-gray-700 hover:bg-gray-50 font-semibold py-2 px-6 rounded-lg transition-all"
+        >
+          {t('cookie_banner.decline')}
+        </button>
         <button
           onClick={acceptCookies}
           className="whitespace-nowrap bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition-all shadow-md hover:shadow-lg active:scale-95"
         >
           {t('cookie_banner.accept')}
         </button>
+        </div>
       </div>
     </div>
   );

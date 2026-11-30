@@ -127,6 +127,18 @@
       "title": "Converter PDF com Senha para Excel e CSV",
       "description": "Possui um extrato ou fatura em PDF protegido por senha? Nosso conversor suporta arquivos criptografados de forma segura e privada.",
       "keywords": "PDF com senha, converter PDF protegido, extrair dados PDF senha, extrato com senha"
+    },
+    "nfce": {
+      "title": "Conversor de Nota Fiscal NFC-e para Excel, CSV e TXT",
+      "description": "Escaneie o QR Code ou digite a chave de 44 dígitos do cupom fiscal (NFC-e) e exporte os itens para Excel, CSV ou TXT. Grátis e sem cadastro."
+    },
+    "privacy_policy": {
+      "title": "Política de Privacidade e Dados",
+      "description": "Saiba como o MeuGasto trata seus arquivos e dados pessoais: exclusão automática, sem compartilhamento com terceiros e em conformidade com a LGPD."
+    },
+    "not_found": {
+      "title": "Página não encontrada",
+      "description": "A página que você procura não existe ou foi movida."
     }
   },
   "nav": {
@@ -149,7 +161,8 @@
   "cookie_banner": {
     "message": "Utilizamos cookies e processamos dados de acordo com a LGPD para melhorar sua experiência. Ao continuar, você concorda com nossa",
     "policy_link": "Política de Privacidade e Dados",
-    "accept": "Aceitar tudo"
+    "accept": "Aceitar tudo",
+    "decline": "Recusar"
   },
   "privacy_policy": {
     "title": "Política de Privacidade e Proteção de Dados (LGPD)",
@@ -159,5 +172,10 @@
   "password_label": "Senha do PDF (se houver)",
   "password_placeholder": "Digite a senha do arquivo",
   "password_required_error": "Este PDF está protegido por senha. Por favor, informe a senha.",
-  "incorrect_password_error": "Senha incorreta ou arquivo corrompido. Tente novamente."
+  "incorrect_password_error": "Senha incorreta ou arquivo corrompido. Tente novamente.",
+  "not_found": {
+    "heading": "Página não encontrada",
+    "message": "A página que você procura não existe ou foi movida.",
+    "back_home": "Voltar para o conversor"
+  }
 }

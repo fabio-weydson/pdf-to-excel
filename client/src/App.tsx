@@ -17,6 +17,22 @@ import { FeedbackWidget } from "./components/FeedbackWidget";
 import { NFCeConverterPage } from "./pages/NFCeConverterPage";
 import "./i18n";
 import { useTranslation } from "react-i18next";
+import { findSeoRoute, localizedPath, switchLanguagePath } from "./seo/routes";
+import { applyHead, buildHead } from "./seo/head";
+
+const LANDING_SLUGS = [
+  "extrato-para-excel",
+  "extrato-para-csv",
+  "fatura-de-cartao-pdf-para-excel",
+  "fatura-de-cartao-pdf-para-csv",
+  "fatura-de-cartao-pdf-para-txt",
+  "pdf-para-excel",
+  "pdf-para-csv",
+  "pdf-to-excel",
+  "pdf-to-csv",
+  "pdf-com-senha",
+  "pdf-with-password",
+];
 
 // Component to handle language synchronization from URL
 function LanguageHandler() {
@@ -42,81 +58,23 @@ function MainLayout() {
   const navigate = useNavigate();
 
   const isEnglish = i18n.language === "en";
-  const lngPrefix = isEnglish ? "/en" : "";
 
-  const getSeoKey = (pathname: string) => {
-    // Remove /en prefix if present to match keys
-    const pathWithoutLng = pathname.replace(/^\/en/, "") || "/";
-
-    switch (pathWithoutLng) {
-      case "/pdf-to-csv":
-        return "pdf_to_csv";
-      case "/pdf-to-excel":
-        return "pdf_to_excel";
-      case "/extrato-para-csv":
-        return "extrato_para_csv";
-      case "/extrato-para-excel":
-        return "extrato_para_excel";
-      case "/analisador-de-gastos":
-        return "analisador_de_gastos";
-      case "/fatura-de-cartao-pdf-para-csv":
-        return "fatura_para_csv";
-      case "/fatura-de-cartao-pdf-para-excel":
-        return "fatura_para_excel";
-      case "/fatura-de-cartao-pdf-para-txt":
-        return "fatura_para_txt";
-      case "/pdf-com-senha":
-      case "/pdf-with-password":
-        return i18n.language === "en" ? "pdf_with_password" : "pdf_com_senha";
-      case "/politica-de-dados":
-        return "privacy_policy";
-      default:
-        return "default";
-    }
-  };
-
-  const seoKey = getSeoKey(location.pathname);
+  const seoKey = findSeoRoute(location.pathname)?.seoKey ?? "default";
 
   useEffect(() => {
-    const title = t(`seo.${seoKey}.title`);
-    const description = t(`seo.${seoKey}.description`);
-    const keywords = t(`seo.${seoKey}.keywords`);
-
-    document.title = title;
-
-    let metaDescription = document.querySelector('meta[name="description"]');
-    if (!metaDescription) {
-      metaDescription = document.createElement("meta");
-      metaDescription.setAttribute("name", "description");
-      document.head.appendChild(metaDescription);
-    }
-    metaDescription.setAttribute("content", description);
-
-    let metaKeywords = document.querySelector('meta[name="keywords"]');
-    if (!metaKeywords) {
-      metaKeywords = document.createElement("meta");
-      metaKeywords.setAttribute("name", "keywords");
-      document.head.appendChild(metaKeywords);
-    }
-    metaKeywords.setAttribute("content", keywords);
-  }, [seoKey, t, i18n.language]);
+    applyHead(buildHead(location.pathname, i18n.t.bind(i18n)));
+  }, [location.pathname, i18n, i18n.language]);
 
   const changeLanguage = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const newLng = e.target.value; // 'en' or 'pt-BR'
-    const pathWithoutLng = location.pathname.replace(/^\/en/, "") || "/";
-
-    if (newLng === "en") {
-      navigate(`/en${pathWithoutLng === "/" ? "" : pathWithoutLng}`);
-    } else {
-      navigate(`${pathWithoutLng}`);
-    }
+    const newLng = e.target.value === "en" ? "en" : "pt-BR";
+    navigate(switchLanguagePath(location.pathname, newLng));
   };
 
   const handleUploadStart = () => {
     setLastResult(null);
   };
 
-  const l = (path: string) => `${lngPrefix}${path}`;
+  const l = (path: string) => localizedPath(path, isEnglish ? "en" : "pt-BR");
 
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col">
@@ -268,76 +226,8 @@ function MainLayout() {
               </div>
             }
           />
-          {/* Mirrors */}
           <Route
-            path="fatura-de-cartao-pdf-para-csv"
-            element={
-              <Home
-                setLastResult={setLastResult}
-                lastResult={lastResult}
-                handleUploadStart={handleUploadStart}
-                seoKey="fatura_para_csv"
-              />
-            }
-          />
-          <Route
-            path="fatura-de-cartao-pdf-para-excel"
-            element={
-              <Home
-                setLastResult={setLastResult}
-                lastResult={lastResult}
-                handleUploadStart={handleUploadStart}
-                seoKey="fatura_para_excel"
-              />
-            }
-          />
-          <Route
-            path="extrato-para-excel"
-            element={
-              <Home
-                setLastResult={setLastResult}
-                lastResult={lastResult}
-                handleUploadStart={handleUploadStart}
-                seoKey="extrato_para_excel"
-              />
-            }
-          />
-          <Route
-            path="extrato-para-csv"
-            element={
-              <Home
-                setLastResult={setLastResult}
-                lastResult={lastResult}
-                handleUploadStart={handleUploadStart}
-                seoKey="extrato_para_csv"
-              />
-            }
-          />
-
-          <Route
-            path="pdf-com-senha"
-            element={
-              <Home
-                setLastResult={setLastResult}
-                lastResult={lastResult}
-                handleUploadStart={handleUploadStart}
-                seoKey="pdf_com_senha"
-              />
-            }
-          />
-          <Route
-            path="pdf-with-password"
-            element={
-              <Home
-                setLastResult={setLastResult}
-                lastResult={lastResult}
-                handleUploadStart={handleUploadStart}
-                seoKey="pdf_with_password"
-              />
-            }
-          />
-          <Route
-            path="*"
+            index
             element={
               <Home
                 setLastResult={setLastResult}
@@ -347,6 +237,21 @@ function MainLayout() {
               />
             }
           />
+          {LANDING_SLUGS.map((slug) => (
+            <Route
+              key={slug}
+              path={slug}
+              element={
+                <Home
+                  setLastResult={setLastResult}
+                  lastResult={lastResult}
+                  handleUploadStart={handleUploadStart}
+                  seoKey={seoKey}
+                />
+              }
+            />
+          ))}
+          <Route path="*" element={<NotFound homePath={l("/")} />} />
         </Routes>
         <div
           id="footer"
@@ -376,7 +281,7 @@ function MainLayout() {
                   {t("nav.extrato_para_csv")}
                 </Link>
                 <Link
-                  to={l("/nfc-e")}
+                  to={l("/conversor-nota-fiscal")}
                   className="hover:text-blue-600 transition-colors"
                 >
                   {t("nav.nfc_e")}
@@ -404,7 +309,7 @@ function MainLayout() {
                   Hidden
                 </h4>
                 <Link
-                  to={l(isEnglish ? "/pdf-with-password" : "/pdf-com-senha")}
+                  to={l("/pdf-com-senha")}
                   className="hover:text-blue-600 transition-colors"
                 >
                   {t(isEnglish ? "nav.pdf_with_password" : "nav.pdf_com_senha")}
@@ -471,7 +376,7 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
           </div>
         </div>
         <Link
-          to="/conversor-nota-fiscal"
+          to={localizedPath("/conversor-nota-fiscal", i18n.language === "en" ? "en" : "pt-BR")}
           className="w-full sm:w-auto px-6 py-3.5 bg-white text-blue-900 font-bold text-xs rounded-2xl shadow-lg hover:bg-blue-50 transition-all text-center whitespace-nowrap active:scale-95"
         >
           Converter Nota Fiscal →
@@ -571,6 +476,20 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
       </div>
 
       <FeedbackWidget />
+    </div>
+  );
+}
+
+function NotFound({ homePath }: { homePath: string }) {
+  const { t } = useTranslation();
+  return (
+    <div className="w-full max-w-2xl bg-white p-8 md:p-12 rounded-2xl shadow-xl border border-gray-100 text-center">
+      <p className="text-6xl font-black text-blue-900 mb-4">404</p>
+      <h1 className="text-2xl font-bold text-gray-900 mb-3">{t("not_found.heading")}</h1>
+      <p className="text-gray-600 mb-8">{t("not_found.message")}</p>
+      <Link to={homePath} className="text-blue-600 font-bold hover:underline">
+        ← {t("not_found.back_home")}
+      </Link>
     </div>
   );
 }

@@ -1,0 +1,9 @@
+# Old or duplicate URLs -> canonical page (Cloudflare Pages)
+/pdf-to-excel             /pdf-para-excel           301
+/pdf-to-csv               /pdf-para-csv             301
+/pdf-with-password        /pdf-com-senha            301
+/nfc-e                    /conversor-nota-fiscal    301
+/nfc-e-converter          /conversor-nota-fiscal    301
+/en/pdf-com-senha         /en/pdf-with-password     301
+/en/conversor-nota-fiscal /en/nfc-e-converter       301
+/en/nfc-e                 /en/nfc-e-converter       301

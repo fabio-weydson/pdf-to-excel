@@ -125,6 +125,18 @@
       "title": "Convert Password Protected PDF to Excel & CSV",
       "description": "Have a password protected bank statement or bill PDF? Our converter supports encrypted files securely and privately.",
       "keywords": "password protected PDF, convert encrypted PDF, extract locked PDF data, bank statement password"
+    },
+    "nfce": {
+      "title": "NFC-e Receipt Converter to Excel, CSV and TXT",
+      "description": "Scan the QR code or type the 44-digit key of a Brazilian NFC-e receipt and export its items to Excel, CSV or TXT. Free, no sign-up."
+    },
+    "privacy_policy": {
+      "title": "Privacy and Data Policy",
+      "description": "How MeuGasto handles your files and personal data: automatic deletion, no sharing with third parties, compliant with Brazil's LGPD."
+    },
+    "not_found": {
+      "title": "Page not found",
+      "description": "The page you are looking for does not exist or has moved."
     }
   },
   "nav": {
@@ -147,7 +159,8 @@
   "cookie_banner": {
     "message": "We use cookies and process data in accordance with privacy regulations to improve your experience. By continuing, you agree to our",
     "policy_link": "Privacy and Data Policy",
-    "accept": "Accept all"
+    "accept": "Accept all",
+    "decline": "Decline"
   },
   "privacy_policy": {
     "title": "Privacy and Data Protection Policy",
@@ -157,5 +170,10 @@
   "password_label": "PDF Password (if any)",
   "password_placeholder": "Enter file password",
   "password_required_error": "This PDF is password protected. Please provide the password.",
-  "incorrect_password_error": "Incorrect password or corrupted file. Please try again."
+  "incorrect_password_error": "Incorrect password or corrupted file. Please try again.",
+  "not_found": {
+    "heading": "Page not found",
+    "message": "The page you are looking for does not exist or has moved.",
+    "back_home": "Back to the converter"
+  }
 }
