@@ -13,6 +13,7 @@ on:
     paths:
       - "server/**"
       - ".github/workflows/deploy-server.yml"
+      - ".github/scripts/verify-cloudflare-token.sh"
   workflow_dispatch:
 
 concurrency:
@@ -46,6 +47,15 @@ jobs:
 
       - name: Check syntax
         run: for f in index.js controllers/*.js routes/*.js services/*.js; do node --check "$f"; done
+
+      - name: Verify Cloudflare token
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        working-directory: .
+        run: >
+          .github/scripts/verify-cloudflare-token.sh
+          "D1 metrics database=accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database/3bb6963e-487a-4037-b0cb-0c40fa994cc2"
+          "Worker script=accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/pdf-converter-backend/settings"
+          "Worker custom domains=accounts/$CLOUDFLARE_ACCOUNT_ID/workers/domains"
 
       - name: Apply metrics schema (idempotent)
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}

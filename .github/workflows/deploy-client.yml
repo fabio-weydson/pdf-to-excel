@@ -11,6 +11,7 @@ on:
     paths:
       - "client/**"
       - ".github/workflows/deploy-client.yml"
+      - ".github/scripts/verify-cloudflare-token.sh"
   workflow_dispatch:
 
 concurrency:
@@ -48,6 +49,13 @@ jobs:
         env:
           VITE_API_URL: https://backend.meugasto.app.br/api
           VITE_API_SECRET: ${{ secrets.VITE_API_SECRET }}
+
+      - name: Verify Cloudflare token
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        working-directory: .
+        run: >
+          .github/scripts/verify-cloudflare-token.sh
+          "Pages project=accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT"
 
       - name: Deploy to Cloudflare Pages
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
