@@ -265,6 +265,82 @@
     "not_found": {
       "title": "Página não encontrada",
       "description": "A página que você procura não existe ou foi movida."
+    },
+    "extrato_nubank": {
+      "title": "Converter Extrato do Nubank para Excel",
+      "description": "Transforme o extrato do Nubank em PDF numa planilha Excel ou CSV, com data, descrição e valor de cada lançamento.",
+      "keywords": "extrato Nubank, extrato Nubank excel, extrato Nubank pdf para excel, converter extrato Nubank",
+      "faq": [
+        {
+          "q": "Como baixar o extrato do Nubank em PDF?",
+          "a": "Acesse o extrato no app ou no site do Nubank, procure a opção de exportar ou baixar em PDF e salve o arquivo. Depois envie o PDF aqui."
+        },
+        {
+          "q": "Posso converter o extrato do Nubank para Excel?",
+          "a": "Sim. Envie o PDF, escolha Excel (.xlsx) e baixe a planilha com data, descrição e valor de cada lançamento."
+        },
+        {
+          "q": "A conversão não encontrou as transações. O que fazer?",
+          "a": "Use o PDF original baixado do Nubank, e não uma foto ou escaneamento. Se o problema continuar, avise pelo formulário de feedback."
+        }
+      ]
+    },
+    "extrato_itau": {
+      "title": "Converter Extrato do Itaú para Excel",
+      "description": "Transforme o extrato do Itaú em PDF numa planilha Excel ou CSV, com data, descrição e valor de cada lançamento.",
+      "keywords": "extrato Itaú, extrato Itaú excel, extrato Itaú pdf para excel, converter extrato Itaú",
+      "faq": [
+        {
+          "q": "Como baixar o extrato do Itaú em PDF?",
+          "a": "Acesse o extrato no app ou no site do Itaú, procure a opção de exportar ou baixar em PDF e salve o arquivo. Depois envie o PDF aqui."
+        },
+        {
+          "q": "Posso converter o extrato do Itaú para Excel?",
+          "a": "Sim. Envie o PDF, escolha Excel (.xlsx) e baixe a planilha com data, descrição e valor de cada lançamento."
+        },
+        {
+          "q": "A conversão não encontrou as transações. O que fazer?",
+          "a": "Use o PDF original baixado do Itaú, e não uma foto ou escaneamento. Se o problema continuar, avise pelo formulário de feedback."
+        }
+      ]
+    },
+    "extrato_bradesco": {
+      "title": "Converter Extrato do Bradesco para Excel",
+      "description": "Transforme o extrato do Bradesco em PDF numa planilha Excel ou CSV, com data, descrição e valor de cada lançamento.",
+      "keywords": "extrato Bradesco, extrato Bradesco excel, extrato Bradesco pdf para excel, converter extrato Bradesco",
+      "faq": [
+        {
+          "q": "Como baixar o extrato do Bradesco em PDF?",
+          "a": "Acesse o extrato no app ou no site do Bradesco, procure a opção de exportar ou baixar em PDF e salve o arquivo. Depois envie o PDF aqui."
+        },
+        {
+          "q": "Posso converter o extrato do Bradesco para Excel?",
+          "a": "Sim. Envie o PDF, escolha Excel (.xlsx) e baixe a planilha com data, descrição e valor de cada lançamento."
+        },
+        {
+          "q": "A conversão não encontrou as transações. O que fazer?",
+          "a": "Use o PDF original baixado do Bradesco, e não uma foto ou escaneamento. Se o problema continuar, avise pelo formulário de feedback."
+        }
+      ]
+    },
+    "extrato_banco_do_brasil": {
+      "title": "Converter Extrato do Banco do Brasil para Excel",
+      "description": "Transforme o extrato do Banco do Brasil em PDF numa planilha Excel ou CSV, com data, descrição e valor de cada lançamento.",
+      "keywords": "extrato Banco do Brasil, extrato Banco do Brasil excel, extrato Banco do Brasil pdf para excel, converter extrato Banco do Brasil",
+      "faq": [
+        {
+          "q": "Como baixar o extrato do Banco do Brasil em PDF?",
+          "a": "Acesse o extrato no app ou no site do Banco do Brasil, procure a opção de exportar ou baixar em PDF e salve o arquivo. Depois envie o PDF aqui."
+        },
+        {
+          "q": "Posso converter o extrato do Banco do Brasil para Excel?",
+          "a": "Sim. Envie o PDF, escolha Excel (.xlsx) e baixe a planilha com data, descrição e valor de cada lançamento."
+        },
+        {
+          "q": "A conversão não encontrou as transações. O que fazer?",
+          "a": "Use o PDF original baixado do Banco do Brasil, e não uma foto ou escaneamento. Se o problema continuar, avise pelo formulário de feedback."
+        }
+      ]
     }
   },
   "nav": {

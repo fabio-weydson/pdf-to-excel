@@ -33,6 +33,10 @@ const LANDING_SLUGS = [
   "pdf-to-csv",
   "pdf-com-senha",
   "pdf-with-password",
+  "extrato-nubank-para-excel",
+  "extrato-itau-para-excel",
+  "extrato-bradesco-para-excel",
+  "extrato-banco-do-brasil-para-excel",
 ];
 
 // Component to handle language synchronization from URL

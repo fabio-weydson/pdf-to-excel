@@ -47,6 +47,11 @@ const PAGES: PagePair[] = [
   { pt: "/pdf-com-senha", en: "/en/pdf-with-password", seoKey: "pdf_com_senha", enSeoKey: "pdf_with_password", priority: 0.8 },
   // The NFC-e page content is Portuguese only, so the /en URL is not indexed.
   { pt: "/conversor-nota-fiscal", en: "/en/nfc-e-converter", seoKey: "nfce", enIndexable: false, priority: 0.9 },
+  // Bank pages: Portuguese content only, so the /en URL is not indexed.
+  { pt: "/extrato-nubank-para-excel", en: "/en/extrato-nubank-para-excel", seoKey: "extrato_nubank", enIndexable: false, priority: 0.8 },
+  { pt: "/extrato-itau-para-excel", en: "/en/extrato-itau-para-excel", seoKey: "extrato_itau", enIndexable: false, priority: 0.8 },
+  { pt: "/extrato-bradesco-para-excel", en: "/en/extrato-bradesco-para-excel", seoKey: "extrato_bradesco", enIndexable: false, priority: 0.8 },
+  { pt: "/extrato-banco-do-brasil-para-excel", en: "/en/extrato-banco-do-brasil-para-excel", seoKey: "extrato_banco_do_brasil", enIndexable: false, priority: 0.8 },
   // "Coming soon" page: thin content, keep it out of the index until it ships.
   { pt: "/analisador-de-gastos", en: "/en/analisador-de-gastos", seoKey: "analisador_de_gastos", indexable: false, priority: 0.1 },
   { pt: "/politica-de-dados", en: "/en/politica-de-dados", seoKey: "privacy_policy", priority: 0.2, changefreq: "yearly" },
