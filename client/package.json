@@ -15,6 +15,7 @@
     "@supabase/supabase-js": "^2.89.0",
     "axios": "^1.13.2",
     "hono": "^4.11.3",
+    "html5-qrcode": "^2.3.8",
     "i18next": "^25.7.3",
     "i18next-browser-languagedetector": "^8.2.0",
     "react": "^19.2.0",

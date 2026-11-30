@@ -1,5 +1,5 @@
 {
-  "title": "Bank Statement Converter",
+  "title": "My Spents",
   "meta_title": "Bank Statement Converter PDF to Excel, CSV or Text",
   "description": "Upload your PDF bank statements and convert them to Excel, CSV, or Text instantly.",
   "upload_label": "Upload Bank Statement (PDF)",
@@ -136,7 +136,8 @@
     "fatura_para_csv": "Credit Card Statement to CSV",
     "fatura_para_excel": "Credit Card Statement to Excel",
     "fatura_para_txt": "Credit Card Statement to TXT",
-    "pdf_with_password": "PDF with Password"
+    "pdf_with_password": "PDF with Password",
+    "nfc_e": "NF-e Converter"
   },
   "coming_soon": {
     "analyzer_title": "Analyze your spending with AI directly from your credit card bill or bank statement",

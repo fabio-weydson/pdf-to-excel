@@ -14,6 +14,7 @@ import { LiveStats } from "./components/LiveStats";
 import { Testimonials } from "./components/Testimonials";
 import { TestimonialForm } from "./components/TestimonialForm";
 import { FeedbackWidget } from "./components/FeedbackWidget";
+import { NFCeConverterPage } from "./pages/NFCeConverterPage";
 import "./i18n";
 import { useTranslation } from "react-i18next";
 
@@ -135,6 +136,15 @@ function MainLayout() {
 
           <nav className="hidden lg:flex items-center gap-6">
             <Link
+              to={l("/conversor-nota-fiscal")}
+              className="flex items-center gap-1.5 text-sm font-bold text-blue-900 hover:text-blue-600 transition-colors"
+            >
+              <span>🧾 Nota Fiscal (NFC-e)</span>
+              <span className="text-[9px] uppercase px-1.5 py-0.5 bg-blue-100 text-blue-700 rounded-full font-bold">
+                NOVO
+              </span>
+            </Link>
+            <Link
               to={l("/fatura-de-cartao-pdf-para-csv")}
               className="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors"
             >
@@ -200,6 +210,8 @@ function MainLayout() {
 
       <main className="flex-1 flex flex-col items-center justify-center p-4 py-12">
         <Routes>
+          <Route path="conversor-nota-fiscal" element={<NFCeConverterPage />} />
+          <Route path="nfc-e-converter" element={<NFCeConverterPage />} />
           <Route
             path="politica-de-dados"
             element={
@@ -341,25 +353,68 @@ function MainLayout() {
           className="flex justify-center gap-4 mt-20 items-center text-gray-500 flex-col w-full max-w-4xl px-4 mx-auto"
         >
           <div className="w-full border-t border-gray-200 pt-10">
-            <div id="text-seo" className="text-sm leading-relaxed text-center mb-8">
+            <div
+              id="text-seo"
+              className="text-sm leading-relaxed text-center mb-8"
+            >
               {t("footer_text")}
             </div>
-            
+
             <div className="grid grid-cols-2 md:grid-cols-3 gap-6 text-sm text-center mb-6">
               <div className="flex flex-col gap-3">
                 <h4 className="font-bold text-gray-800">{t("features")}</h4>
-                <Link to={l("/extrato-para-excel")} className="hover:text-blue-600 transition-colors">{t("nav.extrato_para_excel")}</Link>
-                <Link to={l("/extrato-para-csv")} className="hover:text-blue-600 transition-colors">{t("nav.extrato_para_csv")}</Link>
+                <Link
+                  to={l("/extrato-para-excel")}
+                  className="hover:text-blue-600 transition-colors"
+                >
+                  {t("nav.extrato_para_excel")}
+                </Link>
+                <Link
+                  to={l("/extrato-para-csv")}
+                  className="hover:text-blue-600 transition-colors"
+                >
+                  {t("nav.extrato_para_csv")}
+                </Link>
+                <Link
+                  to={l("/nfc-e")}
+                  className="hover:text-blue-600 transition-colors"
+                >
+                  {t("nav.nfc_e")}
+                </Link>
               </div>
               <div className="flex flex-col gap-3">
-                <h4 className="font-bold text-transparent select-none opacity-0">Hidden</h4>
-                <Link to={l("/fatura-de-cartao-pdf-para-excel")} className="hover:text-blue-600 transition-colors">{t("nav.fatura_para_excel")}</Link>
-                <Link to={l("/fatura-de-cartao-pdf-para-csv")} className="hover:text-blue-600 transition-colors">{t("nav.fatura_para_csv")}</Link>
+                <h4 className="font-bold text-transparent select-none opacity-0">
+                  Hidden
+                </h4>
+                <Link
+                  to={l("/fatura-de-cartao-pdf-para-excel")}
+                  className="hover:text-blue-600 transition-colors"
+                >
+                  {t("nav.fatura_para_excel")}
+                </Link>
+                <Link
+                  to={l("/fatura-de-cartao-pdf-para-csv")}
+                  className="hover:text-blue-600 transition-colors"
+                >
+                  {t("nav.fatura_para_csv")}
+                </Link>
               </div>
               <div className="flex flex-col gap-3">
-                 <h4 className="font-bold text-transparent select-none opacity-0">Hidden</h4>
-                <Link to={l(isEnglish ? "/pdf-with-password" : "/pdf-com-senha")} className="hover:text-blue-600 transition-colors">{t(isEnglish ? "nav.pdf_with_password" : "nav.pdf_com_senha")}</Link>
-                <Link to={l("/analisador-de-gastos")} className="hover:text-purple-600 transition-colors">{t("nav.analisador_de_gastos")}</Link>
+                <h4 className="font-bold text-transparent select-none opacity-0">
+                  Hidden
+                </h4>
+                <Link
+                  to={l(isEnglish ? "/pdf-with-password" : "/pdf-com-senha")}
+                  className="hover:text-blue-600 transition-colors"
+                >
+                  {t(isEnglish ? "nav.pdf_with_password" : "nav.pdf_com_senha")}
+                </Link>
+                <Link
+                  to={l("/analisador-de-gastos")}
+                  className="hover:text-purple-600 transition-colors"
+                >
+                  {t("nav.analisador_de_gastos")}
+                </Link>
               </div>
             </div>
           </div>
@@ -396,7 +451,32 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
 
       <LiveStats />
 
-      <div className="mb-8" />
+      {/* Prominent NFC-e CTA Card */}
+      <div className="w-full bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 my-8 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 border border-blue-800">
+        <div className="flex items-center gap-4 text-center sm:text-left">
+          <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-3xl shrink-0">
+            🧾
+          </div>
+          <div>
+            <div className="inline-block px-2.5 py-0.5 bg-blue-500/20 text-blue-200 text-[10px] font-bold rounded-full border border-blue-400/30 uppercase tracking-wider mb-1">
+              NOVA FUNCIONALIDADE
+            </div>
+            <h3 className="text-xl font-black">
+              Conversor de Nota Fiscal (NFC-e)
+            </h3>
+            <p className="text-xs text-blue-200 mt-1 max-w-lg">
+              Escaneie o QR Code com a câmera do celular ou digite a chave de 44
+              dígitos para exportar seus cupons fiscais para Excel, CSV e TXT.
+            </p>
+          </div>
+        </div>
+        <Link
+          to="/conversor-nota-fiscal"
+          className="w-full sm:w-auto px-6 py-3.5 bg-white text-blue-900 font-bold text-xs rounded-2xl shadow-lg hover:bg-blue-50 transition-all text-center whitespace-nowrap active:scale-95"
+        >
+          Converter Nota Fiscal →
+        </Link>
+      </div>
 
       <FileUpload
         onConversionComplete={setLastResult}

@@ -1,5 +1,5 @@
 {
-  "title": "Conversor de Extrato Bancário",
+  "title": "Meu Gasto",
   "meta_title": "Conversor de Extrato Bancário PDF para Excel, CSV ou Texto",
   "description": "Carregue seus PDFs de extratos bancários e converta-os para Excel, CSV ou Texto instantaneamente. Analise seus gastos com o poder da IA (em breve).",
   "upload_label": "Carregar Extrato Bancário (PDF)",
@@ -138,7 +138,8 @@
     "fatura_para_csv": "Fatura para CSV",
     "fatura_para_excel": "Fatura para Excel",
     "fatura_para_txt": "Fatura para TXT",
-    "pdf_com_senha": "PDF com Senha"
+    "pdf_com_senha": "PDF com Senha",
+    "nfc_e": "Conversor de Nota Fiscal"
   },
   "coming_soon": {
     "analyzer_title": "Analise seus gastos com IA diretamente da fatura do seu cartão ou extrato bancário",

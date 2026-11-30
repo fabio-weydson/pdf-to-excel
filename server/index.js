@@ -7,6 +7,7 @@ import ptBRTranslations from "./locales/pt-BR/translation.json" with { type: "js
 import enTranslations from "./locales/en/translation.json" with { type: "json" };
 
 import converterRoutes from "./routes/converterRoutes.js";
+import nfceRoutes from "./routes/nfceRoutes.js";
 
 // Load environment variables for local Node.js development
 if (typeof process !== "undefined" && process.env.NODE_ENV !== "production") {
@@ -141,5 +142,6 @@ app.onError((err, c) => {
 });
 
 app.route("/api", converterRoutes);
+app.route("/api", nfceRoutes);
 
 export default app;
