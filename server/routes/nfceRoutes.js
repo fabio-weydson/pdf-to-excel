@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { scrapeNfce, parseAccessKeyInfo, validateAccessKey } from "../services/nfce-scraper.js";
 import { exportToXlsx, exportToCsv, exportToTxt } from "../services/nfce-exporters.js";
 import { saveNfceToDatabase, getPriceComparison } from "../services/dbService.js";
+import { rateLimit } from "../services/rateLimit.js";
 
 const nfceRoutes = new Hono();
 
@@ -33,7 +34,7 @@ nfceRoutes.post("/nfce/validate-key", async (c) => {
  * POST /api/nfce/fetch
  * Receives URL or Key, scrapes SEFAZ, returns structured JSON and saves to Supabase asynchronously
  */
-nfceRoutes.post("/nfce/fetch", async (c) => {
+nfceRoutes.post("/nfce/fetch", rateLimit("NFCE_LIMITER"), async (c) => {
   try {
     const body = await c.req.json();
     const input = body?.input || body?.url || body?.key;
@@ -81,7 +82,7 @@ nfceRoutes.get("/nfce/prices", async (c) => {
  * POST /api/nfce/export
  * Receives NFC-e JSON payload and format ('xlsx', 'csv', 'txt', 'json'), returns file
  */
-nfceRoutes.post("/nfce/export", async (c) => {
+nfceRoutes.post("/nfce/export", rateLimit("NFCE_LIMITER"), async (c) => {
   try {
     const body = await c.req.json();
     const { nfceData, format = "xlsx" } = body;

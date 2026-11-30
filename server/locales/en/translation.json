@@ -11,5 +11,6 @@
   "incorrect_password_error": "Incorrect password or corrupted file. Please try again.",
   "batch_too_many": "Upload up to {{max}} files at a time.",
   "batch_too_large": "The files add up to more than 30 MB. Upload smaller batches.",
-  "batch_all_failed": "None of the files could be converted."
+  "batch_all_failed": "None of the files could be converted.",
+  "rate_limited": "Too many requests. Wait a minute and try again."
 }

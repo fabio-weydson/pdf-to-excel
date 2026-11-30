@@ -28,3 +28,22 @@ crons = ["*/15 * * * *"]
 binding = "METRICS"
 database_name = "meugasto-metrics"
 database_id = "3bb6963e-487a-4037-b0cb-0c40fa994cc2"
+
+# Per-IP rate limits (services/rateLimit.js). Period is 60s; limits are requests per IP.
+[[unsafe.bindings]]
+name = "CONVERT_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+[[unsafe.bindings]]
+name = "NFCE_LIMITER"
+type = "ratelimit"
+namespace_id = "1002"
+simple = { limit = 10, period = 60 }
+
+[[unsafe.bindings]]
+name = "FEEDBACK_LIMITER"
+type = "ratelimit"
+namespace_id = "1003"
+simple = { limit = 5, period = 60 }

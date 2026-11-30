@@ -11,5 +11,6 @@
   "incorrect_password_error": "Senha incorreta ou arquivo corrompido. Tente novamente.",
   "batch_too_many": "Envie até {{max}} arquivos por vez.",
   "batch_too_large": "Os arquivos somam mais de 30 MB. Envie em lotes menores.",
-  "batch_all_failed": "Não foi possível converter nenhum dos arquivos."
+  "batch_all_failed": "Não foi possível converter nenhum dos arquivos.",
+  "rate_limited": "Muitas requisições. Aguarde um minuto e tente novamente."
 }
