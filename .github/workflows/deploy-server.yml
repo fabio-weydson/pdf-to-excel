@@ -51,9 +51,12 @@ jobs:
       - name: Verify Cloudflare token
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
         working-directory: .
+        env:
+          VERIFY_POST_BODY: '{"sql":"SELECT 1"}'
         run: >
           .github/scripts/verify-cloudflare-token.sh
           "D1 metrics database=accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database/3bb6963e-487a-4037-b0cb-0c40fa994cc2"
+          "D1 query (Edit)=POST accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database/3bb6963e-487a-4037-b0cb-0c40fa994cc2/query"
           "Worker script=accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/pdf-converter-backend/settings"
           "Worker custom domains=accounts/$CLOUDFLARE_ACCOUNT_ID/workers/domains"
 

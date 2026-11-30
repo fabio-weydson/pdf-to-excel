@@ -56,6 +56,7 @@ jobs:
         run: >
           .github/scripts/verify-cloudflare-token.sh
           "Pages project=accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT"
+          "Pages deploy (Edit)=accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT/upload-token"
 
       - name: Deploy to Cloudflare Pages
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
