@@ -8,6 +8,7 @@ import enTranslations from "./locales/en/translation.json" with { type: "json" }
 
 import converterRoutes from "./routes/converterRoutes.js";
 import nfceRoutes from "./routes/nfceRoutes.js";
+import { deleteExpiredFiles } from "./services/cleanupService.js";
 
 // Load environment variables for local Node.js development
 if (typeof process !== "undefined" && process.env.NODE_ENV !== "production") {
@@ -144,4 +145,22 @@ app.onError((err, c) => {
 app.route("/api", converterRoutes);
 app.route("/api", nfceRoutes);
 
-export default app;
+/**
+ * Cron trigger (wrangler.toml [triggers]): removes converted files older than 1 hour.
+ */
+async function scheduled(_event, env, ctx) {
+  if (!env.SUPABASE_URL || !env.SUPABASE_KEY) {
+    console.error("cleanup skipped: Supabase not configured");
+    return;
+  }
+  const supabase = createClient(env.SUPABASE_URL, env.SUPABASE_KEY);
+  ctx.waitUntil(
+    deleteExpiredFiles(supabase)
+      .then((count) => console.log(`cleanup: removed ${count} expired file(s)`))
+      .catch((err) => console.error("cleanup failed:", err.message)),
+  );
+}
+
+// `fetch` keeps entry-node.js (app.fetch) and the Worker runtime working;
+// `scheduled` is only invoked by Workers cron triggers.
+export default { fetch: app.fetch, scheduled };

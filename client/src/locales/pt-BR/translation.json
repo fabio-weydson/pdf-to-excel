@@ -40,7 +40,7 @@
   "files_converted_count": "arquivos processados com segurança hoje",
   "lgpd": {
     "title": "Proteção de Dados Garantida",
-    "description": "Estamos em conformidade com a LGPD. Seus dados são processados de forma segura e não são armazenados."
+    "description": "Estamos em conformidade com a LGPD. O PDF original não é guardado: ele é lido e descartado na hora. O arquivo convertido é apagado automaticamente cerca de 1 hora após a conversão."
   },
   "testimonials": {
     "title": "O que dizem nossos usuários",
@@ -94,7 +94,7 @@
         },
         {
           "q": "Meus dados ficam guardados?",
-          "a": "O arquivo convertido é removido automaticamente após o prazo mostrado na tela. Você também pode apagá-lo antes, pelo botão de exclusão."
+          "a": "O PDF original não é guardado, e o arquivo convertido é apagado automaticamente cerca de 1 hora após a conversão. Você também pode apagá-lo antes, pelo botão de exclusão."
         }
       ]
     },
@@ -151,7 +151,7 @@
         },
         {
           "q": "É seguro enviar meu extrato?",
-          "a": "O arquivo é removido automaticamente após o prazo mostrado na tela, e você pode apagá-lo antes pelo botão de exclusão. Se preferir, teste primeiro com um documento sem dados sensíveis."
+          "a": "O PDF original não é guardado, o arquivo convertido é apagado automaticamente cerca de 1 hora após a conversão, e você pode apagá-lo antes pelo botão de exclusão. Se preferir, teste primeiro com um documento sem dados sensíveis."
         }
       ]
     },
@@ -369,7 +369,7 @@
   },
   "privacy_policy": {
     "title": "Política de Privacidade e Proteção de Dados (LGPD)",
-    "content": "Sua privacidade é importante para nós. Esta política descreve como tratamos seus dados:\n\n1. Nenhum dado de extrato bancário é armazenado em nossos servidores após o processamento.\n2. Utilizamos cookies apenas para análise de tráfego e melhorias no serviço.\n3. Seus documentos são processados de forma segura e descartados imediatamente.\n4. Seus documentos não são compartilhados com terceiros ou usados para treinamento de IA.",
+    "content": "Sua privacidade é importante para nós. Esta política descreve como tratamos seus dados:\n\n1. O PDF original do extrato não é armazenado: ele é processado e descartado. O arquivo convertido fica disponível para download e é apagado automaticamente cerca de 1 hora após a conversão.\n2. Utilizamos cookies apenas para análise de tráfego e melhorias no serviço.\n3. Seus documentos são processados de forma segura e descartados imediatamente.\n4. Seus documentos não são compartilhados com terceiros ou usados para treinamento de IA.",
     "contact": "Entre em contato conosco se tiver alguma outra dúvida ou preocupação: info@meugasto.app.br"
   },
   "password_label": "Senha do PDF (se houver)",

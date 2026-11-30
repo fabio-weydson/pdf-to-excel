@@ -50,26 +50,24 @@ export const parseBankStatementStr = (text) => {
     console.error("parseBankStatementStr: Expected string, got", typeof text);
     return [];
   }
-  console.log("--- Parsing PDF Text (first 500 chars) ---");
-  console.log(text.slice(0, 500));
-
-  console.log("--- End of snippet ---");
+  // Never log the extracted text: it is the user's bank statement.
 
   const transactions = [];
 
-  // Helper to clean and parse amount strings
+  // Helper to clean and parse amount strings. The regex below always captures two
+  // decimal digits, so whichever separator comes last is the decimal one:
+  // "1.234,56" (pt-BR) and "1,234.56" (en-US) both become 1234.56.
   const parseAmount = (amtStr) => {
     if (!amtStr) return NaN;
-    let clean = amtStr.replace(/[R$€]/g, "").trim();
+    let clean = amtStr.replace(/[R$€\s]/g, "");
     const isNeg = clean.startsWith("-") || clean.endsWith("-");
-    if (isNeg) clean = clean.replace(/^-|-$|\s*-/g, "").trim();
-    // Normalise separators
-    if (clean.includes(",") && clean.includes(".")) {
-      // Assume commas are thousand separators
+    clean = clean.replace(/-/g, "");
+    const lastComma = clean.lastIndexOf(",");
+    const lastDot = clean.lastIndexOf(".");
+    if (lastComma > lastDot) {
+      clean = clean.replace(/\./g, "").replace(",", ".");
+    } else {
       clean = clean.replace(/,/g, "");
-    } else if (clean.includes(",")) {
-      // Assume comma is decimal separator
-      clean = clean.replace(/,/g, ".");
     }
     const val = parseFloat(clean);
     return isNeg ? -Math.abs(val) : val;
@@ -77,7 +75,8 @@ export const parseBankStatementStr = (text) => {
 
   const dateRegex =
     /^(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}|\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})/;
-  const amountRegex = /(-?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{2}))/;
+  // Optional trailing "-" covers statements that print debits as "9,90-".
+  const amountRegex = /(-?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{2})-?)/;
 
   const lines = text.split("\n");
   let previousLine = "";
@@ -102,8 +101,11 @@ export const parseBankStatementStr = (text) => {
       // Find date: either in current line or previous line
       let date = "";
       const dateMatchCurrent = line.match(dateRegex);
-      if (dateMatchCurrent) date = dateMatchCurrent[1];
-      else {
+      if (dateMatchCurrent) {
+        date = dateMatchCurrent[1];
+        // The date is its own column; keep it out of the description.
+        description = description.replace(dateRegex, "").trim() || description;
+      } else {
         const dateMatchPrev = previousLine.match(dateRegex);
         if (dateMatchPrev) date = dateMatchPrev[1];
       }

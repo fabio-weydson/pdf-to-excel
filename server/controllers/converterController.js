@@ -31,31 +31,10 @@ export const convertFile = async (c) => {
   }
 
   try {
-    // 1. Upload input file to Supabase from backend
-    const fileExt = file.name ? file.name.split(".").pop() : "pdf";
+    // The original PDF is never stored: it is parsed in memory and discarded.
     const inputFileName = file.name || `file_${Date.now()}.pdf`;
-    const inputFilePath = `uploads/${Math.random().toString(36).substring(2, 15)}_${Date.now()}.${fileExt}`;
 
-    console.log("--- Uploading input file to Supabase from backend ---");
-    const { error: uploadInputError } = await supabase.storage
-      .from("bank-statements")
-      .upload(inputFilePath, file, {
-        contentType: "application/pdf",
-        upsert: false,
-      });
-
-    if (uploadInputError) {
-      console.error("Supabase input upload error:", uploadInputError);
-      return c.json(
-        {
-          error: t("upload_error") || "Upload error",
-          details: uploadInputError,
-        },
-        500,
-      );
-    }
-
-    // 2. Parse PDF
+    // 1. Parse PDF
     const arrayBuffer = await file.arrayBuffer();
     const pdfData = new Uint8Array(arrayBuffer);
     const text = await extractTextFromPdf(pdfData, password);
@@ -71,7 +50,7 @@ export const convertFile = async (c) => {
       );
     }
 
-    // 3. Convert
+    // 2. Convert
     let outputBuffer;
     let contentType;
     let extension;
@@ -102,7 +81,7 @@ export const convertFile = async (c) => {
         return c.json({ error: t("invalid_format") }, 400);
     }
 
-    // 4. Upload result to Supabase
+    // 3. Upload result to Supabase
     // Use the input file name for the output file
     const baseName = inputFileName.split(".")[0] || "file";
     const outputFilePath = `${userId || "anonymous"}/converted/${baseName}_${Date.now()}.${extension}`;
@@ -122,8 +101,7 @@ export const convertFile = async (c) => {
       );
     }
 
-    // 5. Get Signed URL
-    console.log("Generating signed URL for:", outputFilePath);
+    // 4. Get Signed URL
     const { data: signedUrlData, error: urlError } = await supabase.storage
       .from("bank-statements")
       .createSignedUrl(outputFilePath, 60 * 60); // 1 hour
@@ -139,7 +117,6 @@ export const convertFile = async (c) => {
       );
     }
 
-    console.log("Signed URL:", signedUrlData?.signedUrl);
 
     const baseUrl = new URL(c.req.url).origin;
     const apiKey =

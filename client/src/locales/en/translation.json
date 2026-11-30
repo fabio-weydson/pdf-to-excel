@@ -40,7 +40,7 @@
   "files_converted_count": "files securely processed today",
   "lgpd": {
     "title": "Data Protection Guaranteed",
-    "description": "We are LGPD/GDPR compliant. Your data is processed securely and is never stored."
+    "description": "We are LGPD/GDPR compliant. The original PDF is never kept: it is read and discarded right away. The converted file is automatically deleted about 1 hour after conversion."
   },
   "testimonials": {
     "title": "What our users say",
@@ -92,7 +92,7 @@
         },
         {
           "q": "Is my data kept?",
-          "a": "The converted file is automatically removed after the period shown on screen. You can also delete it earlier with the delete button."
+          "a": "The original PDF is never kept, and the converted file is automatically deleted about 1 hour after conversion. You can also delete it earlier with the delete button."
         }
       ]
     },
@@ -149,7 +149,7 @@
         },
         {
           "q": "Is it safe to upload my statement?",
-          "a": "The file is automatically removed after the period shown on screen, and you can delete it earlier with the delete button. If you prefer, test first with a document without sensitive data."
+          "a": "The original PDF is never kept, the converted file is automatically deleted about 1 hour after conversion, and you can delete it earlier with the delete button. If you prefer, test first with a document without sensitive data."
         }
       ]
     },
@@ -291,7 +291,7 @@
   },
   "privacy_policy": {
     "title": "Privacy and Data Protection Policy",
-    "content": "Your privacy is important to us. This policy describes how we handle your data:\n\n1. No bank statement data is stored on our servers after processing.\n2. We use cookies only for traffic analysis and service improvements.\n3. Your documents are processed securely and discarded immediately.\n4. Your data won't be shared with third parties or used for AI training.",
+    "content": "Your privacy is important to us. This policy describes how we handle your data:\n\n1. The original bank statement PDF is not stored: it is processed and discarded. The converted file is available for download and is automatically deleted about 1 hour after conversion.\n2. We use cookies only for traffic analysis and service improvements.\n3. Your documents are processed securely and discarded immediately.\n4. Your data won't be shared with third parties or used for AI training.",
     "contact": "Get in touch if you have any questions or concerns regarding your data or this policy: info@meugasto.app.br"
   },
   "password_label": "PDF Password (if any)",
