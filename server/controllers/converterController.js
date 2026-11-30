@@ -5,6 +5,7 @@ import {
 import {
   convertToCsv,
   convertToExcel,
+  convertToOfx,
   convertToText,
 } from "../services/conversionService.js";
 
@@ -91,6 +92,11 @@ export const convertFile = async (c) => {
         outputBuffer = Buffer.from(convertToText(transactions));
         contentType = "text/plain";
         extension = "txt";
+        break;
+      case "ofx":
+        outputBuffer = Buffer.from(convertToOfx(transactions));
+        contentType = "application/x-ofx";
+        extension = "ofx";
         break;
       default:
         return c.json({ error: t("invalid_format") }, 400);

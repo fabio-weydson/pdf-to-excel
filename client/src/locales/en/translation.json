@@ -21,6 +21,7 @@
   "format_xlsx": "Excel (XLSX)",
   "format_csv": "CSV",
   "format_txt": "Text (TXT)",
+  "format_ofx": "OFX (Open Financial Exchange)",
   "upload_failed": "Upload failed",
   "unexpected_error": "An unexpected error occurred",
   "table_date": "Date",

@@ -133,6 +133,7 @@ export const FileUpload = ({
           <option value="xlsx">{t("format_xlsx")}</option>
           <option value="csv">{t("format_csv")}</option>
           <option value="txt">{t("format_txt")}</option>
+          <option value="ofx">{t("format_ofx")}</option>
         </select>
       </div>
 
