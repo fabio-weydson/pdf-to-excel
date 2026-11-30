@@ -292,7 +292,7 @@
   },
   "privacy_policy": {
     "title": "Privacy and Data Protection Policy",
-    "content": "Your privacy is important to us. This policy describes how we handle your data:\n\n1. The original bank statement PDF is not stored: it is processed and discarded. The converted file is available for download and is automatically deleted about 1 hour after conversion.\n2. We use cookies only for traffic analysis and service improvements.\n3. Your documents are processed securely and discarded immediately.\n4. Your data won't be shared with third parties or used for AI training.",
+    "content": "Your privacy is important to us. This policy describes how we handle your data:\n\n1. The original bank statement PDF is not stored: it is processed and discarded. The converted file is available for download and is automatically deleted about 1 hour after conversion.\n2. We use cookies only for traffic analysis and service improvements.\n3. Your documents are processed securely and discarded immediately.\n4. Your data won't be shared with third parties or used for AI training.\n5. Password-protected PDFs are opened in your browser: the password is never sent to our server.\n6. To improve the converter, we record anonymous technical data about each conversion: whether it worked, the document type (statement or bill), the detected bank and the number of pages and entries. We never record the file name, its content, amounts or descriptions.",
     "contact": "Get in touch if you have any questions or concerns regarding your data or this policy: info@meugasto.app.br"
   },
   "password_label": "PDF Password (if any)",

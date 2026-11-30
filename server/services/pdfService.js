@@ -3,7 +3,13 @@ import { getDocumentProxy, extractText } from "unpdf";
 /**
  * Extract raw text from a PDF buffer.
  */
-export const extractTextFromPdf = async (data, password) => {
+export const extractTextFromPdf = async (data, password) =>
+  (await extractPdf(data, password)).text;
+
+/**
+ * Extract raw text and the page count from a PDF buffer.
+ */
+export const extractPdf = async (data, password) => {
   try {
     const pdfData = data instanceof Uint8Array ? data : new Uint8Array(data);
 
@@ -15,13 +21,14 @@ export const extractTextFromPdf = async (data, password) => {
     // 2. Pass the loaded document to unpdf for high-quality text extraction
     const result = await extractText(pdfDocument);
 
+    const pages = pdfDocument.numPages ?? null;
     if (result && typeof result.text === "string") {
-      return result.text;
+      return { text: result.text, pages };
     } else if (result && Array.isArray(result.text)) {
-      return result.text.join("\n");
+      return { text: result.text.join("\n"), pages };
     }
 
-    return "";
+    return { text: "", pages };
   } catch (error) {
     if (
       error.name === "PasswordException" ||
@@ -40,6 +47,35 @@ export const extractTextFromPdf = async (data, password) => {
     );
     throw new Error(`Failed to parse PDF: ${error.message}`);
   }
+};
+
+/**
+ * Lines that carry an amount but are not transactions: balances, totals,
+ * minimum payment and limits. Anchored at the start of the description so a
+ * merchant named "Total ..." still counts unless it matches a full phrase.
+ */
+const NON_TRANSACTION_RE = new RegExp(
+  "^(?:" +
+    [
+      "saldo\\b",
+      "sdo\\b",
+      "subtotal\\b",
+      "total\\s+(?:da fatura|desta fatura|geral|a pagar|parcial|nacional|internacional|dos lan[cç]amentos|de (?:cr[eé]ditos|d[eé]bitos|lan[cç]amentos|compras|pagamentos|despesas))\\b",
+      "pagamento m[ií]nimo\\b",
+      "limite\\b",
+    ].join("|") +
+    ")",
+  "i",
+);
+
+/** "PARC 02/10", "PARCELA 2 DE 10" or a trailing "02/10" become "2/10". */
+export const detectInstallment = (description) => {
+  const m =
+    description.match(/\bparc(?:ela)?\.?\s*(\d{1,2})\s*(?:\/|de)\s*(\d{1,2})\b/i) ||
+    description.match(/\s(\d{1,2})\/(\d{1,2})$/);
+  if (!m) return null;
+  const [n, of] = [Number(m[1]), Number(m[2])];
+  return n >= 1 && of >= 2 && n <= of ? `${n}/${of}` : null;
 };
 
 /**
@@ -73,8 +109,20 @@ export const parseBankStatementStr = (text) => {
     return isNeg ? -Math.abs(val) : val;
   };
 
-  const dateRegex =
-    /^(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}|\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})/;
+  // Dates at the start of a line. Full dates first; credit card bills often print
+  // "15/03" or "15 MAR" without the year, so those are accepted too.
+  const dateRegex = new RegExp(
+    "^(" +
+      [
+        "\\d{1,2}[\\/\\-]\\d{1,2}[\\/\\-]\\d{4}",
+        "\\d{1,2}\\/\\d{1,2}\\/\\d{2}(?!\\d)",
+        "\\d{1,2}\\s+[A-Za-z]{3,9}\\.?\\s+\\d{4}",
+        "\\d{1,2}\\/\\d{1,2}(?![\\/\\d])",
+        "\\d{1,2}\\s+(?:jan|janeiro|january|fev|fevereiro|feb|february|mar|mar[cç]o|march|abr|abril|apr|april|mai|maio|may|jun|junho|june|jul|julho|july|ago|agosto|aug|august|set|setembro|sep|sept|september|out|outubro|oct|october|nov|novembro|november|dez|dezembro|dec|december)\\.?(?=\\s)",
+      ].join("|") +
+      ")",
+    "i",
+  );
   // Optional trailing "-" covers statements that print debits as "9,90-".
   const amountRegex = /(-?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{2})-?)/;
 
@@ -110,9 +158,22 @@ export const parseBankStatementStr = (text) => {
         if (dateMatchPrev) date = dateMatchPrev[1];
       }
       if (!description) description = "Unknown Transaction";
-      transactions.push({ date, description, amount });
+      // Balances, totals and limits are not transactions.
+      if (NON_TRANSACTION_RE.test(description)) {
+        previousLine = line;
+        continue;
+      }
+      const tx = { date, description, amount };
+      const installment = detectInstallment(description);
+      if (installment) tx.installment = installment;
+      transactions.push(tx);
     }
     previousLine = line;
+  }
+
+  // Keep the same columns on every row when a bill has installments.
+  if (transactions.some((t) => t.installment)) {
+    for (const t of transactions) t.installment ??= "";
   }
 
   console.log("Parsed transactions count:", transactions.length);

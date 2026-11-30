@@ -1,7 +1,5 @@
-import {
-  extractTextFromPdf,
-  parseBankStatementStr,
-} from "../services/pdfService.js";
+import { extractPdf, parseBankStatementStr } from "../services/pdfService.js";
+import { classifyText, recordConversion } from "../services/metricsService.js";
 import {
   convertToCsv,
   convertBatchToExcel,
@@ -76,18 +74,38 @@ const storeOutput = async (c, supabase, baseName, output, userId = "anonymous") 
 };
 
 /**
- * Reads one upload in memory. Throws PASSWORD_REQUIRED / INVALID_PASSWORD / NO_TRANSACTIONS.
- * A text/plain upload is text the browser already extracted from a password-protected
- * PDF (client/src/services/pdfText.ts), so the password never reaches the server.
+ * Reads one upload in memory and returns { transactions, meta }. On failure it
+ * throws PASSWORD_REQUIRED / INVALID_PASSWORD / NO_TRANSACTIONS with `meta`
+ * attached. A text/plain upload is text the browser already extracted from a
+ * password-protected PDF (client/src/services/pdfText.ts), so the password never
+ * reaches the server. `meta` only holds anonymous facts for the metrics.
  */
 const parsePdf = async (file, password) => {
-  const text = String(file.type || "").startsWith("text/plain")
-    ? await file.text()
-    : await extractTextFromPdf(new Uint8Array(await file.arrayBuffer()), password || undefined);
+  const fromBrowser = String(file.type || "").startsWith("text/plain");
+  const meta = { source: fromBrowser ? "browser_text" : "pdf", pages: null };
+  let text;
+  try {
+    if (fromBrowser) {
+      text = await file.text();
+    } else {
+      const pdf = await extractPdf(new Uint8Array(await file.arrayBuffer()), password || undefined);
+      text = pdf.text;
+      meta.pages = pdf.pages;
+    }
+  } catch (error) {
+    error.meta = meta;
+    throw error;
+  }
+  Object.assign(meta, classifyText(text));
   const transactions = parseBankStatementStr(text);
-  if (transactions.length === 0) throw new Error("NO_TRANSACTIONS");
-  return transactions;
+  if (transactions.length === 0) throw Object.assign(new Error("NO_TRANSACTIONS"), { meta });
+  return { transactions, meta };
 };
+
+const outcomeOf = (error) =>
+  ({ PASSWORD_REQUIRED: "password_required", INVALID_PASSWORD: "invalid_password", NO_TRANSACTIONS: "no_transactions" })[
+    error?.message
+  ] ?? "unreadable";
 
 export const convertFile = async (c) => {
   const body = await c.req.parseBody();
@@ -113,8 +131,9 @@ export const convertFile = async (c) => {
   try {
     // The original PDF is never stored: it is parsed in memory and discarded.
     const inputFileName = file.name || `file_${Date.now()}.pdf`;
-    const transactions = await parsePdf(file, password);
+    const { transactions, meta } = await parsePdf(file, password);
     console.log("Transactions count:", transactions.length);
+    recordConversion(c, { ...meta, outcome: "ok", transactions: transactions.length, format });
 
     const output = renderOutput(format, transactions);
     if (!output) return c.json({ error: t("invalid_format") }, 400);
@@ -128,6 +147,9 @@ export const convertFile = async (c) => {
     });
   } catch (error) {
     console.error("Conversion error:", error.message);
+    if (error.message !== "UPLOAD_ERROR") {
+      recordConversion(c, { source: "pdf", ...error.meta, outcome: outcomeOf(error), format });
+    }
     if (error.message === "NO_TRANSACTIONS") {
       return c.json({ error: t("no_transactions") || "No transactions found" }, 400);
     }
@@ -188,9 +210,12 @@ export const convertBatch = async (c) => {
   for (const [i, file] of files.entries()) {
     const name = file.name || `arquivo_${i + 1}.pdf`;
     try {
-      groups.push({ name, transactions: await parsePdf(file, passwords[i]) });
+      const { transactions, meta } = await parsePdf(file, passwords[i]);
+      groups.push({ name, transactions });
+      recordConversion(c, { ...meta, outcome: "ok", transactions: transactions.length, batch: true, format });
     } catch (error) {
       failed.push({ name, index: i, reason: FAILURE_REASONS[error.message] ?? "unreadable" });
+      recordConversion(c, { source: "pdf", ...error.meta, outcome: outcomeOf(error), batch: true, format });
     }
   }
 

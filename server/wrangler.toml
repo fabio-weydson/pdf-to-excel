@@ -21,3 +21,10 @@ custom_domain = true
 # (scheduled handler in index.js, services/cleanupService.js).
 [triggers]
 crons = ["*/15 * * * *"]
+
+# Anonymous conversion metrics (outcome, doc type, bank guess, page count).
+# Schema: db/metrics.sql. No document content is ever written here.
+[[d1_databases]]
+binding = "METRICS"
+database_name = "meugasto-metrics"
+database_id = "3bb6963e-487a-4037-b0cb-0c40fa994cc2"

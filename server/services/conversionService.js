@@ -36,21 +36,34 @@ const OFX_MONTHS = {
 };
 
 /**
- * Parses the date strings produced by parseBankStatementStr
- * ("dd/mm/yyyy", "dd-mm-yyyy", "dd Mon yyyy") into "YYYYMMDD". Returns null if unknown.
+ * Parses the date strings produced by parseBankStatementStr into "YYYYMMDD".
+ * Accepts "dd/mm/yyyy", "dd-mm-yyyy", "dd/mm/yy", "dd Mon yyyy", and, from credit
+ * card bills, "dd/mm" or "dd Mon" without a year: the year is taken from `now`,
+ * or the previous year when that date would be in the future. Returns null if unknown.
  */
-export const toOfxDate = (raw) => {
+export const toOfxDate = (raw, now = new Date()) => {
   if (!raw) return null;
-  const numeric = raw.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
-  if (numeric) {
-    const [, d, m, y] = numeric;
-    return `${y}${m.padStart(2, '0')}${d.padStart(2, '0')}`;
+  const value = String(raw).trim();
+  const pad = (n) => String(n).padStart(2, '0');
+  const ymd = (y, m, d) => (m >= 1 && m <= 12 && d >= 1 && d <= 31 ? `${y}${pad(m)}${pad(d)}` : null);
+  const inferYear = (m, d) => {
+    const year = now.getUTCFullYear();
+    const candidate = Date.UTC(year, m - 1, d);
+    return candidate > now.getTime() + 24 * 3600 * 1000 ? year - 1 : year;
+  };
+  const monthOf = (word) => OFX_MONTHS[word.slice(0, 3).toLowerCase()];
+
+  let m;
+  if ((m = value.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/))) return ymd(m[3], +m[2], +m[1]);
+  if ((m = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2})$/))) return ymd(`20${m[3]}`, +m[2], +m[1]);
+  if ((m = value.match(/^(\d{1,2})\s+([A-Za-zçÇ]{3,9})\.?\s+(\d{4})$/))) {
+    const month = monthOf(m[2]);
+    return month ? ymd(m[3], month, +m[1]) : null;
   }
-  const named = raw.match(/^(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{4})$/);
-  if (named) {
-    const month = OFX_MONTHS[named[2].slice(0, 3).toLowerCase()];
-    if (!month) return null;
-    return `${named[3]}${String(month).padStart(2, '0')}${named[1].padStart(2, '0')}`;
+  if ((m = value.match(/^(\d{1,2})\/(\d{1,2})$/))) return ymd(inferYear(+m[2], +m[1]), +m[2], +m[1]);
+  if ((m = value.match(/^(\d{1,2})\s+([A-Za-zçÇ]{3,9})\.?$/))) {
+    const month = monthOf(m[2]);
+    return month ? ymd(inferYear(month, +m[1]), month, +m[1]) : null;
   }
   return null;
 };
@@ -78,7 +91,7 @@ export const convertToOfx = (data, now = new Date()) => {
   const dated = [];
   let lastDate = null;
   for (const tx of data) {
-    const parsed = toOfxDate(tx.date);
+    const parsed = toOfxDate(tx.date, now);
     if (parsed) lastDate = parsed;
     if (lastDate) dated.push({ ...tx, ofxDate: lastDate });
   }
