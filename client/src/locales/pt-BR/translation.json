@@ -81,27 +81,97 @@
     "default": {
       "title": "Conversor de Extrato Bancário PDF para Excel",
       "description": "Carregue seus PDFs de extratos bancários (com ou sem senha) e converta-os para Excel, CSV ou Texto instantaneamente.",
-      "keywords": "Conversor de Extrato, PDF para Excel, PDF para CSV, Extrato Bancário, PDF com senha"
+      "keywords": "Conversor de Extrato, PDF para Excel, PDF para CSV, Extrato Bancário, PDF com senha",
+      "faq": [
+        {
+          "q": "Quais arquivos posso converter?",
+          "a": "PDFs de extratos bancários e faturas de cartão de crédito. Você escolhe o formato de saída: Excel (.xlsx), CSV ou TXT."
+        },
+        {
+          "q": "Preciso instalar algum programa?",
+          "a": "Não. Basta enviar o arquivo pelo navegador, no celular ou no computador."
+        },
+        {
+          "q": "Meus dados ficam guardados?",
+          "a": "O arquivo convertido é removido automaticamente após o prazo mostrado na tela. Você também pode apagá-lo antes, pelo botão de exclusão."
+        }
+      ]
     },
     "pdf_to_csv": {
       "title": "Converter PDF para CSV Online - Grátis e Rápido",
       "description": "Converta seus arquivos PDF para o formato CSV de forma simples e rápida. Ideal para importar dados em planilhas e sistemas bancários.",
-      "keywords": "PDF para CSV, converter PDF, CSV online, extrair dados PDF"
+      "keywords": "PDF para CSV, converter PDF, CSV online, extrair dados PDF",
+      "faq": [
+        {
+          "q": "Como converter PDF para CSV?",
+          "a": "Envie o PDF, escolha CSV e baixe o arquivo. O CSV abre no Excel, no Google Planilhas e em sistemas financeiros."
+        },
+        {
+          "q": "Qual a diferença entre CSV e Excel?",
+          "a": "CSV é texto simples, com valores separados por vírgula, ideal para importar em outros sistemas. Excel (.xlsx) é a planilha formatada para uso direto."
+        },
+        {
+          "q": "Alguns valores ficaram com formato estranho. O que fazer?",
+          "a": "Em CSV, o separador decimal depende da configuração do programa. Ao importar, escolha o mesmo separador usado no seu idioma."
+        }
+      ]
     },
     "pdf_to_excel": {
       "title": "Converter PDF para Excel (XLSX) Online",
       "description": "Transforme seus documentos PDF em planilhas Excel editáveis (.xlsx) em segundos. Mantenha a formatação dos dados intacta.",
-      "keywords": "PDF para Excel, PDF para XLSX, converter PDF para planilha, extrair PDF para Excel"
+      "keywords": "PDF para Excel, PDF para XLSX, converter PDF para planilha, extrair PDF para Excel",
+      "faq": [
+        {
+          "q": "Como converter PDF para Excel?",
+          "a": "Envie o PDF, escolha o formato XLSX e aguarde a conversão. Depois é só baixar a planilha."
+        },
+        {
+          "q": "A planilha mantém a organização dos dados?",
+          "a": "Sim. As transações saem em colunas de data, descrição e valor, prontas para filtrar e somar no Excel."
+        },
+        {
+          "q": "Meu PDF tem senha. Consigo converter?",
+          "a": "Sim. Informe a senha antes de converter. Ela é usada só para abrir o arquivo nesta conversão."
+        }
+      ]
     },
     "extrato_para_csv": {
       "title": "Converter Extrato Bancário PDF para CSV",
       "description": "Extraia as transações do seu extrato bancário em PDF e salve em CSV. Compatível com a maioria dos bancos e softwares financeiros.",
-      "keywords": "Extrato para CSV, Extrato PDF, separar transações, bancário para CSV"
+      "keywords": "Extrato para CSV, Extrato PDF, separar transações, bancário para CSV",
+      "faq": [
+        {
+          "q": "Como exportar extrato bancário em CSV?",
+          "a": "Envie o PDF e escolha CSV. O arquivo pode ser importado em planilhas e em softwares de finanças."
+        },
+        {
+          "q": "Quais informações vêm no CSV?",
+          "a": "Data, descrição e valor de cada transação, uma por linha."
+        },
+        {
+          "q": "É seguro enviar meu extrato?",
+          "a": "O arquivo é removido automaticamente após o prazo mostrado na tela, e você pode apagá-lo antes pelo botão de exclusão. Se preferir, teste primeiro com um documento sem dados sensíveis."
+        }
+      ]
     },
     "extrato_para_excel": {
       "title": "Converter Extrato Bancário PDF para Excel",
       "description": "Converta extratos de bancos brasileiros para planilhas Excel. Organize suas finanças pessoais ou empresariais com facilidade.",
-      "keywords": "Extrato para Excel, Extrato Bancário Excel, organizar finanças, PDF para planilha financeira"
+      "keywords": "Extrato para Excel, Extrato Bancário Excel, organizar finanças, PDF para planilha financeira",
+      "faq": [
+        {
+          "q": "Como transformar extrato bancário em planilha?",
+          "a": "Baixe o extrato em PDF no internet banking, envie aqui e escolha Excel. Você recebe data, descrição e valor de cada lançamento."
+        },
+        {
+          "q": "Posso usar a planilha para controlar meus gastos?",
+          "a": "Sim. Use filtros e tabelas dinâmicas do Excel para agrupar os lançamentos por período ou tipo de gasto."
+        },
+        {
+          "q": "A conversão não encontrou as transações. O que fazer?",
+          "a": "Tente o PDF original baixado do internet banking, em vez de foto ou escaneamento. Confira também se a senha foi informada corretamente."
+        }
+      ]
     },
     "analisador_de_gastos": {
       "title": "Analisador de Gastos com IA - Em Breve",
@@ -111,22 +181,78 @@
     "fatura_para_csv": {
       "title": "Converter Fatura de Cartão PDF para CSV",
       "description": "Converta seu PDF de fatura de cartão de crédito para CSV de forma rápida e segura. Organize seus gastos em planilhas.",
-      "keywords": "Fatura para CSV, PDF fatura, crédito para CSV, organizar cartão"
+      "keywords": "Fatura para CSV, PDF fatura, crédito para CSV, organizar cartão",
+      "faq": [
+        {
+          "q": "Como converter fatura de cartão em CSV?",
+          "a": "Envie o PDF da fatura, escolha CSV e importe o arquivo na sua planilha ou no software financeiro."
+        },
+        {
+          "q": "O CSV serve para importar em outros sistemas?",
+          "a": "Sim. O CSV é um formato de texto aceito pela maioria das planilhas e sistemas de controle financeiro."
+        },
+        {
+          "q": "Preciso informar a senha da fatura?",
+          "a": "Só se o PDF estiver protegido por senha. Nesse caso, informe a senha antes de converter."
+        }
+      ]
     },
     "fatura_para_excel": {
       "title": "Converter Fatura de Cartão PDF para Excel",
       "description": "Transforme faturas de cartão de crédito em planilhas Excel (.xlsx). Ideal para controle financeiro pessoal ou empresarial.",
-      "keywords": "Fatura para Excel, fatura PDF para XLSX, extrair dados fatura, planilha cartão"
+      "keywords": "Fatura para Excel, fatura PDF para XLSX, extrair dados fatura, planilha cartão",
+      "faq": [
+        {
+          "q": "Como converter fatura de cartão para Excel?",
+          "a": "Baixe a fatura em PDF no app ou no site do banco, envie aqui e escolha Excel."
+        },
+        {
+          "q": "Quais faturas funcionam?",
+          "a": "Faturas em PDF de cartões de crédito. Se o layout for diferente do esperado, a conversão pode não reconhecer alguns lançamentos. Nesse caso, avise pelo formulário de feedback."
+        },
+        {
+          "q": "Minha fatura tem senha. O que devo fazer?",
+          "a": "Informe a senha antes de converter. Se não souber a senha, consulte o seu banco."
+        }
+      ]
     },
     "fatura_para_txt": {
       "title": "Converter Fatura de Cartão PDF para Texto (TXT)",
       "description": "Converta faturas de cartão PDF em arquivos de texto simples. Rápido, gratuito e totalmente seguro.",
-      "keywords": "Fatura para TXT, extrair texto fatura, PDF para texto, conversor fatura"
+      "keywords": "Fatura para TXT, extrair texto fatura, PDF para texto, conversor fatura",
+      "faq": [
+        {
+          "q": "Como converter fatura de cartão para TXT?",
+          "a": "Envie o PDF e escolha TXT. O arquivo traz os lançamentos em texto simples."
+        },
+        {
+          "q": "Para que serve o TXT?",
+          "a": "Para copiar, colar ou importar os lançamentos em sistemas que aceitam texto simples."
+        },
+        {
+          "q": "O TXT mantém as colunas?",
+          "a": "Os campos ficam em linhas de texto. Se precisar de colunas, use CSV ou Excel."
+        }
+      ]
     },
     "pdf_com_senha": {
       "title": "Converter PDF com Senha para Excel e CSV",
       "description": "Possui um extrato ou fatura em PDF protegido por senha? Nosso conversor suporta arquivos criptografados de forma segura e privada.",
-      "keywords": "PDF com senha, converter PDF protegido, extrair dados PDF senha, extrato com senha"
+      "keywords": "PDF com senha, converter PDF protegido, extrair dados PDF senha, extrato com senha",
+      "faq": [
+        {
+          "q": "Como converter PDF com senha?",
+          "a": "Envie o arquivo, digite a senha no campo indicado e escolha o formato de saída."
+        },
+        {
+          "q": "A senha fica armazenada?",
+          "a": "Não. A senha é usada somente para abrir o PDF nesta conversão e não é salva."
+        },
+        {
+          "q": "Esqueci a senha do PDF. Dá para converter?",
+          "a": "Não, o conversor precisa da senha para abrir o arquivo. Consulte o banco ou o emissor do documento para recuperá-la."
+        }
+      ]
     },
     "nfce": {
       "title": "Conversor de Nota Fiscal NFC-e para Excel, CSV e TXT",
@@ -177,5 +303,6 @@
     "heading": "Página não encontrada",
     "message": "A página que você procura não existe ou foi movida.",
     "back_home": "Voltar para o conversor"
-  }
+  },
+  "faq_heading": "Perguntas frequentes"
 }

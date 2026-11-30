@@ -12,6 +12,7 @@ import { DeletionControl } from "./components/DeletionControl";
 import { LgpdBadge } from "./components/LgpdBadge";
 import { LiveStats } from "./components/LiveStats";
 import { Testimonials } from "./components/Testimonials";
+import { Faq } from "./components/Faq";
 import { TestimonialForm } from "./components/TestimonialForm";
 import { FeedbackWidget } from "./components/FeedbackWidget";
 import { NFCeConverterPage } from "./pages/NFCeConverterPage";
@@ -468,6 +469,8 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
           </div>
         </div>
       )}
+
+      <Faq seoKey={seoKey} />
 
       <Testimonials />
 

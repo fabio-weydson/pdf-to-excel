@@ -79,27 +79,97 @@
     "default": {
       "title": "Bank Statement PDF to Excel Converter",
       "description": "Upload your bank statement PDFs (including password-protected ones) and convert them to Excel, CSV, or Text instantly.",
-      "keywords": "Bank Statement Converter, PDF to Excel, PDF to CSV, Finance Tools, password protected PDF"
+      "keywords": "Bank Statement Converter, PDF to Excel, PDF to CSV, Finance Tools, password protected PDF",
+      "faq": [
+        {
+          "q": "Which files can I convert?",
+          "a": "PDF bank statements and credit card bills. You choose the output format: Excel (.xlsx), CSV or TXT."
+        },
+        {
+          "q": "Do I need to install anything?",
+          "a": "No. Just upload the file from your browser, on your phone or computer."
+        },
+        {
+          "q": "Is my data kept?",
+          "a": "The converted file is automatically removed after the period shown on screen. You can also delete it earlier with the delete button."
+        }
+      ]
     },
     "pdf_to_csv": {
       "title": "Convert PDF to CSV Online - Free & Fast",
       "description": "Easily convert your PDF files to CSV format. Perfect for importing data into spreadsheets and banking systems.",
-      "keywords": "PDF to CSV, convert PDF, CSV online, extract PDF data"
+      "keywords": "PDF to CSV, convert PDF, CSV online, extract PDF data",
+      "faq": [
+        {
+          "q": "How do I convert PDF to CSV?",
+          "a": "Upload the PDF, choose CSV and download the file. The CSV opens in Excel, Google Sheets and financial software."
+        },
+        {
+          "q": "What is the difference between CSV and Excel?",
+          "a": "CSV is plain text with values separated by commas, ideal for importing into other systems. Excel (.xlsx) is a formatted spreadsheet for direct use."
+        },
+        {
+          "q": "Some values look wrong. What should I do?",
+          "a": "In CSV, the decimal separator depends on your program's settings. When importing, choose the separator your locale uses."
+        }
+      ]
     },
     "pdf_to_excel": {
       "title": "Convert PDF to Excel (XLSX) Online",
       "description": "Transform your PDF documents into editable Excel spreadsheets (.xlsx) in seconds. Keep your data formatting intact.",
-      "keywords": "PDF to Excel, PDF to XLSX, convert PDF to spreadsheet, extract PDF to Excel"
+      "keywords": "PDF to Excel, PDF to XLSX, convert PDF to spreadsheet, extract PDF to Excel",
+      "faq": [
+        {
+          "q": "How do I convert PDF to Excel?",
+          "a": "Upload the PDF, choose XLSX and wait for the conversion. Then download the spreadsheet."
+        },
+        {
+          "q": "Does the spreadsheet keep the data organized?",
+          "a": "Yes. Transactions come out in date, description and amount columns, ready to filter and sum in Excel."
+        },
+        {
+          "q": "My PDF is password protected. Can I convert it?",
+          "a": "Yes. Enter the password before converting. It is used only to open the file for this conversion."
+        }
+      ]
     },
     "extrato_para_csv": {
       "title": "Bank Statement PDF to CSV Converter",
       "description": "Extract transactions from your bank statement PDF and save as CSV. Compatible with most banks and finance software.",
-      "keywords": "Statement to CSV, Bank PDF to CSV, extract transactions, finance CSV"
+      "keywords": "Statement to CSV, Bank PDF to CSV, extract transactions, finance CSV",
+      "faq": [
+        {
+          "q": "How do I export a bank statement to CSV?",
+          "a": "Upload the PDF and choose CSV. The file can be imported into spreadsheets and finance software."
+        },
+        {
+          "q": "What information is in the CSV?",
+          "a": "Date, description and amount of each transaction, one per line."
+        },
+        {
+          "q": "Is it safe to upload my statement?",
+          "a": "The file is automatically removed after the period shown on screen, and you can delete it earlier with the delete button. If you prefer, test first with a document without sensitive data."
+        }
+      ]
     },
     "extrato_para_excel": {
       "title": "Bank Statement PDF to Excel Converter",
       "description": "Convert bank statements to Excel spreadsheets. Organize your personal or business finances with ease.",
-      "keywords": "Statement to Excel, Bank PDF to Excel, finance spreadsheet, organize expenses"
+      "keywords": "Statement to Excel, Bank PDF to Excel, finance spreadsheet, organize expenses",
+      "faq": [
+        {
+          "q": "How do I turn a bank statement into a spreadsheet?",
+          "a": "Download the statement as PDF from your online banking, upload it here and choose Excel. You get the date, description and amount of each entry."
+        },
+        {
+          "q": "Can I use the spreadsheet to track my spending?",
+          "a": "Yes. Use Excel filters and pivot tables to group entries by period or spending type."
+        },
+        {
+          "q": "No transactions were found. What should I do?",
+          "a": "Try the original PDF downloaded from online banking, not a photo or scan. Also check that you entered the password correctly."
+        }
+      ]
     },
     "analisador_de_gastos": {
       "title": "AI Spending Analyzer - Coming Soon",
@@ -109,22 +179,78 @@
     "fatura_para_csv": {
       "title": "Convert Credit Card Statement PDF to CSV",
       "description": "Quickly and securely convert your credit card statement PDF to CSV. Organize your expenses in spreadsheets easily.",
-      "keywords": "Statement to CSV, PDF statement, credit statement to CSV, expense tracking"
+      "keywords": "Statement to CSV, PDF statement, credit statement to CSV, expense tracking",
+      "faq": [
+        {
+          "q": "How do I convert a credit card bill to CSV?",
+          "a": "Upload the bill PDF, choose CSV and import the file into your spreadsheet or financial software."
+        },
+        {
+          "q": "Can the CSV be imported into other systems?",
+          "a": "Yes. CSV is a text format accepted by most spreadsheets and financial management tools."
+        },
+        {
+          "q": "Do I need to enter the bill's password?",
+          "a": "Only if the PDF is password protected. In that case, enter the password before converting."
+        }
+      ]
     },
     "fatura_para_excel": {
       "title": "Convert Credit Card Statement PDF to Excel",
       "description": "Transform credit card statements into Excel spreadsheets (.xlsx). Perfect for personal or business financial control.",
-      "keywords": "Statement to Excel, statement PDF to XLSX, extract bill data, credit card spreadsheet"
+      "keywords": "Statement to Excel, statement PDF to XLSX, extract bill data, credit card spreadsheet",
+      "faq": [
+        {
+          "q": "How do I convert a credit card bill to Excel?",
+          "a": "Download the bill as PDF from the bank's app or website, upload it here and choose Excel."
+        },
+        {
+          "q": "Which bills work?",
+          "a": "PDF credit card bills. If the layout differs from what we expect, some entries may not be recognized. In that case, let us know through the feedback form."
+        },
+        {
+          "q": "My bill is password protected. What should I do?",
+          "a": "Enter the password before converting. If you don't know it, contact your bank."
+        }
+      ]
     },
     "fatura_para_txt": {
       "title": "Convert Credit Card Statement PDF to Text (TXT)",
       "description": "Convert PDF credit card bills into simple text files. Fast, free, and completely secure.",
-      "keywords": "Statement to TXT, extract bill text, PDF to plain text, bill converter"
+      "keywords": "Statement to TXT, extract bill text, PDF to plain text, bill converter",
+      "faq": [
+        {
+          "q": "How do I convert a credit card bill to TXT?",
+          "a": "Upload the PDF and choose TXT. The file contains the entries as plain text."
+        },
+        {
+          "q": "What is TXT useful for?",
+          "a": "Copying, pasting or importing entries into systems that accept plain text."
+        },
+        {
+          "q": "Does TXT keep the columns?",
+          "a": "Fields are placed on text lines. If you need columns, use CSV or Excel."
+        }
+      ]
     },
     "pdf_with_password": {
       "title": "Convert Password Protected PDF to Excel & CSV",
       "description": "Have a password protected bank statement or bill PDF? Our converter supports encrypted files securely and privately.",
-      "keywords": "password protected PDF, convert encrypted PDF, extract locked PDF data, bank statement password"
+      "keywords": "password protected PDF, convert encrypted PDF, extract locked PDF data, bank statement password",
+      "faq": [
+        {
+          "q": "How do I convert a password-protected PDF?",
+          "a": "Upload the file, type the password in the field provided and choose the output format."
+        },
+        {
+          "q": "Is the password stored?",
+          "a": "No. The password is used only to open the PDF for this conversion and is not saved."
+        },
+        {
+          "q": "I forgot the PDF password. Can I still convert it?",
+          "a": "No, the converter needs the password to open the file. Contact the bank or issuer of the document to recover it."
+        }
+      ]
     },
     "nfce": {
       "title": "NFC-e Receipt Converter to Excel, CSV and TXT",
@@ -175,5 +301,6 @@
     "heading": "Page not found",
     "message": "The page you are looking for does not exist or has moved.",
     "back_home": "Back to the converter"
-  }
+  },
+  "faq_heading": "Frequently asked questions"
 }
