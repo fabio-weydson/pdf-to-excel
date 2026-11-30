@@ -52,6 +52,9 @@ const PAGES: PagePair[] = [
   { pt: "/extrato-itau-para-excel", en: "/en/extrato-itau-para-excel", seoKey: "extrato_itau", enIndexable: false, priority: 0.8 },
   { pt: "/extrato-bradesco-para-excel", en: "/en/extrato-bradesco-para-excel", seoKey: "extrato_bradesco", enIndexable: false, priority: 0.8 },
   { pt: "/extrato-banco-do-brasil-para-excel", en: "/en/extrato-banco-do-brasil-para-excel", seoKey: "extrato_banco_do_brasil", enIndexable: false, priority: 0.8 },
+  { pt: "/fatura-santander-pdf-para-excel", en: "/en/fatura-santander-pdf-para-excel", seoKey: "fatura_santander", enIndexable: false, priority: 0.8 },
+  { pt: "/fatura-bradesco-pdf-para-excel", en: "/en/fatura-bradesco-pdf-para-excel", seoKey: "fatura_bradesco", enIndexable: false, priority: 0.8 },
+  { pt: "/fatura-itau-pdf-para-excel", en: "/en/fatura-itau-pdf-para-excel", seoKey: "fatura_itau", enIndexable: false, priority: 0.8 },
   // "Coming soon" page: thin content, keep it out of the index until it ships.
   { pt: "/analisador-de-gastos", en: "/en/analisador-de-gastos", seoKey: "analisador_de_gastos", indexable: false, priority: 0.1 },
   { pt: "/politica-de-dados", en: "/en/politica-de-dados", seoKey: "privacy_policy", priority: 0.2, changefreq: "yearly" },

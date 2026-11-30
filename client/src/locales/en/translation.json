@@ -2,7 +2,7 @@
   "title": "My Spents",
   "meta_title": "Bank Statement Converter PDF to Excel, CSV or Text",
   "description": "Upload your PDF bank statements and convert them to Excel, CSV, or Text instantly.",
-  "upload_label": "Upload Bank Statement (PDF)",
+  "upload_label": "Upload a credit card bill or bank statement (PDF)",
   "output_format_label": "Output Format",
   "convert_button": "Convert",
   "processing": "Processing...",
@@ -78,9 +78,9 @@
   },
   "seo": {
     "default": {
-      "title": "Bank Statement PDF to Excel Converter",
-      "description": "Upload your bank statement PDFs (including password-protected ones) and convert them to Excel, CSV, or Text instantly.",
-      "keywords": "Bank Statement Converter, PDF to Excel, PDF to CSV, Finance Tools, password protected PDF",
+      "title": "Credit Card Bill and Bank Statement PDF to Excel Converter",
+      "description": "Upload your credit card bill or bank statement PDF (password-protected too) and download it as Excel, CSV, TXT or OFX.",
+      "keywords": "credit card bill to Excel, bill PDF to Excel, bank statement PDF to Excel, password protected PDF, OFX",
       "faq": [
         {
           "q": "Which files can I convert?",

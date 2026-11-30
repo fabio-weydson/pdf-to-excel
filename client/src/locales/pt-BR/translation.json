@@ -2,7 +2,7 @@
   "title": "Meu Gasto",
   "meta_title": "Conversor de Extrato Bancário PDF para Excel, CSV ou Texto",
   "description": "Carregue seus PDFs de extratos bancários e converta-os para Excel, CSV ou Texto instantaneamente. Analise seus gastos com o poder da IA (em breve).",
-  "upload_label": "Carregar Extrato Bancário (PDF)",
+  "upload_label": "Carregar fatura de cartão ou extrato (PDF)",
   "output_format_label": "Formato de Saída",
   "convert_button": "Converter",
   "processing": "Processando...",
@@ -80,9 +80,9 @@
   },
   "seo": {
     "default": {
-      "title": "Conversor de Extrato Bancário PDF para Excel",
-      "description": "Carregue seus PDFs de extratos bancários (com ou sem senha) e converta-os para Excel, CSV ou Texto instantaneamente.",
-      "keywords": "Conversor de Extrato, PDF para Excel, PDF para CSV, Extrato Bancário, PDF com senha",
+      "title": "Converter Fatura de Cartão e Extrato Bancário PDF para Excel",
+      "description": "Envie a fatura do cartão de crédito ou o extrato do banco em PDF (com ou sem senha) e baixe em Excel, CSV, TXT ou OFX.",
+      "keywords": "fatura de cartão para Excel, fatura PDF para Excel, extrato bancário PDF para Excel, PDF com senha, OFX",
       "faq": [
         {
           "q": "Quais arquivos posso converter?",
@@ -340,6 +340,63 @@
         {
           "q": "A conversão não encontrou as transações. O que fazer?",
           "a": "Use o PDF original baixado do Banco do Brasil, e não uma foto ou escaneamento. Se o problema continuar, avise pelo formulário de feedback."
+        }
+      ]
+    },
+    "fatura_santander": {
+      "title": "Converter Fatura do Cartão Santander PDF para Excel",
+      "description": "Transforme a fatura do cartão Santander em PDF numa planilha Excel ou CSV, com data, descrição e valor de cada lançamento.",
+      "keywords": "fatura Santander excel, fatura cartão Santander pdf para excel, converter fatura Santander",
+      "faq": [
+        {
+          "q": "Como baixar a fatura do cartão Santander em PDF?",
+          "a": "Abra a fatura no app ou no site do Santander, procure a opção de baixar ou exportar em PDF e salve o arquivo. Depois envie o PDF aqui."
+        },
+        {
+          "q": "A fatura do Santander tem senha. Consigo converter?",
+          "a": "Sim. Informe a senha antes de converter. Ela é usada só para abrir o arquivo nesta conversão e não é salva. Se não souber a senha, consulte o banco."
+        },
+        {
+          "q": "O que vem na planilha?",
+          "a": "Data, descrição e valor de cada lançamento da fatura, prontos para filtrar e somar no Excel. Você também pode baixar em CSV, TXT ou OFX."
+        }
+      ]
+    },
+    "fatura_bradesco": {
+      "title": "Converter Fatura do Cartão Bradesco PDF para Excel",
+      "description": "Transforme a fatura do cartão Bradesco em PDF numa planilha Excel ou CSV, com data, descrição e valor de cada lançamento.",
+      "keywords": "fatura Bradesco excel, fatura cartão Bradesco pdf para excel, converter fatura Bradesco",
+      "faq": [
+        {
+          "q": "Como baixar a fatura do cartão Bradesco em PDF?",
+          "a": "Abra a fatura no app ou no site do Bradesco, procure a opção de baixar ou exportar em PDF e salve o arquivo. Depois envie o PDF aqui."
+        },
+        {
+          "q": "A fatura do Bradesco tem senha. Consigo converter?",
+          "a": "Sim. Informe a senha antes de converter. Ela é usada só para abrir o arquivo nesta conversão e não é salva. Se não souber a senha, consulte o banco."
+        },
+        {
+          "q": "O que vem na planilha?",
+          "a": "Data, descrição e valor de cada lançamento da fatura, prontos para filtrar e somar no Excel. Você também pode baixar em CSV, TXT ou OFX."
+        }
+      ]
+    },
+    "fatura_itau": {
+      "title": "Converter Fatura do Cartão Itaú PDF para Excel",
+      "description": "Transforme a fatura do cartão Itaú em PDF numa planilha Excel ou CSV, com data, descrição e valor de cada lançamento.",
+      "keywords": "fatura Itaú excel, fatura cartão Itaú pdf para excel, converter fatura Itaú",
+      "faq": [
+        {
+          "q": "Como baixar a fatura do cartão Itaú em PDF?",
+          "a": "Abra a fatura no app ou no site do Itaú, procure a opção de baixar ou exportar em PDF e salve o arquivo. Depois envie o PDF aqui."
+        },
+        {
+          "q": "A fatura do Itaú tem senha. Consigo converter?",
+          "a": "Sim. Informe a senha antes de converter. Ela é usada só para abrir o arquivo nesta conversão e não é salva. Se não souber a senha, consulte o banco."
+        },
+        {
+          "q": "O que vem na planilha?",
+          "a": "Data, descrição e valor de cada lançamento da fatura, prontos para filtrar e somar no Excel. Você também pode baixar em CSV, TXT ou OFX."
         }
       ]
     }

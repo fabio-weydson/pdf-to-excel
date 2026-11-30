@@ -37,6 +37,9 @@ const LANDING_SLUGS = [
   "extrato-itau-para-excel",
   "extrato-bradesco-para-excel",
   "extrato-banco-do-brasil-para-excel",
+  "fatura-santander-pdf-para-excel",
+  "fatura-bradesco-pdf-para-excel",
+  "fatura-itau-pdf-para-excel",
 ];
 
 // Component to handle language synchronization from URL
@@ -108,16 +111,16 @@ function MainLayout() {
               </span>
             </Link>
             <Link
-              to={l("/fatura-de-cartao-pdf-para-csv")}
-              className="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors"
-            >
-              {t("nav.fatura_para_csv")}
-            </Link>
-            <Link
               to={l("/fatura-de-cartao-pdf-para-excel")}
               className="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors"
             >
               {t("nav.fatura_para_excel")}
+            </Link>
+            <Link
+              to={l("/fatura-de-cartao-pdf-para-csv")}
+              className="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors"
+            >
+              {t("nav.fatura_para_csv")}
             </Link>
             <Link
               to={l("/extrato-para-excel")}
