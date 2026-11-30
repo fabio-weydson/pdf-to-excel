@@ -1,0 +1,63 @@
+# Builds the site (Vite + prerender) and publishes it to Cloudflare Pages
+# (project ia-doc-converter-client, production branch main).
+#
+# Required repository secret: CLOUDFLARE_API_TOKEN (Pages: Edit).
+# Optional repository secret: VITE_API_SECRET (sent as X-API-Key by the site).
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "client/**"
+      - ".github/workflows/deploy-client.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-client
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CLOUDFLARE_ACCOUNT_ID: 36a338b2771e9048e9d750624ef0fbec
+  PAGES_PROJECT: ia-doc-converter-client
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - run: npm ci
+
+      - name: Build and prerender
+        run: npm run build
+        env:
+          VITE_API_URL: https://backend.meugasto.app.br/api
+          VITE_API_SECRET: ${{ secrets.VITE_API_SECRET }}
+
+      - name: Deploy to Cloudflare Pages
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        run: >
+          npx --yes wrangler@4 pages deploy dist
+          --project-name="$PAGES_PROJECT"
+          --branch=main
+          --commit-hash="$GITHUB_SHA"
+          --commit-message="$(git log -1 --pretty=%s)"
+
+      - name: Explain skipped deploy
+        if: ${{ env.CLOUDFLARE_API_TOKEN == '' }}
+        run: echo "::warning::CLOUDFLARE_API_TOKEN secret is not set; the site was built but not deployed."
