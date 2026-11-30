@@ -423,6 +423,11 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
                 <table className="min-w-full divide-y divide-gray-200">
                   <thead className="bg-gray-50">
                     <tr>
+                      {lastResult.files && (
+                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-400 uppercase tracking-widest">
+                          {t("table_file")}
+                        </th>
+                      )}
                       <th className="px-6 py-4 text-left text-xs font-bold text-gray-400 uppercase tracking-widest">
                         {t("table_date")}
                       </th>
@@ -440,6 +445,11 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
                         key={idx}
                         className="hover:bg-blue-50/30 transition-colors"
                       >
+                        {lastResult.files && (
+                          <td className="px-6 py-4 text-xs text-gray-500 max-w-[10rem] truncate">
+                            {tx.file}
+                          </td>
+                        )}
                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-500">
                           {tx.date}
                         </td>

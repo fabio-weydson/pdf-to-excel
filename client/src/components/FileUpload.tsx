@@ -1,71 +1,112 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { apiService } from "../services/apiService";
+import {
+  apiService,
+  BatchError,
+  MAX_BATCH_FILES,
+  type BatchFailure,
+  type ConversionResult,
+} from "../services/apiService";
 
 interface FileUploadProps {
-  onConversionComplete: (result: any) => void;
+  onConversionComplete: (result: ConversionResult) => void;
   onUploadStart: () => void;
 }
+
+interface SelectedFile {
+  id: string;
+  file: File;
+  encrypted: boolean;
+  password: string;
+}
+
+const fileId = (f: File) => `${f.name}:${f.size}:${f.lastModified}`;
+
+const checkIfEncrypted = (f: File): Promise<boolean> =>
+  new Promise((resolve) => {
+    const reader = new FileReader();
+    // Basic check for /Encrypt in the PDF trailer, usually in the last 50KB.
+    reader.onload = (e) => resolve(String(e.target?.result ?? "").includes("/Encrypt"));
+    reader.onerror = () => resolve(false);
+    reader.readAsText(f.slice(Math.max(0, f.size - 50000)));
+  });
 
 export const FileUpload = ({
   onConversionComplete,
   onUploadStart,
 }: FileUploadProps) => {
   const { t } = useTranslation();
-  const [file, setFile] = useState<File | null>(null);
+  const [items, setItems] = useState<SelectedFile[]>([]);
   const [format, setFormat] = useState<string>("xlsx");
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [showPasswordPrompt, setShowPasswordPrompt] = useState(false);
-  const [password, setPassword] = useState("");
+  const [failed, setFailed] = useState<BatchFailure[]>([]);
+  const [summary, setSummary] = useState<string | null>(null);
 
-  const checkIfEncrypted = async (f: File): Promise<boolean> => {
-    return new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const text = e.target?.result as string;
-        // Basic check for /Encrypt in the PDF trailer/body
-        resolve(text.includes("/Encrypt"));
-      };
-      // Read the last 50KB where the trailer usually is
-      const start = Math.max(0, f.size - 50000);
-      reader.readAsText(f.slice(start));
-    });
+  const addFiles = async (list: FileList | null) => {
+    if (!list || list.length === 0) return;
+    setError(null);
+    setFailed([]);
+    setSummary(null);
+
+    const pdfs = Array.from(list).filter(
+      (f) => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf"),
+    );
+    const known = new Set(items.map((i) => i.id));
+    const fresh = pdfs.filter((f) => !known.has(fileId(f)));
+    const room = MAX_BATCH_FILES - items.length;
+    if (fresh.length > room) setError(t("batch.limit", { max: MAX_BATCH_FILES }));
+
+    const added = await Promise.all(
+      fresh.slice(0, Math.max(0, room)).map(async (file) => ({
+        id: fileId(file),
+        file,
+        encrypted: await checkIfEncrypted(file),
+        password: "",
+      })),
+    );
+    setItems((prev) => [...prev, ...added].slice(0, MAX_BATCH_FILES));
   };
 
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files.length > 0) {
-      const selectedFile = e.target.files[0];
-      setFile(selectedFile);
-      setError(null);
-      setPassword("");
-
-      const isEncrypted = await checkIfEncrypted(selectedFile);
-      setShowPasswordPrompt(isEncrypted);
-    }
+  const removeFile = (id: string) => {
+    setItems((prev) => prev.filter((i) => i.id !== id));
+    setFailed([]);
   };
+
+  const setPassword = (id: string, password: string) =>
+    setItems((prev) => prev.map((i) => (i.id === id ? { ...i, password } : i)));
 
   const handleUploadAndConvert = async () => {
-    if (!file) {
+    if (items.length === 0) {
       setError(t("error_missing_file"));
       return;
     }
 
     setUploading(true);
     setError(null);
+    setFailed([]);
+    setSummary(null);
     onUploadStart();
 
     try {
-      // Direct call to API with file and optional password
-      const result = await apiService.convertFile(file, format, password);
+      const result =
+        items.length === 1
+          ? await apiService.convertFile(items[0].file, format, items[0].password)
+          : await apiService.convertBatch(items, format);
 
       onConversionComplete(result);
-      setFile(null);
-      setPassword("");
-      setShowPasswordPrompt(false);
-    } catch (err: any) {
+      if (result.files) {
+        setSummary(t("batch.summary", { ok: result.files.length, total: items.length }));
+      }
+      // Keep only the files that failed, so the user can fix the password and retry.
+      const failedNow = result.failed ?? [];
+      setFailed(failedNow);
+      const failedIds = new Set(failedNow.map((f) => items[f.index]?.id));
+      setItems((prev) => prev.filter((i) => failedIds.has(i.id)));
+    } catch (err: unknown) {
       console.error(err);
-      setError(err.message || t("unexpected_error"));
+      if (err instanceof BatchError) setFailed(err.failed);
+      setError(err instanceof Error ? err.message : t("unexpected_error"));
     } finally {
       setUploading(false);
     }
@@ -78,7 +119,14 @@ export const FileUpload = ({
           {t("upload_label")}
         </label>
         <div className="flex items-center justify-center w-full">
-          <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100">
+          <label
+            className="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              addFiles(e.dataTransfer.files);
+            }}
+          >
             <div className="flex flex-col items-center justify-center pt-5 pb-6">
               <svg
                 className="w-8 h-8 mb-4 text-gray-500"
@@ -104,16 +152,56 @@ export const FileUpload = ({
             <input
               type="file"
               className="hidden"
-              accept=".pdf"
-              onChange={handleFileChange}
+              accept=".pdf,application/pdf"
+              multiple
+              onChange={(e) => {
+                addFiles(e.target.files);
+                e.target.value = "";
+              }}
             />
           </label>
         </div>
-        {file && (
-          <p className="mt-2 text-sm text-green-600">
-            {t("selected")}: {file.name}
-          </p>
+
+        {items.length > 0 && (
+          <div className="mt-3">
+            <p className="text-sm font-semibold text-gray-700 mb-2">
+              {t("batch.selected", { count: items.length })}
+            </p>
+            <ul className="flex flex-col gap-2">
+              {items.map((item) => (
+                <li key={item.id} className="text-sm border border-gray-100 rounded-lg p-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate text-green-700">
+                      {item.encrypted ? "🔒 " : ""}
+                      {item.file.name}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => removeFile(item.id)}
+                      className="text-xs text-gray-500 hover:text-red-600 shrink-0"
+                    >
+                      {t("batch.remove")}
+                    </button>
+                  </div>
+                  {item.encrypted && (
+                    <input
+                      type="password"
+                      value={item.password}
+                      onChange={(e) => setPassword(item.id, e.target.value)}
+                      placeholder={t("batch.password_for", { name: item.file.name })}
+                      aria-label={t("batch.password_for", { name: item.file.name })}
+                      className="mt-2 block w-full p-2 bg-white border border-amber-300 text-gray-900 text-sm rounded-lg focus:ring-amber-500 focus:border-amber-500"
+                    />
+                  )}
+                </li>
+              ))}
+            </ul>
+            {items.length > 1 && (
+              <p className="mt-2 text-xs text-gray-500">{t("batch.hint")}</p>
+            )}
+          </div>
         )}
+
         <p className="mt-2 text-xs text-amber-600 font-medium">
           ⚠️{" "}
           {t("sensitive_data_warning") ||
@@ -137,21 +225,18 @@ export const FileUpload = ({
         </select>
       </div>
 
-      {showPasswordPrompt && (
-        <div className="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-lg">
-          <label className="block text-amber-800 text-sm font-bold mb-2">
-            {t("password_label")}
-          </label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder={t("password_placeholder")}
-            className="block w-full p-2.5 bg-white border border-amber-300 text-gray-900 text-sm rounded-lg focus:ring-amber-500 focus:border-amber-500"
-          />
-          <p className="mt-2 text-xs text-amber-700">
-            {t("password_required_error")}
-          </p>
+      {summary && <div className="mb-4 text-green-700 text-sm">{summary}</div>}
+
+      {failed.length > 0 && (
+        <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-sm text-amber-800">
+          <p className="font-semibold mb-1">{t("batch.failed_title")}</p>
+          <ul className="list-disc pl-5">
+            {failed.map((f) => (
+              <li key={`${f.index}-${f.name}`}>
+                {f.name}: {t(`batch.reason.${f.reason}`)}
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 
@@ -159,7 +244,7 @@ export const FileUpload = ({
 
       <button
         onClick={handleUploadAndConvert}
-        disabled={uploading || !file}
+        disabled={uploading || items.length === 0}
         className={`w-full text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 mr-2 mb-2 focus:outline-none ${uploading ? "opacity-50 cursor-not-allowed" : ""}`}
       >
         {uploading ? t("processing") : t("convert_button")}

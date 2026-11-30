@@ -149,3 +149,36 @@ export const convertToOfx = (data, now = new Date()) => {
     '',
   ].join('\n');
 };
+
+const SHEET_NAME_MAX = 31;
+
+/** Excel sheet names: max 31 chars, no []:*?/\ and unique within the workbook. */
+export const toSheetNames = (names) => {
+  const used = new Set();
+  return names.map((raw) => {
+    const base = (String(raw).replace(/\.pdf$/i, '').replace(/[\[\]:*?\/\\]/g, ' ').trim() || 'Arquivo').slice(0, SHEET_NAME_MAX);
+    let name = base;
+    for (let i = 2; used.has(name.toLowerCase()); i++) {
+      const suffix = ` (${i})`;
+      name = base.slice(0, SHEET_NAME_MAX - suffix.length) + suffix;
+    }
+    used.add(name.toLowerCase());
+    return name;
+  });
+};
+
+/**
+ * One workbook for several statements: a "Todos" sheet with every transaction
+ * and its source file, then one sheet per file.
+ * groups: [{ name, transactions: [{ date, description, amount }] }]
+ */
+export const convertBatchToExcel = (groups) => {
+  const workbook = XLSX.utils.book_new();
+  const all = groups.flatMap((g) => g.transactions.map((t) => ({ file: g.name, ...t })));
+  XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(all), 'Todos');
+  const names = toSheetNames(groups.map((g) => g.name)).map((n) => (n.toLowerCase() === 'todos' ? `${n} (arquivo)` : n));
+  groups.forEach((g, i) => {
+    XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(g.transactions), names[i]);
+  });
+  return XLSX.write(workbook, { bookType: 'xlsx', type: 'buffer' });
+};

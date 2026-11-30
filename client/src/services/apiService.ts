@@ -22,7 +22,34 @@ export interface ConversionResult {
   downloadUrl: string;
   filePath: string;
   validUntil: number;
+  /** Batch only: files combined into the output. */
+  files?: { name: string; count: number }[];
+  /** Batch only: files that could not be converted. */
+  failed?: BatchFailure[];
 }
+
+export type BatchFailureReason =
+  | "password_required"
+  | "invalid_password"
+  | "no_transactions"
+  | "unreadable";
+
+export interface BatchFailure {
+  name: string;
+  index: number;
+  reason: BatchFailureReason;
+}
+
+/** Error thrown by convertBatch; `failed` lists the files that failed, if any. */
+export class BatchError extends Error {
+  failed: BatchFailure[];
+  constructor(message: string, failed: BatchFailure[] = []) {
+    super(message);
+    this.failed = failed;
+  }
+}
+
+export const MAX_BATCH_FILES = 10;
 
 export const apiService = {
   /**
@@ -55,6 +82,35 @@ export const apiService = {
     } catch (error: any) {
       if (axios.isAxiosError(error) && error.response?.data?.error) {
         throw new Error(error.response.data.error);
+      }
+      throw error;
+    }
+  },
+
+  /**
+   * Converts several PDFs into one combined output file.
+   * Passwords are matched to files by position.
+   */
+  async convertBatch(
+    items: { file: File; password?: string }[],
+    format: string,
+  ): Promise<ConversionResult> {
+    const formData = new FormData();
+    for (const { file } of items) formData.append("files", file);
+    formData.append("format", format);
+    formData.append("passwords", JSON.stringify(items.map((i) => i.password ?? "")));
+
+    try {
+      const response = await axios.post(`${API_URL}/convert-batch`, formData, {
+        headers: {
+          "X-API-Key": API_SECRET,
+          "Content-Type": "multipart/form-data",
+        },
+      });
+      return response.data;
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error) && error.response?.data?.error) {
+        throw new BatchError(error.response.data.error, error.response.data.failed ?? []);
       }
       throw error;
     }

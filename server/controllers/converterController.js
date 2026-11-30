@@ -4,10 +4,85 @@ import {
 } from "../services/pdfService.js";
 import {
   convertToCsv,
+  convertBatchToExcel,
   convertToExcel,
   convertToOfx,
   convertToText,
 } from "../services/conversionService.js";
+
+const BUCKET = "bank-statements";
+export const MAX_BATCH_FILES = 10;
+const MAX_BATCH_BYTES = 30 * 1024 * 1024;
+
+const CONTENT_TYPES = {
+  csv: "text/csv",
+  xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  txt: "text/plain",
+  ofx: "application/x-ofx",
+};
+
+/**
+ * Builds the output file. With `groups` (batch), rows carry their source file:
+ * a "file" column in CSV/TXT, one sheet per file plus "Todos" in XLSX.
+ * Returns null for an unknown format.
+ */
+const renderOutput = (format, transactions, groups) => {
+  const extension = String(format || "").toLowerCase();
+  if (!CONTENT_TYPES[extension]) return null;
+  const rows = groups
+    ? groups.flatMap((g) => g.transactions.map((t) => ({ file: g.name, ...t })))
+    : transactions;
+  let buffer;
+  switch (extension) {
+    case "csv":
+      buffer = Buffer.from(convertToCsv(rows));
+      break;
+    case "xlsx":
+      buffer = groups ? convertBatchToExcel(groups) : convertToExcel(rows);
+      break;
+    case "txt":
+      buffer = Buffer.from(
+        groups
+          ? rows.map((t) => `${t.file}\t${t.date}\t${t.description}\t${t.amount}`).join("\n")
+          : convertToText(rows),
+      );
+      break;
+    case "ofx":
+      buffer = Buffer.from(convertToOfx(transactions));
+      break;
+  }
+  return { buffer, extension, contentType: CONTENT_TYPES[extension] };
+};
+
+/** Stores the converted file (deleted by the hourly cleanup) and builds the download link. */
+const storeOutput = async (c, supabase, baseName, output, userId = "anonymous") => {
+  const safeBase = String(baseName).split(".")[0].replace(/[^\w.-]+/g, "_") || "file";
+  const outputFilePath = `${userId || "anonymous"}/converted/${safeBase}_${Date.now()}.${output.extension}`;
+  const { error: uploadError } = await supabase.storage
+    .from(BUCKET)
+    .upload(outputFilePath, output.buffer, { contentType: output.contentType, upsert: false });
+  if (uploadError) {
+    console.error("Supabase upload error:", uploadError);
+    throw Object.assign(new Error("UPLOAD_ERROR"), { details: uploadError });
+  }
+  const baseUrl = new URL(c.req.url).origin;
+  const apiKey =
+    c.env?.API_SECRET || (typeof process !== "undefined" ? process.env.API_SECRET : "");
+  return {
+    downloadUrl: `${baseUrl}/api/download?path=${encodeURIComponent(outputFilePath)}&apiKey=${apiKey}`,
+    filePath: outputFilePath,
+    validUntil: Date.now() + 60 * 60 * 1000,
+  };
+};
+
+/** Reads one PDF in memory. Throws PASSWORD_REQUIRED / INVALID_PASSWORD / NO_TRANSACTIONS. */
+const parsePdf = async (file, password) => {
+  const pdfData = new Uint8Array(await file.arrayBuffer());
+  const text = await extractTextFromPdf(pdfData, password || undefined);
+  const transactions = parseBankStatementStr(text);
+  if (transactions.length === 0) throw new Error("NO_TRANSACTIONS");
+  return transactions;
+};
 
 export const convertFile = async (c) => {
   const body = await c.req.parseBody();
@@ -33,116 +108,105 @@ export const convertFile = async (c) => {
   try {
     // The original PDF is never stored: it is parsed in memory and discarded.
     const inputFileName = file.name || `file_${Date.now()}.pdf`;
-
-    // 1. Parse PDF
-    const arrayBuffer = await file.arrayBuffer();
-    const pdfData = new Uint8Array(arrayBuffer);
-    const text = await extractTextFromPdf(pdfData, password);
-    const transactions = parseBankStatementStr(text);
-
-    console.log("--- Transactions parsed ---");
+    const transactions = await parsePdf(file, password);
     console.log("Transactions count:", transactions.length);
 
-    if (transactions.length === 0) {
-      return c.json(
-        { error: t("no_transactions") || "No transactions found" },
-        400,
-      );
-    }
+    const output = renderOutput(format, transactions);
+    if (!output) return c.json({ error: t("invalid_format") }, 400);
 
-    // 2. Convert
-    let outputBuffer;
-    let contentType;
-    let extension;
-
-    switch (format.toLowerCase()) {
-      case "csv":
-        outputBuffer = Buffer.from(convertToCsv(transactions));
-        contentType = "text/csv";
-        extension = "csv";
-        break;
-      case "xlsx":
-        outputBuffer = convertToExcel(transactions);
-        contentType =
-          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-        extension = "xlsx";
-        break;
-      case "txt":
-        outputBuffer = Buffer.from(convertToText(transactions));
-        contentType = "text/plain";
-        extension = "txt";
-        break;
-      case "ofx":
-        outputBuffer = Buffer.from(convertToOfx(transactions));
-        contentType = "application/x-ofx";
-        extension = "ofx";
-        break;
-      default:
-        return c.json({ error: t("invalid_format") }, 400);
-    }
-
-    // 3. Upload result to Supabase
-    // Use the input file name for the output file
-    const baseName = inputFileName.split(".")[0] || "file";
-    const outputFilePath = `${userId || "anonymous"}/converted/${baseName}_${Date.now()}.${extension}`;
-
-    const { data: uploadData, error: uploadError } = await supabase.storage
-      .from("bank-statements")
-      .upload(outputFilePath, outputBuffer, {
-        contentType: contentType,
-        upsert: false,
-      });
-
-    if (uploadError) {
-      console.error("Supabase upload error:", uploadError);
-      return c.json(
-        { error: t("upload_error") || "Upload error", details: uploadError },
-        500,
-      );
-    }
-
-    // 4. Get Signed URL
-    const { data: signedUrlData, error: urlError } = await supabase.storage
-      .from("bank-statements")
-      .createSignedUrl(outputFilePath, 60 * 60); // 1 hour
-
-    if (urlError) {
-      console.error(
-        "Supabase URL error object:",
-        JSON.stringify(urlError, null, 2),
-      );
-      return c.json(
-        { error: t("url_error") || "URL error", details: urlError },
-        500,
-      );
-    }
-
-
-    const baseUrl = new URL(c.req.url).origin;
-    const apiKey =
-      c.env?.API_SECRET ||
-      (typeof process !== "undefined" ? process.env.API_SECRET : "");
-    const proxiedUrl = `${baseUrl}/api/download?path=${encodeURIComponent(outputFilePath)}&apiKey=${apiKey}`;
-
-    // Set auto-deletion time (e.g. 1 hour)
-    const validUntil = Date.now() + 60 * 60 * 1000;
-
+    const stored = await storeOutput(c, supabase, inputFileName, output, userId);
     return c.json({
       message: t("conversion_success") || "Conversion successful",
-      downloadUrl: proxiedUrl,
-      filePath: outputFilePath,
-      validUntil: validUntil,
+      ...stored,
       transactionsCount: transactions.length,
-      transactions: transactions,
+      transactions,
     });
   } catch (error) {
-    console.error("Conversion error:", error);
-    if (error.message === 'PASSWORD_REQUIRED') {
+    console.error("Conversion error:", error.message);
+    if (error.message === "NO_TRANSACTIONS") {
+      return c.json({ error: t("no_transactions") || "No transactions found" }, 400);
+    }
+    if (error.message === "PASSWORD_REQUIRED") {
       return c.json({ error: t("password_required_error") || "Password required" }, 401);
     }
-    if (error.message === 'INVALID_PASSWORD') {
+    if (error.message === "INVALID_PASSWORD") {
       return c.json({ error: t("incorrect_password_error") || "Incorrect password" }, 401);
     }
+    if (error.message === "UPLOAD_ERROR") {
+      return c.json({ error: t("upload_error") || "Upload error" }, 500);
+    }
+    return c.json({ error: t("internal_error"), details: error.message }, 500);
+  }
+};
+
+const FAILURE_REASONS = {
+  PASSWORD_REQUIRED: "password_required",
+  INVALID_PASSWORD: "invalid_password",
+  NO_TRANSACTIONS: "no_transactions",
+};
+
+/**
+ * Several PDFs in one request ("files" repeated, "passwords" as a JSON array in
+ * the same order). Files that fail are reported in `failed` with a reason code;
+ * the rest are combined into one output file.
+ */
+export const convertBatch = async (c) => {
+  const t = c.get("t");
+  const supabase = c.get("supabase");
+  if (!supabase) return c.json({ error: "Supabase client not initialized" }, 500);
+
+  const body = await c.req.parseBody({ all: true });
+  const files = [].concat(body["files"] ?? []).filter((f) => f && typeof f.arrayBuffer === "function");
+  const format = [].concat(body["format"] ?? [])[0];
+  let passwords = [];
+  try {
+    passwords = JSON.parse([].concat(body["passwords"] ?? ["[]"])[0] || "[]");
+  } catch {
+    passwords = [];
+  }
+
+  if (files.length === 0 || !format) {
+    return c.json({ error: t("missing_params") || "File or format missing" }, 400);
+  }
+  if (files.length > MAX_BATCH_FILES) {
+    return c.json({ error: t("batch_too_many", { max: MAX_BATCH_FILES }), code: "too_many_files" }, 400);
+  }
+  if (files.reduce((sum, f) => sum + (f.size || 0), 0) > MAX_BATCH_BYTES) {
+    return c.json({ error: t("batch_too_large"), code: "too_large" }, 400);
+  }
+  if (!CONTENT_TYPES[String(format).toLowerCase()]) {
+    return c.json({ error: t("invalid_format") }, 400);
+  }
+
+  const groups = [];
+  const failed = [];
+  for (const [i, file] of files.entries()) {
+    const name = file.name || `arquivo_${i + 1}.pdf`;
+    try {
+      groups.push({ name, transactions: await parsePdf(file, passwords[i]) });
+    } catch (error) {
+      failed.push({ name, index: i, reason: FAILURE_REASONS[error.message] ?? "unreadable" });
+    }
+  }
+
+  if (groups.length === 0) {
+    return c.json({ error: t("batch_all_failed"), code: "all_failed", failed }, 400);
+  }
+
+  try {
+    const transactions = groups.flatMap((g) => g.transactions.map((tx) => ({ file: g.name, ...tx })));
+    const output = renderOutput(format, transactions, groups);
+    const stored = await storeOutput(c, supabase, `lote_${groups.length}_arquivos`, output);
+    return c.json({
+      message: t("conversion_success") || "Conversion successful",
+      ...stored,
+      transactionsCount: transactions.length,
+      transactions,
+      files: groups.map((g) => ({ name: g.name, count: g.transactions.length })),
+      failed,
+    });
+  } catch (error) {
+    console.error("Batch conversion error:", error.message);
     return c.json({ error: t("internal_error"), details: error.message }, 500);
   }
 };

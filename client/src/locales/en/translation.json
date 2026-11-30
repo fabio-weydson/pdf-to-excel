@@ -16,7 +16,7 @@
   "found_transactions": "Found {{count}} transactions.",
   "click_to_upload": "Click to upload",
   "drag_and_drop": "or drag and drop",
-  "pdf_only": "PDF only",
+  "pdf_only": "PDF only · up to 10 files at once",
   "selected": "Selected",
   "format_xlsx": "Excel (XLSX)",
   "format_csv": "CSV",
@@ -24,6 +24,7 @@
   "format_ofx": "OFX (Open Financial Exchange)",
   "upload_failed": "Upload failed",
   "unexpected_error": "An unexpected error occurred",
+  "table_file": "File",
   "table_date": "Date",
   "table_description": "Description",
   "table_amount": "Amount",
@@ -310,5 +311,20 @@
     "description": "Scan the QR code with your phone camera or type the 44-digit key to export your Brazilian receipts to Excel, CSV or TXT.",
     "cta": "Convert a Receipt →"
   },
-  "copyright": "© {{year}} IA Doc Converter. All rights reserved."
+  "copyright": "© {{year}} IA Doc Converter. All rights reserved.",
+  "batch": {
+    "selected": "Selected files ({{count}})",
+    "remove": "Remove",
+    "password_for": "Password for {{name}}",
+    "hint": "With more than one file, everything is combined into one file: in Excel, one sheet per PDF plus an \"All\" sheet named \"Todos\".",
+    "limit": "Upload up to {{max}} files at a time.",
+    "summary": "{{ok}} of {{total}} files converted and combined into one file.",
+    "failed_title": "Could not convert:",
+    "reason": {
+      "password_required": "password required",
+      "invalid_password": "wrong password",
+      "no_transactions": "no transactions found",
+      "unreadable": "unreadable file"
+    }
+  }
 }

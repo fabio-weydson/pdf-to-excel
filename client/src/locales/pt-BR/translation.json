@@ -16,7 +16,7 @@
   "found_transactions": "Encontrado {{count}} transações.",
   "click_to_upload": "Clique para carregar",
   "drag_and_drop": "ou arraste e solte",
-  "pdf_only": "Apenas PDF",
+  "pdf_only": "Apenas PDF · até 10 arquivos de uma vez",
   "selected": "Selecionado",
   "format_xlsx": "Excel (XLSX)",
   "format_csv": "CSV",
@@ -24,6 +24,7 @@
   "format_ofx": "OFX (Open Financial Exchange)",
   "upload_failed": "Falha no upload",
   "unexpected_error": "Ocorreu um erro inesperado",
+  "table_file": "Arquivo",
   "table_date": "Data",
   "table_description": "Descrição",
   "table_amount": "Valor",
@@ -445,5 +446,20 @@
     "description": "Escaneie o QR Code com a câmera do celular ou digite a chave de 44 dígitos para exportar seus cupons fiscais para Excel, CSV e TXT.",
     "cta": "Converter Nota Fiscal →"
   },
-  "copyright": "© {{year}} IA Doc Converter. Todos os direitos reservados."
+  "copyright": "© {{year}} IA Doc Converter. Todos os direitos reservados.",
+  "batch": {
+    "selected": "Arquivos selecionados ({{count}})",
+    "remove": "Remover",
+    "password_for": "Senha de {{name}}",
+    "hint": "Com mais de um arquivo, tudo é combinado em um só arquivo: no Excel, uma aba por PDF e uma aba \"Todos\".",
+    "limit": "Envie até {{max}} arquivos por vez.",
+    "summary": "{{ok}} de {{total}} arquivos convertidos e combinados em um só arquivo.",
+    "failed_title": "Não foi possível converter:",
+    "reason": {
+      "password_required": "precisa de senha",
+      "invalid_password": "senha incorreta",
+      "no_transactions": "nenhuma transação encontrada",
+      "unreadable": "arquivo ilegível"
+    }
+  }
 }

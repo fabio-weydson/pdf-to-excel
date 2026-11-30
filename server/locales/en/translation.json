@@ -8,5 +8,8 @@
   "invalid_format": "Invalid format",
   "internal_error": "Internal server error",
   "password_required_error": "This PDF is password protected. Please provide the password.",
-  "incorrect_password_error": "Incorrect password or corrupted file. Please try again."
+  "incorrect_password_error": "Incorrect password or corrupted file. Please try again.",
+  "batch_too_many": "Upload up to {{max}} files at a time.",
+  "batch_too_large": "The files add up to more than 30 MB. Upload smaller batches.",
+  "batch_all_failed": "None of the files could be converted."
 }

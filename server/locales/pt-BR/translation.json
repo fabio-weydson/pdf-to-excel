@@ -8,5 +8,8 @@
   "invalid_format": "Formato inválido",
   "internal_error": "Erro interno do servidor",
   "password_required_error": "Este PDF está protegido por senha. Por favor, informe a senha.",
-  "incorrect_password_error": "Senha incorreta ou arquivo corrompido. Tente novamente."
+  "incorrect_password_error": "Senha incorreta ou arquivo corrompido. Tente novamente.",
+  "batch_too_many": "Envie até {{max}} arquivos por vez.",
+  "batch_too_large": "Os arquivos somam mais de 30 MB. Envie em lotes menores.",
+  "batch_all_failed": "Não foi possível converter nenhum dos arquivos."
 }
