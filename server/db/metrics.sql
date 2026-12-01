@@ -2,7 +2,7 @@
 -- One row per converted (or failed) document. Never store file names, text,
 -- amounts or descriptions: only the technical result of the conversion.
 -- Apply: npx wrangler d1 execute meugasto-metrics --remote --file=db/metrics.sql
--- conversion_events and rate_limits are anonymous. The waitlist table at the end holds e-mails.
+-- conversion_events and rate_limits only. Personal data (the waitlist) lives in Supabase.
 CREATE TABLE IF NOT EXISTS conversion_events (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
@@ -25,12 +25,3 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   count INTEGER NOT NULL
 );
 
--- Waitlist for /analisador-de-gastos. This table holds personal data (e-mail),
--- unlike the anonymous metrics above. Only people who tick the consent box are
--- stored. Rows are deleted on request or when the feature launches.
-CREATE TABLE IF NOT EXISTS waitlist (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  email TEXT NOT NULL UNIQUE,
-  lang TEXT,                      -- pt-BR | en
-  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
-);
