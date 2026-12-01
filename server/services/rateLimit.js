@@ -5,10 +5,14 @@
  */
 export const rateLimit = (bindingName) => async (c, next) => {
   const limiter = c.env?.[bindingName];
+  // TEMP DIAGNOSTIC (remove after investigation)
+  c.header("X-RL-Binding", limiter ? "yes" : "no");
+  c.header("X-RL-Env", c.env ? Object.keys(c.env).filter((k) => k.endsWith("LIMITER")).join(",") || "none" : "no-env");
   if (!limiter) return next();
 
   const ip = c.req.header("CF-Connecting-IP") || "unknown";
   const { success } = await limiter.limit({ key: ip });
+  c.header("X-RL-Success", String(success));
   if (!success) {
     c.header("Retry-After", "60");
     return c.json(
