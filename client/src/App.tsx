@@ -358,11 +358,11 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
   const { t, i18n } = useTranslation();
   return (
     <div className="w-full max-w-4xl flex flex-col items-center">
-      <h1 className="text-5xl font-extrabold text-blue-900 mb-4 tracking-tight text-center">
+      <h1 className="text-3xl sm:text-5xl font-extrabold text-blue-900 mb-3 sm:mb-4 tracking-tight text-center">
         {t(`seo.${seoKey}.title`)}
       </h1>
 
-      <p className="text-lg text-gray-600 mb-12 text-center max-w-2xl leading-relaxed">
+      <p className="text-base sm:text-lg text-gray-600 mb-6 sm:mb-12 text-center max-w-2xl leading-relaxed">
         {t(`seo.${seoKey}.description`)}
       </p>
 
