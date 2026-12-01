@@ -1,11 +1,23 @@
 import { Parser } from 'json2csv';
 import * as XLSX from 'xlsx';
 
-export const convertToCsv = (data) => {
+/**
+ * CSV that opens straight in Excel. Excel in Portuguese splits columns on ";"
+ * and reads "," as the decimal mark, so pt-BR (the default) uses both; English
+ * keeps "," and ".". The UTF-8 BOM makes Excel show accents correctly.
+ */
+export const convertToCsv = (data, { locale = 'pt-BR' } = {}) => {
   try {
     if (!data || data.length === 0) return '';
-    const parser = new Parser();
-    const csv = parser.parse(data);
+    const portuguese = !String(locale).toLowerCase().startsWith('en');
+    const rows = portuguese
+      ? data.map((row) => {
+          const amount = Number(row.amount);
+          return Number.isFinite(amount) ? { ...row, amount: amount.toFixed(2).replace('.', ',') } : row;
+        })
+      : data;
+    const parser = new Parser({ delimiter: portuguese ? ';' : ',', withBOM: true });
+    const csv = parser.parse(rows);
     return csv;
   } catch (error) {
     console.error('Error converting to CSV:', error);

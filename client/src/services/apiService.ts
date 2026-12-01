@@ -1,4 +1,5 @@
 import axios from "axios";
+import i18n from "../i18n";
 
 const getApiBaseUrl = (): string => {
   const rawUrl = (import.meta.env.VITE_API_URL || "http://localhost:3001/api").trim();
@@ -66,6 +67,8 @@ export const apiService = {
     const formData = new FormData();
     formData.append("file", file);
     formData.append("format", format);
+    // Site language: picks the CSV separators (";" and decimal comma in Portuguese).
+    formData.append("locale", i18n.language);
     if (password) {
       formData.append("password", password);
     }
@@ -98,6 +101,7 @@ export const apiService = {
     const formData = new FormData();
     for (const { file } of items) formData.append("files", file);
     formData.append("format", format);
+    formData.append("locale", i18n.language);
     formData.append("passwords", JSON.stringify(items.map((i) => i.password ?? "")));
 
     try {

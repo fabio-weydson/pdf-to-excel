@@ -24,7 +24,7 @@ const CONTENT_TYPES = {
  * a "file" column in CSV/TXT, one sheet per file plus "Todos" in XLSX.
  * Returns null for an unknown format.
  */
-const renderOutput = (format, transactions, groups) => {
+const renderOutput = (format, transactions, groups, locale) => {
   const extension = String(format || "").toLowerCase();
   if (!CONTENT_TYPES[extension]) return null;
   const rows = groups
@@ -33,7 +33,7 @@ const renderOutput = (format, transactions, groups) => {
   let buffer;
   switch (extension) {
     case "csv":
-      buffer = Buffer.from(convertToCsv(rows));
+      buffer = Buffer.from(convertToCsv(rows, { locale }));
       break;
     case "xlsx":
       buffer = groups ? convertBatchToExcel(groups) : convertToExcel(rows);
@@ -135,7 +135,7 @@ export const convertFile = async (c) => {
     console.log("Transactions count:", transactions.length);
     recordConversion(c, { ...meta, outcome: "ok", transactions: transactions.length, format });
 
-    const output = renderOutput(format, transactions);
+    const output = renderOutput(format, transactions, undefined, body["locale"]);
     if (!output) return c.json({ error: t("invalid_format") }, 400);
 
     const stored = await storeOutput(c, supabase, inputFileName, output, userId);
@@ -225,7 +225,7 @@ export const convertBatch = async (c) => {
 
   try {
     const transactions = groups.flatMap((g) => g.transactions.map((tx) => ({ file: g.name, ...tx })));
-    const output = renderOutput(format, transactions, groups);
+    const output = renderOutput(format, transactions, groups, [].concat(body["locale"] ?? [])[0]);
     const stored = await storeOutput(c, supabase, `lote_${groups.length}_arquivos`, output);
     return c.json({
       message: t("conversion_success") || "Conversion successful",
