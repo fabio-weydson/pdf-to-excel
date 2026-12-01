@@ -106,13 +106,13 @@
       ]
     },
     "pdf_to_csv": {
-      "title": "Bank Statement & Bill PDF to CSV Converter",
-      "description": "Convert bank statements and credit card bills from PDF to CSV. Free, no sign-up. Not for generic PDF tables or scanned documents.",
+      "title": "PDF to CSV Free: Convert Bank Statement PDF to CSV Online",
+      "description": "Convert PDF to CSV for free, online and without sign-up. Bank statements and credit card bills become a CSV with date, description and amount, ready for Excel and Google Sheets.",
       "keywords": "bank statement PDF to CSV, statement PDF to CSV, credit card bill PDF to CSV, pdf to csv",
       "faq": [
         {
           "q": "How do I convert PDF to CSV?",
-          "a": "Upload the PDF, choose CSV and download the file. The CSV opens in Excel, Google Sheets and financial software."
+          "a": "Upload the bank statement or credit card bill PDF, choose CSV as the output and download the file. The CSV opens in Excel, Google Sheets and financial software."
         },
         {
           "q": "Which banks and countries work?",

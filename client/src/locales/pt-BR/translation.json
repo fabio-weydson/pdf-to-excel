@@ -112,13 +112,13 @@
       ]
     },
     "pdf_to_csv": {
-      "title": "Converter PDF em CSV Grátis: Conversor de PDF para CSV",
-      "description": "Conversor de PDF para CSV grátis e online. Transforme extratos bancários e faturas de cartão em PDF em CSV para Excel, Google Planilhas ou seu sistema.",
+      "title": "PDF para CSV Grátis: Converter PDF em CSV Online",
+      "description": "Converta PDF para CSV grátis, online e sem cadastro. Extratos bancários e faturas de cartão viram uma planilha CSV com data, descrição e valor, pronta para o Excel e o Google Planilhas.",
       "keywords": "PDF para CSV, converter PDF em CSV, conversor de PDF para CSV, transformar PDF em CSV, converter PDF em CSV grátis, extrato PDF para CSV",
       "faq": [
         {
-          "q": "Como converter PDF em CSV?",
-          "a": "Envie o PDF, confira se o formato de saída está em CSV e clique em converter. Em poucos segundos você baixa o arquivo, que abre no Excel, no Google Planilhas e em sistemas financeiros."
+          "q": "Como converter PDF para CSV?",
+          "a": "Envie o PDF do extrato ou da fatura, confira se o formato de saída está em CSV e clique em converter. Em poucos segundos você baixa o arquivo CSV, que abre no Excel, no Google Planilhas e em sistemas financeiros."
         },
         {
           "q": "O conversor de PDF para CSV é grátis?",
