@@ -36,3 +36,5 @@ yarn-error.log*
 .dev.vars
 wrangler.log
 .wrangler
+# Local documentation (handoff, reports): not versioned
+docs/
