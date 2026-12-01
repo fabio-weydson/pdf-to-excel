@@ -347,6 +347,13 @@ function MainLayout() {
   );
 }
 
+/** Pages about a specific output format open with that format selected. */
+function defaultFormatFor(seoKey: string): string {
+  if (seoKey.includes("csv")) return "csv";
+  if (seoKey.includes("txt")) return "txt";
+  return "xlsx";
+}
+
 function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
   const { t, i18n } = useTranslation();
   return (
@@ -360,6 +367,9 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
       </p>
 
       <FileUpload
+        // Remount per page so the default format follows the route.
+        key={seoKey}
+        defaultFormat={defaultFormatFor(seoKey)}
         onConversionComplete={setLastResult}
         onUploadStart={handleUploadStart}
       />

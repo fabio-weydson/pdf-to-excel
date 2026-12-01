@@ -12,6 +12,8 @@ import { extractPdfText, PdfPasswordError, toTextFile } from "../services/pdfTex
 interface FileUploadProps {
   onConversionComplete: (result: ConversionResult) => void;
   onUploadStart: () => void;
+  /** Output format selected when the page opens (e.g. "csv" on the CSV pages). */
+  defaultFormat?: string;
 }
 
 interface Failure {
@@ -41,10 +43,11 @@ const checkIfEncrypted = (f: File): Promise<boolean> =>
 export const FileUpload = ({
   onConversionComplete,
   onUploadStart,
+  defaultFormat = "xlsx",
 }: FileUploadProps) => {
   const { t } = useTranslation();
   const [items, setItems] = useState<SelectedFile[]>([]);
-  const [format, setFormat] = useState<string>("xlsx");
+  const [format, setFormat] = useState<string>(defaultFormat);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [failed, setFailed] = useState<Failure[]>([]);

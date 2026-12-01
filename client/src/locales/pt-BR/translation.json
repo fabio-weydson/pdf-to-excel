@@ -104,13 +104,25 @@
       ]
     },
     "pdf_to_csv": {
-      "title": "Converter PDF para CSV Online - Grátis e Rápido",
-      "description": "Converta seus arquivos PDF para o formato CSV de forma simples e rápida. Ideal para importar dados em planilhas e sistemas bancários.",
-      "keywords": "PDF para CSV, converter PDF, CSV online, extrair dados PDF",
+      "title": "Converter PDF em CSV Grátis: Conversor de PDF para CSV",
+      "description": "Conversor de PDF para CSV grátis e online. Transforme extratos bancários e faturas de cartão em PDF em CSV para Excel, Google Planilhas ou seu sistema.",
+      "keywords": "PDF para CSV, converter PDF em CSV, conversor de PDF para CSV, transformar PDF em CSV, converter PDF em CSV grátis, extrato PDF para CSV",
       "faq": [
         {
-          "q": "Como converter PDF para CSV?",
-          "a": "Envie o PDF, escolha CSV e baixe o arquivo. O CSV abre no Excel, no Google Planilhas e em sistemas financeiros."
+          "q": "Como converter PDF em CSV?",
+          "a": "Envie o PDF, confira se o formato de saída está em CSV e clique em converter. Em poucos segundos você baixa o arquivo, que abre no Excel, no Google Planilhas e em sistemas financeiros."
+        },
+        {
+          "q": "O conversor de PDF para CSV é grátis?",
+          "a": "Sim. A conversão é gratuita, sem cadastro e sem instalar programa. Funciona no navegador do computador e do celular."
+        },
+        {
+          "q": "Que tipo de PDF dá para transformar em CSV?",
+          "a": "Extratos bancários e faturas de cartão de crédito. O conversor lê as linhas de lançamento e gera uma coluna de data, uma de descrição e uma de valor. PDFs de outros tipos, como tabelas genéricas ou documentos escaneados, não são suportados."
+        },
+        {
+          "q": "Posso converter vários PDFs em CSV de uma vez?",
+          "a": "Sim. Envie até 10 PDFs de uma vez. Os lançamentos de todos saem num só CSV, com uma coluna indicando o arquivo de origem."
         },
         {
           "q": "Qual a diferença entre CSV e Excel?",
