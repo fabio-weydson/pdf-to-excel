@@ -10,10 +10,10 @@ import { rateLimit } from "../services/rateLimit.js";
 
 const router = new Hono();
 
-router.post("/convert", rateLimit("CONVERT_LIMITER"), convertFile);
-router.post("/convert-batch", rateLimit("CONVERT_LIMITER"), convertBatch);
+router.post("/convert", rateLimit("convert", 10), convertFile);
+router.post("/convert-batch", rateLimit("convert", 10), convertBatch);
 router.post("/delete", deleteFile);
-router.post("/feedback", rateLimit("FEEDBACK_LIMITER"), submitFeedback);
+router.post("/feedback", rateLimit("feedback", 5), submitFeedback);
 router.get("/download", proxyDownload);
 
 export default router;

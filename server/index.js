@@ -159,6 +159,14 @@ async function scheduled(_event, env, ctx) {
       .then((count) => console.log(`cleanup: removed ${count} expired file(s)`))
       .catch((err) => console.error("cleanup failed:", err.message)),
   );
+  // Rate-limit counters older than 1 hour are no longer needed.
+  if (env.METRICS) {
+    const staleBefore = Math.floor(Date.now() / 1000 / 60) - 60;
+    ctx.waitUntil(
+      env.METRICS.prepare("DELETE FROM rate_limits WHERE window_start < ?1").bind(staleBefore).run()
+        .catch((err) => console.error("rate limit prune failed:", err.message)),
+    );
+  }
 }
 
 // `fetch` keeps entry-node.js (app.fetch) and the Worker runtime working;

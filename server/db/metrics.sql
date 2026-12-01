@@ -15,3 +15,11 @@ CREATE TABLE IF NOT EXISTS conversion_events (
   format TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_conversion_events_created_at ON conversion_events (created_at);
+
+-- Per-IP fixed-window counters for public endpoints (services/rateLimit.js).
+-- key = "<route>:<ip>", window_start = minute index since epoch.
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key TEXT PRIMARY KEY,
+  window_start INTEGER NOT NULL,
+  count INTEGER NOT NULL
+);

@@ -34,7 +34,7 @@ nfceRoutes.post("/nfce/validate-key", async (c) => {
  * POST /api/nfce/fetch
  * Receives URL or Key, scrapes SEFAZ, returns structured JSON and saves to Supabase asynchronously
  */
-nfceRoutes.post("/nfce/fetch", rateLimit("NFCE_LIMITER"), async (c) => {
+nfceRoutes.post("/nfce/fetch", rateLimit("nfce", 10), async (c) => {
   try {
     const body = await c.req.json();
     const input = body?.input || body?.url || body?.key;
@@ -82,7 +82,7 @@ nfceRoutes.get("/nfce/prices", async (c) => {
  * POST /api/nfce/export
  * Receives NFC-e JSON payload and format ('xlsx', 'csv', 'txt', 'json'), returns file
  */
-nfceRoutes.post("/nfce/export", rateLimit("NFCE_LIMITER"), async (c) => {
+nfceRoutes.post("/nfce/export", rateLimit("nfce", 10), async (c) => {
   try {
     const body = await c.req.json();
     const { nfceData, format = "xlsx" } = body;
