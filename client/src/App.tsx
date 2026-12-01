@@ -359,6 +359,11 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
         {t(`seo.${seoKey}.description`)}
       </p>
 
+      <FileUpload
+        onConversionComplete={setLastResult}
+        onUploadStart={handleUploadStart}
+      />
+
       {/* Prominent NFC-e CTA Card */}
       <div className="w-full rounded-2xl p-4 my-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6 border bg-gray-50 border-gray-200 text-gray-900 shadow-sm sm:bg-gradient-to-r sm:from-blue-900 sm:via-indigo-900 sm:to-slate-900 sm:text-white sm:rounded-3xl sm:p-8 sm:my-8 sm:shadow-xl sm:border-blue-800">
         <div className="flex items-center gap-3 sm:gap-4 text-left">
@@ -384,11 +389,6 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
           {t("nfce_card.cta")}
         </Link>
       </div>
-
-      <FileUpload
-        onConversionComplete={setLastResult}
-        onUploadStart={handleUploadStart}
-      />
 
       {lastResult && (
         <div className="mt-12 p-8 bg-white rounded-2xl shadow-xl w-full border border-gray-100 animate-in fade-in slide-in-from-bottom duration-500">
