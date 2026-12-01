@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { fetchNfce } from "../services/nfceApi";
 import type { NfceData } from "../services/nfceApi";
 import { NFCeScanner } from "../components/NFCeScanner";
@@ -232,6 +233,31 @@ export function NFCeConverterPage() {
           </p>
         </div>
       </section>
+
+      {/* Internal links to the statement and bill converters */}
+      <nav
+        aria-label="Outros conversores"
+        className="mt-12 w-full max-w-4xl text-center text-sm text-gray-600"
+      >
+        <p className="font-bold text-gray-800 mb-3">Também convertemos extratos e faturas em PDF</p>
+        <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+          <li>
+            <Link className="text-blue-700 hover:underline" to="/extrato-para-excel">
+              Extrato bancário PDF para Excel
+            </Link>
+          </li>
+          <li>
+            <Link className="text-blue-700 hover:underline" to="/fatura-de-cartao-pdf-para-excel">
+              Fatura de cartão PDF para Excel
+            </Link>
+          </li>
+          <li>
+            <Link className="text-blue-700 hover:underline" to="/pdf-para-csv">
+              PDF para CSV
+            </Link>
+          </li>
+        </ul>
+      </nav>
     </main>
   );
 }
