@@ -577,7 +577,7 @@
   },
   "privacy_policy": {
     "title": "Política de Privacidade e Proteção de Dados (LGPD)",
-    "content": "Sua privacidade é importante para nós. Esta política descreve como tratamos seus dados:\n\n1. O PDF original do extrato não é armazenado: ele é processado e descartado. O arquivo convertido fica disponível para download e é apagado automaticamente cerca de 1 hora após a conversão.\n2. Utilizamos cookies apenas para análise de tráfego e melhorias no serviço.\n3. Seus documentos são processados de forma segura e descartados imediatamente.\n4. Seus documentos não são compartilhados com terceiros ou usados para treinamento de IA.\n5. PDFs com senha são abertos no seu navegador: a senha não é enviada ao nosso servidor.\n6. Para melhorar o conversor, registramos dados técnicos anônimos de cada conversão: se deu certo, o tipo de documento (extrato ou fatura), o banco identificado e o número de páginas e de lançamentos. Não registramos o nome do arquivo, o conteúdo, os valores nem as descrições.",
+    "content": "Sua privacidade é importante para nós. Esta política descreve como tratamos seus dados:\n\n1. O PDF original do extrato não é armazenado: ele é processado e descartado. O arquivo convertido fica disponível para download e é apagado automaticamente cerca de 1 hora após a conversão.\n2. Utilizamos cookies apenas para análise de tráfego e melhorias no serviço.\n3. Seus documentos são processados de forma segura e descartados imediatamente.\n4. Seus documentos não são compartilhados com terceiros ou usados para treinamento de IA.\n5. PDFs com senha são abertos no seu navegador: a senha não é enviada ao nosso servidor.\n6. Para melhorar o conversor, registramos dados técnicos anônimos de cada conversão: se deu certo, o tipo de documento (extrato ou fatura), o banco identificado e o número de páginas e de lançamentos. Não registramos o nome do arquivo, o conteúdo, os valores nem as descrições.\n7. Se você entrar na lista de espera do analisador de gastos, guardamos seu e-mail apenas para avisar sobre o lançamento. Você pode pedir a exclusão a qualquer momento, e removemos o e-mail quando o recurso for lançado.",
     "contact": "Entre em contato conosco se tiver alguma outra dúvida ou preocupação: info@meugasto.app.br"
   },
   "password_label": "Senha do PDF (se houver)",
@@ -616,5 +616,18 @@
     "heading": "Outros conversores",
     "formats": "Outros formatos",
     "banks": "Por banco"
+  },
+  "waitlist": {
+    "label": "Entre na lista de espera",
+    "placeholder": "seu@email.com",
+    "button": "Quero entrar",
+    "submitting": "Enviando...",
+    "consent": "Aceito receber um e-mail quando o analisador estiver disponível. Guardamos seu e-mail só para isso e você pode pedir a exclusão a qualquer momento.",
+    "benefit": "Quem estiver na lista ganha 30 dias de acesso ao analisador quando ele for lançado.",
+    "success": "Pronto! Você está na lista de espera. Avisaremos quando o analisador estiver disponível.",
+    "error_email": "Informe um e-mail válido.",
+    "error_consent": "Marque a caixa para aceitar o recebimento do e-mail.",
+    "error_rate_limited": "Muitas tentativas. Aguarde um minuto e tente de novo.",
+    "error_generic": "Não foi possível entrar na lista agora. Tente novamente mais tarde."
   }
 }

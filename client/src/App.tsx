@@ -12,6 +12,7 @@ import { DeletionControl } from "./components/DeletionControl";
 import { LgpdBadge } from "./components/LgpdBadge";
 import { Faq } from "./components/Faq";
 import { RelatedLinks } from "./components/RelatedLinks";
+import { WaitlistForm } from "./components/WaitlistForm";
 import { TestimonialForm } from "./components/TestimonialForm";
 import { FeedbackWidget } from "./components/FeedbackWidget";
 import { NFCeConverterPage } from "./pages/NFCeConverterPage";
@@ -222,6 +223,7 @@ function MainLayout() {
                 <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed mb-10">
                   {t("coming_soon.analyzer_description")}
                 </p>
+                <WaitlistForm />
                 <div className="flex flex-col items-center gap-4">
                   <span className="px-8 py-3 bg-gray-100 text-gray-500 font-bold rounded-2xl border-2 border-dashed border-gray-200 uppercase tracking-widest text-sm">
                     {t("coming_soon.soon_badge")}

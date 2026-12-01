@@ -149,4 +149,13 @@ export const apiService = {
       },
     });
   },
+
+  async joinWaitlist(data: { email: string; lang: string; consent: boolean }): Promise<void> {
+    await axios.post(`${API_URL}/waitlist`, data, {
+      headers: {
+        "X-API-Key": API_SECRET,
+        "Content-Type": "application/json",
+      },
+    });
+  },
 };

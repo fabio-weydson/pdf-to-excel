@@ -350,7 +350,7 @@
   },
   "privacy_policy": {
     "title": "Privacy and Data Protection Policy",
-    "content": "Your privacy is important to us. This policy describes how we handle your data:\n\n1. The original bank statement PDF is not stored: it is processed and discarded. The converted file is available for download and is automatically deleted about 1 hour after conversion.\n2. We use cookies only for traffic analysis and service improvements.\n3. Your documents are processed securely and discarded immediately.\n4. Your data won't be shared with third parties or used for AI training.\n5. Password-protected PDFs are opened in your browser: the password is never sent to our server.\n6. To improve the converter, we record anonymous technical data about each conversion: whether it worked, the document type (statement or bill), the detected bank and the number of pages and entries. We never record the file name, its content, amounts or descriptions.",
+    "content": "Your privacy is important to us. This policy describes how we handle your data:\n\n1. The original bank statement PDF is not stored: it is processed and discarded. The converted file is available for download and is automatically deleted about 1 hour after conversion.\n2. We use cookies only for traffic analysis and service improvements.\n3. Your documents are processed securely and discarded immediately.\n4. Your data won't be shared with third parties or used for AI training.\n5. Password-protected PDFs are opened in your browser: the password is never sent to our server.\n6. To improve the converter, we record anonymous technical data about each conversion: whether it worked, the document type (statement or bill), the detected bank and the number of pages and entries. We never record the file name, its content, amounts or descriptions.\n7. If you join the expense analyzer waiting list, we keep your e-mail only to tell you about the launch. You can ask us to delete it at any time, and we remove it when the feature launches.",
     "contact": "Get in touch if you have any questions or concerns regarding your data or this policy: info@meugasto.app.br"
   },
   "password_label": "PDF Password (if any)",
@@ -389,5 +389,18 @@
     "heading": "Other converters",
     "formats": "Other formats",
     "banks": "By bank"
+  },
+  "waitlist": {
+    "label": "Join the waiting list",
+    "placeholder": "your@email.com",
+    "button": "Join",
+    "submitting": "Sending...",
+    "consent": "I agree to receive an e-mail when the analyzer is available. We keep your e-mail only for that, and you can ask us to delete it at any time.",
+    "benefit": "People on the list get 30 days of access to the analyzer when it launches.",
+    "success": "Done! You're on the waiting list. We'll let you know when the analyzer is available.",
+    "error_email": "Enter a valid e-mail address.",
+    "error_consent": "Tick the box to agree to receive the e-mail.",
+    "error_rate_limited": "Too many attempts. Wait a minute and try again.",
+    "error_generic": "We couldn't add you to the list right now. Try again later."
   }
 }
