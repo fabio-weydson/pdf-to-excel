@@ -53,7 +53,7 @@ const OFX_MONTHS = {
  * card bills, "dd/mm" or "dd Mon" without a year: the year is taken from `now`,
  * or the previous year when that date would be in the future. Returns null if unknown.
  */
-export const toOfxDate = (raw, now = new Date()) => {
+export const toOfxDate = (raw, now = new Date(), { monthFirst = false } = {}) => {
   if (!raw) return null;
   const value = String(raw).trim();
   const pad = (n) => String(n).padStart(2, '0');
@@ -65,14 +65,32 @@ export const toOfxDate = (raw, now = new Date()) => {
   };
   const monthOf = (word) => OFX_MONTHS[word.slice(0, 3).toLowerCase()];
 
+  // Numeric "a/b": day/month by default, month/day for US statements.
+  const dm = (a, b) => (monthFirst ? [+b, +a] : [+a, +b]);
+
   let m;
-  if ((m = value.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/))) return ymd(m[3], +m[2], +m[1]);
-  if ((m = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2})$/))) return ymd(`20${m[3]}`, +m[2], +m[1]);
+  if ((m = value.match(/^(\d{4})-(\d{2})-(\d{2})$/))) return ymd(m[1], +m[2], +m[3]);
+  if ((m = value.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/))) {
+    const [d, mo] = dm(m[1], m[2]);
+    return ymd(m[3], mo, d);
+  }
+  if ((m = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2})$/))) {
+    const [d, mo] = dm(m[1], m[2]);
+    return ymd(`20${m[3]}`, mo, d);
+  }
+  if ((m = value.match(/^([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?$/))) {
+    const month = monthOf(m[1]);
+    if (!month) return null;
+    return ymd(m[3] ?? inferYear(month, +m[2]), month, +m[2]);
+  }
   if ((m = value.match(/^(\d{1,2})\s+([A-Za-zçÇ]{3,9})\.?\s+(\d{4})$/))) {
     const month = monthOf(m[2]);
     return month ? ymd(m[3], month, +m[1]) : null;
   }
-  if ((m = value.match(/^(\d{1,2})\/(\d{1,2})$/))) return ymd(inferYear(+m[2], +m[1]), +m[2], +m[1]);
+  if ((m = value.match(/^(\d{1,2})\/(\d{1,2})$/))) {
+    const [d, mo] = dm(m[1], m[2]);
+    return ymd(inferYear(mo, d), mo, d);
+  }
   if ((m = value.match(/^(\d{1,2})\s+([A-Za-zçÇ]{3,9})\.?$/))) {
     const month = monthOf(m[2]);
     return month ? ymd(inferYear(month, +m[1]), month, +m[1]) : null;
@@ -98,12 +116,29 @@ const ofxAmount = (value) => Number(value).toFixed(2);
  * Transactions without a parseable date inherit the previous date in the
  * statement, since OFX requires DTPOSTED on every entry.
  */
+/**
+ * US statements print month/day. A statement is read that way only when some
+ * date proves it (second number above 12) and none contradicts it; otherwise
+ * day/month, the Brazilian order.
+ */
+const isMonthFirst = (data) => {
+  let monthFirst = false;
+  for (const tx of data) {
+    const m = String(tx.date ?? '').trim().match(/^(\d{1,2})[\/.-](\d{1,2})(?:[\/.-]\d{2,4})?$/);
+    if (!m) continue;
+    if (+m[1] > 12) return false;
+    if (+m[2] > 12) monthFirst = true;
+  }
+  return monthFirst;
+};
+
 export const convertToOfx = (data, now = new Date()) => {
   const stamp = now.toISOString().replace(/[-:T]/g, '').slice(0, 14);
+  const monthFirst = isMonthFirst(data);
   const dated = [];
   let lastDate = null;
   for (const tx of data) {
-    const parsed = toOfxDate(tx.date, now);
+    const parsed = toOfxDate(tx.date, now, { monthFirst });
     if (parsed) lastDate = parsed;
     if (lastDate) dated.push({ ...tx, ofxDate: lastDate });
   }

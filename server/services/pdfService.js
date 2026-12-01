@@ -63,6 +63,12 @@ const NON_TRANSACTION_RE = new RegExp(
       "total\\s+(?:da fatura|desta fatura|geral|a pagar|parcial|nacional|internacional|dos lan[cç]amentos|de (?:cr[eé]ditos|d[eé]bitos|lan[cç]amentos|compras|pagamentos|despesas))\\b",
       "pagamento m[ií]nimo\\b",
       "limite\\b",
+      // English statements.
+      "(?:beginning|opening|ending|closing|previous|new|available|current|daily)\\s+balance\\b",
+      "balance\\s+(?:forward|brought forward|carried forward)\\b",
+      "total\\s+(?:deposits|withdrawals|fees|interest|credits|debits|purchases|payments)\\b",
+      "minimum payment\\b",
+      "credit limit\\b",
     ].join("|") +
     ")",
   "i",
@@ -90,14 +96,15 @@ export const parseBankStatementStr = (text) => {
 
   const transactions = [];
 
-  // Helper to clean and parse amount strings. The regex below always captures two
+  // Helper to clean and parse amount tokens. The regex below always captures two
   // decimal digits, so whichever separator comes last is the decimal one:
   // "1.234,56" (pt-BR) and "1,234.56" (en-US) both become 1234.56.
+  // Debits come as "-12,50", "12,50-", "-$12.50", "$-12.50" or "($12.50)".
   const parseAmount = (amtStr) => {
     if (!amtStr) return NaN;
-    let clean = amtStr.replace(/[R$€\s]/g, "");
-    const isNeg = clean.startsWith("-") || clean.endsWith("-");
-    clean = clean.replace(/-/g, "");
+    const token = amtStr.trim();
+    const isNeg = token.includes("-") || (token.startsWith("(") && token.endsWith(")"));
+    let clean = token.replace(/[^\d.,]/g, "");
     const lastComma = clean.lastIndexOf(",");
     const lastDot = clean.lastIndexOf(".");
     if (lastComma > lastDot) {
@@ -114,17 +121,26 @@ export const parseBankStatementStr = (text) => {
   const dateRegex = new RegExp(
     "^(" +
       [
-        "\\d{1,2}[\\/\\-]\\d{1,2}[\\/\\-]\\d{4}",
+        "\\d{4}-\\d{2}-\\d{2}",
+        "\\d{1,2}[\\/\\-.]\\d{1,2}[\\/\\-.]\\d{4}",
         "\\d{1,2}\\/\\d{1,2}\\/\\d{2}(?!\\d)",
         "\\d{1,2}\\s+[A-Za-z]{3,9}\\.?\\s+\\d{4}",
         "\\d{1,2}\\/\\d{1,2}(?![\\/\\d])",
         "\\d{1,2}\\s+(?:jan|janeiro|january|fev|fevereiro|feb|february|mar|mar[cç]o|march|abr|abril|apr|april|mai|maio|may|jun|junho|june|jul|julho|july|ago|agosto|aug|august|set|setembro|sep|sept|september|out|outubro|oct|october|nov|novembro|november|dez|dezembro|dec|december)\\.?(?=\\s)",
+        // English statements print the month first: "Nov 07" or "Nov 7, 2026".
+        "(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?\\s+\\d{1,2}(?:,?\\s+\\d{4})?(?!\\d)",
       ].join("|") +
       ")",
     "i",
   );
-  // Optional trailing "-" covers statements that print debits as "9,90-".
-  const amountRegex = /(-?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{2})-?)/;
+  // An amount token: optional currency, sign before or after, or parentheses for
+  // debits. "1234,56" without a thousands separator is read whole.
+  const CURRENCY = "(?:R\\$|US\\$|\\$|€|£)";
+  const NUMBER = "\\d+(?:[.,]\\d{3})*[.,]\\d{2}(?!\\d)";
+  const amountRegex = new RegExp(
+    `(\\(\\s*${CURRENCY}?\\s?${NUMBER}\\s*\\)|-?(?:${CURRENCY}\\s?)?-?${NUMBER}-?)`,
+    "g",
+  );
 
   const lines = text.split("\n");
   let previousLine = "";
@@ -134,25 +150,27 @@ export const parseBankStatementStr = (text) => {
       previousLine = "";
       continue;
     }
-    const amountMatch = line.match(amountRegex);
-    if (amountMatch) {
-      const amountStr = amountMatch[1];
-      const amount = parseAmount(amountStr);
+    // The date is its own column: take it off first, so "07.11.2026" is never
+    // read as an amount and never ends up in the description.
+    const dateMatchCurrent = line.match(dateRegex);
+    const body = dateMatchCurrent ? line.slice(dateMatchCurrent[1].length) : line;
+    const amountTokens = body.match(amountRegex);
+    if (amountTokens) {
+      // The first amount is the transaction; later ones are balance columns.
+      const amount = parseAmount(amountTokens[0]);
       if (isNaN(amount)) {
         previousLine = line;
         continue;
       }
-      // Determine description by removing amount
-      let description = line.replace(amountStr, "").trim();
+      let description = body;
+      for (const token of amountTokens) description = description.replace(token, " ");
+      description = description.replace(/\s+/g, " ").trim();
       // If description empty, try previous line
       if (!description && previousLine) description = previousLine.trim();
       // Find date: either in current line or previous line
       let date = "";
-      const dateMatchCurrent = line.match(dateRegex);
       if (dateMatchCurrent) {
         date = dateMatchCurrent[1];
-        // The date is its own column; keep it out of the description.
-        description = description.replace(dateRegex, "").trim() || description;
       } else {
         const dateMatchPrev = previousLine.match(dateRegex);
         if (dateMatchPrev) date = dateMatchPrev[1];

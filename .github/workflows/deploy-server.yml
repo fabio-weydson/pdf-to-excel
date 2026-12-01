@@ -48,6 +48,9 @@ jobs:
       - name: Check syntax
         run: for f in index.js controllers/*.js routes/*.js services/*.js; do node --check "$f"; done
 
+      - name: Run tests
+        run: npm test
+
       - name: Verify Cloudflare token
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
         working-directory: .
