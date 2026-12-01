@@ -444,6 +444,63 @@
           "a": "Data, descrição e valor de cada lançamento da fatura, prontos para filtrar e somar no Excel. Você também pode baixar em CSV, TXT ou OFX."
         }
       ]
+    },
+    "extrato_santander": {
+      "title": "Converter Extrato do Santander para Excel",
+      "description": "Transforme o extrato da conta Santander em PDF numa planilha Excel ou CSV, com data, descrição e valor de cada lançamento. Grátis e sem cadastro.",
+      "keywords": "extrato Santander, extrato Santander excel, extrato Santander pdf para excel, converter extrato Santander",
+      "faq": [
+        {
+          "q": "Como baixar o extrato do Santander em PDF?",
+          "a": "Acesse o extrato pelo app ou pelo site do Santander, procure a opção de exportar ou baixar em PDF e salve o arquivo. Depois envie o PDF aqui."
+        },
+        {
+          "q": "Posso converter o extrato do Santander para Excel?",
+          "a": "Sim. Envie o PDF, escolha Excel (.xlsx) e baixe a planilha com data, descrição e valor de cada lançamento. Também há CSV, TXT e OFX."
+        },
+        {
+          "q": "A conversão não encontrou as transações. O que fazer?",
+          "a": "Use o PDF original baixado do Santander, e não uma foto ou escaneamento. Confira também se a senha foi informada corretamente. Se o problema continuar, avise pelo formulário de feedback."
+        }
+      ]
+    },
+    "extrato_wise": {
+      "title": "Converter Extrato da Wise para Excel",
+      "description": "Transforme o extrato da sua conta Wise em PDF numa planilha Excel ou CSV, com data, descrição e valor de cada lançamento. Grátis e sem cadastro.",
+      "keywords": "extrato Wise, extrato Wise excel, extrato Wise pdf para excel, converter extrato Wise, Wise statement to Excel",
+      "faq": [
+        {
+          "q": "Como baixar o extrato da Wise em PDF?",
+          "a": "Abra o extrato no app ou no site da Wise, escolha o período e a opção de baixar em PDF. Depois envie o arquivo aqui."
+        },
+        {
+          "q": "O extrato da Wise em outra moeda funciona?",
+          "a": "O conversor lê o texto do PDF e reconhece símbolos como R$, US$, € e £. Se o extrato tiver lançamentos em mais de uma moeda, confira a coluna de valor antes de somar os totais."
+        },
+        {
+          "q": "A conversão não encontrou as transações. O que fazer?",
+          "a": "Use o PDF original baixado da Wise, e não uma foto ou escaneamento. Se o problema continuar, avise pelo formulário de feedback."
+        }
+      ]
+    },
+    "extrato_caixa": {
+      "title": "Converter Extrato da Caixa para Excel",
+      "description": "Transforme o extrato da Caixa em PDF numa planilha Excel ou CSV, com data, descrição e valor de cada lançamento. Grátis e sem cadastro.",
+      "keywords": "extrato Caixa, extrato Caixa excel, extrato Caixa pdf para excel, converter extrato Caixa, extrato Caixa Econômica Federal",
+      "faq": [
+        {
+          "q": "Como baixar o extrato da Caixa em PDF?",
+          "a": "Acesse o extrato pelo app ou pelo internet banking da Caixa, procure a opção de exportar ou baixar em PDF e salve o arquivo. Depois envie o PDF aqui."
+        },
+        {
+          "q": "Posso converter o extrato da Caixa para Excel?",
+          "a": "Sim. Envie o PDF, escolha Excel (.xlsx) e baixe a planilha com data, descrição e valor de cada lançamento. Também há CSV, TXT e OFX."
+        },
+        {
+          "q": "A conversão não encontrou as transações. O que fazer?",
+          "a": "Use o PDF original baixado da Caixa, e não uma foto ou escaneamento. Confira também se a senha foi informada corretamente. Se o problema continuar, avise pelo formulário de feedback."
+        }
+      ]
     }
   },
   "nav": {

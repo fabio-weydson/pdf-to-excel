@@ -55,6 +55,10 @@ const PAGES: PagePair[] = [
   { pt: "/fatura-santander-pdf-para-excel", en: "/en/fatura-santander-pdf-para-excel", seoKey: "fatura_santander", enIndexable: false, priority: 0.8 },
   { pt: "/fatura-bradesco-pdf-para-excel", en: "/en/fatura-bradesco-pdf-para-excel", seoKey: "fatura_bradesco", enIndexable: false, priority: 0.8 },
   { pt: "/fatura-itau-pdf-para-excel", en: "/en/fatura-itau-pdf-para-excel", seoKey: "fatura_itau", enIndexable: false, priority: 0.8 },
+  // New bank pages: Portuguese only, so no /en URL.
+  { pt: "/extrato-santander-para-excel", seoKey: "extrato_santander", priority: 0.8 },
+  { pt: "/extrato-wise-para-excel", seoKey: "extrato_wise", priority: 0.8 },
+  { pt: "/extrato-caixa-para-excel", seoKey: "extrato_caixa", priority: 0.8 },
   // "Coming soon" page: thin content, keep it out of the index until it ships.
   { pt: "/analisador-de-gastos", en: "/en/analisador-de-gastos", seoKey: "analisador_de_gastos", indexable: false, priority: 0.1 },
   { pt: "/politica-de-dados", en: "/en/politica-de-dados", seoKey: "privacy_policy", priority: 0.2, changefreq: "yearly" },

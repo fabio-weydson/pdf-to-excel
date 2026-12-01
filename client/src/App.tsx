@@ -38,6 +38,9 @@ const LANDING_SLUGS = [
   "fatura-santander-pdf-para-excel",
   "fatura-bradesco-pdf-para-excel",
   "fatura-itau-pdf-para-excel",
+  "extrato-santander-para-excel",
+  "extrato-wise-para-excel",
+  "extrato-caixa-para-excel",
 ];
 
 // Component to handle language synchronization from URL
