@@ -360,26 +360,26 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
       </p>
 
       {/* Prominent NFC-e CTA Card */}
-      <div className="w-full bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 my-8 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 border border-blue-800">
-        <div className="flex items-center gap-4 text-center sm:text-left">
-          <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-3xl shrink-0">
+      <div className="w-full rounded-2xl p-4 my-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6 border bg-gray-50 border-gray-200 text-gray-900 shadow-sm sm:bg-gradient-to-r sm:from-blue-900 sm:via-indigo-900 sm:to-slate-900 sm:text-white sm:rounded-3xl sm:p-8 sm:my-8 sm:shadow-xl sm:border-blue-800">
+        <div className="flex items-center gap-3 sm:gap-4 text-left">
+          <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-white sm:bg-white/10 flex items-center justify-center text-2xl sm:text-3xl shrink-0">
             🧾
           </div>
-          <div>
-            <div className="inline-block px-2.5 py-0.5 bg-blue-500/20 text-blue-200 text-[10px] font-bold rounded-full border border-blue-400/30 uppercase tracking-wider mb-1">
+          <div className="min-w-0">
+            <div className="hidden sm:inline-block px-2.5 py-0.5 bg-blue-500/20 text-blue-200 text-[10px] font-bold rounded-full border border-blue-400/30 uppercase tracking-wider mb-1">
               {t("nfce_card.badge")}
             </div>
-            <h3 className="text-xl font-black">
+            <h3 className="text-sm font-bold sm:text-xl sm:font-black">
               {t("nfce_card.title")}
             </h3>
-            <p className="text-xs text-blue-200 mt-1 max-w-lg">
+            <p className="text-xs text-gray-500 sm:text-blue-200 mt-0.5 sm:mt-1 sm:max-w-lg">
               {t("nfce_card.description")}
             </p>
           </div>
         </div>
         <Link
           to={localizedPath("/conversor-nota-fiscal", i18n.language === "en" ? "en" : "pt-BR")}
-          className="w-full sm:w-auto px-6 py-3.5 bg-white text-blue-900 font-bold text-xs rounded-2xl shadow-lg hover:bg-blue-50 transition-all text-center whitespace-nowrap active:scale-95"
+          className="w-full sm:w-auto px-4 py-2.5 sm:px-6 sm:py-3.5 bg-white text-blue-700 border border-gray-300 font-semibold sm:font-bold text-xs rounded-xl sm:rounded-2xl sm:border-transparent sm:text-blue-900 sm:shadow-lg hover:bg-blue-50 transition-all text-center whitespace-nowrap active:scale-95"
         >
           {t("nfce_card.cta")}
         </Link>
