@@ -79,13 +79,17 @@
   },
   "seo": {
     "default": {
-      "title": "Credit Card Bill and Bank Statement PDF to Excel Converter",
-      "description": "Upload your credit card bill or bank statement PDF (password-protected too) and download it as Excel, CSV, TXT or OFX.",
-      "keywords": "credit card bill to Excel, bill PDF to Excel, bank statement PDF to Excel, password protected PDF, OFX",
+      "title": "Bank Statement & Credit Card Bill PDF to Excel Converter",
+      "description": "Convert bank statements and credit card bills from PDF to Excel, CSV, TXT or OFX. Free, no sign-up, password-protected PDFs supported.",
+      "keywords": "bank statement converter, bank statement PDF to Excel, credit card statement converter, statement PDF to CSV, password protected PDF, OFX",
       "faq": [
         {
           "q": "Which files can I convert?",
-          "a": "PDF bank statements and credit card bills. You choose the output format: Excel (.xlsx), CSV or TXT."
+          "a": "PDF bank statements and credit card bills. You choose the output format: Excel (.xlsx), CSV, TXT or OFX."
+        },
+        {
+          "q": "Which banks and countries work?",
+          "a": "It was built for Brazilian banks and also reads common US and European formats: dates like 11/03/2026, 07.11.2026, Nov 7 or 2026-11-07, amounts in $, € or £, and debits with a minus sign or in parentheses. Statements that list withdrawals and deposits in separate columns without a sign may come out with every amount positive, so check the first file before relying on it."
         },
         {
           "q": "Can I convert several PDFs at once?",
@@ -102,13 +106,17 @@
       ]
     },
     "pdf_to_csv": {
-      "title": "Convert PDF to CSV Online - Free & Fast",
-      "description": "Easily convert your PDF files to CSV format. Perfect for importing data into spreadsheets and banking systems.",
-      "keywords": "PDF to CSV, convert PDF, CSV online, extract PDF data",
+      "title": "Bank Statement & Bill PDF to CSV Converter",
+      "description": "Convert bank statements and credit card bills from PDF to CSV. Free, no sign-up. Not for generic PDF tables or scanned documents.",
+      "keywords": "bank statement PDF to CSV, statement PDF to CSV, credit card bill PDF to CSV, pdf to csv",
       "faq": [
         {
           "q": "How do I convert PDF to CSV?",
           "a": "Upload the PDF, choose CSV and download the file. The CSV opens in Excel, Google Sheets and financial software."
+        },
+        {
+          "q": "Which banks and countries work?",
+          "a": "It was built for Brazilian banks and also reads common US and European formats: dates like 11/03/2026, 07.11.2026, Nov 7 or 2026-11-07, amounts in $, € or £, and debits with a minus sign or in parentheses. Statements that list withdrawals and deposits in separate columns without a sign may come out with every amount positive, so check the first file before relying on it."
         },
         {
           "q": "What is the difference between CSV and Excel?",
@@ -121,13 +129,17 @@
       ]
     },
     "pdf_to_excel": {
-      "title": "Convert PDF to Excel (XLSX) Online",
-      "description": "Transform your PDF documents into editable Excel spreadsheets (.xlsx) in seconds. Keep your data formatting intact.",
-      "keywords": "PDF to Excel, PDF to XLSX, convert PDF to spreadsheet, extract PDF to Excel",
+      "title": "Bank Statement & Bill PDF to Excel (XLSX) Converter",
+      "description": "Convert bank statements and credit card bills from PDF to editable Excel (.xlsx). Free. Not for generic PDF tables or scanned documents.",
+      "keywords": "bank statement PDF to Excel, statement PDF to XLSX, credit card bill PDF to Excel",
       "faq": [
         {
           "q": "How do I convert PDF to Excel?",
           "a": "Upload the PDF, choose XLSX and wait for the conversion. Then download the spreadsheet."
+        },
+        {
+          "q": "Which banks and countries work?",
+          "a": "It was built for Brazilian banks and also reads common US and European formats: dates like 11/03/2026, 07.11.2026, Nov 7 or 2026-11-07, amounts in $, € or £, and debits with a minus sign or in parentheses. Statements that list withdrawals and deposits in separate columns without a sign may come out with every amount positive, so check the first file before relying on it."
         },
         {
           "q": "Does the spreadsheet keep the data organized?",
@@ -140,13 +152,17 @@
       ]
     },
     "extrato_para_csv": {
-      "title": "Bank Statement PDF to CSV Converter",
-      "description": "Extract transactions from your bank statement PDF and save as CSV. Compatible with most banks and finance software.",
-      "keywords": "Statement to CSV, Bank PDF to CSV, extract transactions, finance CSV",
+      "title": "Bank Statement PDF to CSV Converter - Free",
+      "description": "Export the transactions in a bank statement PDF to CSV for spreadsheets and finance software. Password-protected PDFs work too. Free, no sign-up.",
+      "keywords": "bank statement to CSV, bank statement PDF to CSV, convert bank statement to CSV",
       "faq": [
         {
           "q": "How do I export a bank statement to CSV?",
           "a": "Upload the PDF and choose CSV. The file can be imported into spreadsheets and finance software."
+        },
+        {
+          "q": "Which banks and countries work?",
+          "a": "It was built for Brazilian banks and also reads common US and European formats: dates like 11/03/2026, 07.11.2026, Nov 7 or 2026-11-07, amounts in $, € or £, and debits with a minus sign or in parentheses. Statements that list withdrawals and deposits in separate columns without a sign may come out with every amount positive, so check the first file before relying on it."
         },
         {
           "q": "What information is in the CSV?",
@@ -159,13 +175,17 @@
       ]
     },
     "extrato_para_excel": {
-      "title": "Bank Statement PDF to Excel Converter",
-      "description": "Convert bank statements to Excel spreadsheets. Organize your personal or business finances with ease.",
-      "keywords": "Statement to Excel, Bank PDF to Excel, finance spreadsheet, organize expenses",
+      "title": "Bank Statement PDF to Excel Converter - Free",
+      "description": "Turn a bank statement PDF into an Excel spreadsheet with date, description and amount columns. Password-protected PDFs work too. Free, no sign-up.",
+      "keywords": "bank statement to Excel, bank statement PDF to Excel, convert bank statement to spreadsheet",
       "faq": [
         {
           "q": "How do I turn a bank statement into a spreadsheet?",
           "a": "Download the statement as PDF from your online banking, upload it here and choose Excel. You get the date, description and amount of each entry."
+        },
+        {
+          "q": "Which banks and countries work?",
+          "a": "It was built for Brazilian banks and also reads common US and European formats: dates like 11/03/2026, 07.11.2026, Nov 7 or 2026-11-07, amounts in $, € or £, and debits with a minus sign or in parentheses. Statements that list withdrawals and deposits in separate columns without a sign may come out with every amount positive, so check the first file before relying on it."
         },
         {
           "q": "Can I convert several PDFs at once?",
@@ -187,13 +207,17 @@
       "keywords": "Spending analysis, financial AI, artificial intelligence finance, track spending"
     },
     "fatura_para_csv": {
-      "title": "Convert Credit Card Statement PDF to CSV",
-      "description": "Quickly and securely convert your credit card statement PDF to CSV. Organize your expenses in spreadsheets easily.",
-      "keywords": "Statement to CSV, PDF statement, credit statement to CSV, expense tracking",
+      "title": "Credit Card Statement PDF to CSV Converter - Free",
+      "description": "Convert a credit card statement PDF to CSV for spreadsheets and finance software. Password-protected PDFs work too. Free, no sign-up.",
+      "keywords": "credit card statement to CSV, credit card bill PDF to CSV, credit card statement converter",
       "faq": [
         {
           "q": "How do I convert a credit card bill to CSV?",
           "a": "Upload the bill PDF, choose CSV and import the file into your spreadsheet or financial software."
+        },
+        {
+          "q": "Which banks and countries work?",
+          "a": "It was built for Brazilian banks and also reads common US and European formats: dates like 11/03/2026, 07.11.2026, Nov 7 or 2026-11-07, amounts in $, € or £, and debits with a minus sign or in parentheses. Statements that list withdrawals and deposits in separate columns without a sign may come out with every amount positive, so check the first file before relying on it."
         },
         {
           "q": "Can the CSV be imported into other systems?",
@@ -206,13 +230,17 @@
       ]
     },
     "fatura_para_excel": {
-      "title": "Convert Credit Card Statement PDF to Excel",
-      "description": "Transform credit card statements into Excel spreadsheets (.xlsx). Perfect for personal or business financial control.",
-      "keywords": "Statement to Excel, statement PDF to XLSX, extract bill data, credit card spreadsheet",
+      "title": "Credit Card Statement PDF to Excel Converter - Free",
+      "description": "Convert a credit card statement PDF to Excel, with installments detected. Password-protected PDFs work too. Free, no sign-up.",
+      "keywords": "credit card statement to Excel, credit card bill PDF to Excel, credit card statement converter",
       "faq": [
         {
           "q": "How do I convert a credit card bill to Excel?",
           "a": "Download the bill as PDF from the bank's app or website, upload it here and choose Excel."
+        },
+        {
+          "q": "Which banks and countries work?",
+          "a": "It was built for Brazilian banks and also reads common US and European formats: dates like 11/03/2026, 07.11.2026, Nov 7 or 2026-11-07, amounts in $, € or £, and debits with a minus sign or in parentheses. Statements that list withdrawals and deposits in separate columns without a sign may come out with every amount positive, so check the first file before relying on it."
         },
         {
           "q": "Can I convert several PDFs at once?",
@@ -229,13 +257,17 @@
       ]
     },
     "fatura_para_txt": {
-      "title": "Convert Credit Card Statement PDF to Text (TXT)",
-      "description": "Convert PDF credit card bills into simple text files. Fast, free, and completely secure.",
-      "keywords": "Statement to TXT, extract bill text, PDF to plain text, bill converter",
+      "title": "Credit Card Statement PDF to TXT Converter - Free",
+      "description": "Convert a credit card statement PDF to plain text: one entry per line with date, description and amount. Free, no sign-up.",
+      "keywords": "credit card statement to TXT, credit card bill PDF to text, statement PDF to TXT",
       "faq": [
         {
           "q": "How do I convert a credit card bill to TXT?",
           "a": "Upload the PDF and choose TXT. The file contains the entries as plain text."
+        },
+        {
+          "q": "Which banks and countries work?",
+          "a": "It was built for Brazilian banks and also reads common US and European formats: dates like 11/03/2026, 07.11.2026, Nov 7 or 2026-11-07, amounts in $, € or £, and debits with a minus sign or in parentheses. Statements that list withdrawals and deposits in separate columns without a sign may come out with every amount positive, so check the first file before relying on it."
         },
         {
           "q": "What is TXT useful for?",
@@ -243,18 +275,22 @@
         },
         {
           "q": "Does TXT keep the columns?",
-          "a": "Fields are placed on text lines. If you need columns, use CSV or Excel."
+          "a": "Yes. Date, description and amount are separated by tabs. When you paste the content into Excel or Google Sheets, each field lands in its own column."
         }
       ]
     },
     "pdf_with_password": {
-      "title": "Convert Password Protected PDF to Excel & CSV",
-      "description": "Have a password protected bank statement or bill PDF? Our converter supports encrypted files securely and privately.",
-      "keywords": "password protected PDF, convert encrypted PDF, extract locked PDF data, bank statement password",
+      "title": "Password-Protected Bank Statement PDF to Excel & CSV",
+      "description": "Convert password-protected bank statements and bills. The PDF is opened in your browser and the password never reaches our server.",
+      "keywords": "password protected bank statement PDF, encrypted statement PDF to Excel, bank statement password",
       "faq": [
         {
           "q": "How do I convert a password-protected PDF?",
           "a": "Upload the file, type the password in the field provided and choose the output format."
+        },
+        {
+          "q": "Which banks and countries work?",
+          "a": "It was built for Brazilian banks and also reads common US and European formats: dates like 11/03/2026, 07.11.2026, Nov 7 or 2026-11-07, amounts in $, € or £, and debits with a minus sign or in parentheses. Statements that list withdrawals and deposits in separate columns without a sign may come out with every amount positive, so check the first file before relying on it."
         },
         {
           "q": "Is the password stored?",
