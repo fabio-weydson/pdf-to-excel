@@ -1,4 +1,4 @@
-import { extractPdf, parseBankStatementStr } from "../services/pdfService.js";
+import { detectCurrency, extractPdf, parseBankStatementStr } from "../services/pdfService.js";
 import { classifyText, recordConversion } from "../services/metricsService.js";
 import {
   convertToCsv,
@@ -22,9 +22,10 @@ const CONTENT_TYPES = {
 /**
  * Builds the output file. With `groups` (batch), rows carry their source file:
  * a "file" column in CSV/TXT, one sheet per file plus "Todos" in XLSX.
+ * `locale` picks the CSV separators; `currency` (ISO code) labels the OFX.
  * Returns null for an unknown format.
  */
-const renderOutput = (format, transactions, groups, locale) => {
+export const renderOutput = (format, transactions, { groups, locale, currency } = {}) => {
   const extension = String(format || "").toLowerCase();
   if (!CONTENT_TYPES[extension]) return null;
   const rows = groups
@@ -46,7 +47,7 @@ const renderOutput = (format, transactions, groups, locale) => {
       );
       break;
     case "ofx":
-      buffer = Buffer.from(convertToOfx(transactions));
+      buffer = Buffer.from(convertToOfx(transactions, undefined, { currency }));
       break;
   }
   return { buffer, extension, contentType: CONTENT_TYPES[extension] };
@@ -99,7 +100,7 @@ const parsePdf = async (file, password) => {
   Object.assign(meta, classifyText(text));
   const transactions = parseBankStatementStr(text);
   if (transactions.length === 0) throw Object.assign(new Error("NO_TRANSACTIONS"), { meta });
-  return { transactions, meta };
+  return { transactions, meta, currency: detectCurrency(text) };
 };
 
 const outcomeOf = (error) =>
@@ -131,11 +132,11 @@ export const convertFile = async (c) => {
   try {
     // The original PDF is never stored: it is parsed in memory and discarded.
     const inputFileName = file.name || `file_${Date.now()}.pdf`;
-    const { transactions, meta } = await parsePdf(file, password);
+    const { transactions, meta, currency } = await parsePdf(file, password);
     console.log("Transactions count:", transactions.length);
     recordConversion(c, { ...meta, outcome: "ok", transactions: transactions.length, format });
 
-    const output = renderOutput(format, transactions, undefined, body["locale"]);
+    const output = renderOutput(format, transactions, { locale: body["locale"], currency });
     if (!output) return c.json({ error: t("invalid_format") }, 400);
 
     const stored = await storeOutput(c, supabase, inputFileName, output, userId);
@@ -210,8 +211,8 @@ export const convertBatch = async (c) => {
   for (const [i, file] of files.entries()) {
     const name = file.name || `arquivo_${i + 1}.pdf`;
     try {
-      const { transactions, meta } = await parsePdf(file, passwords[i]);
-      groups.push({ name, transactions });
+      const { transactions, meta, currency } = await parsePdf(file, passwords[i]);
+      groups.push({ name, transactions, currency });
       recordConversion(c, { ...meta, outcome: "ok", transactions: transactions.length, batch: true, format });
     } catch (error) {
       failed.push({ name, index: i, reason: FAILURE_REASONS[error.message] ?? "unreadable" });
@@ -225,7 +226,14 @@ export const convertBatch = async (c) => {
 
   try {
     const transactions = groups.flatMap((g) => g.transactions.map((tx) => ({ file: g.name, ...tx })));
-    const output = renderOutput(format, transactions, groups, [].concat(body["locale"] ?? [])[0]);
+    // One currency for the OFX: the files' own when they agree, else BRL.
+    const currencies = new Set(groups.map((g) => g.currency));
+    const currency = currencies.size === 1 ? [...currencies][0] : "BRL";
+    const output = renderOutput(format, transactions, {
+      groups,
+      locale: [].concat(body["locale"] ?? [])[0],
+      currency,
+    });
     const stored = await storeOutput(c, supabase, `lote_${groups.length}_arquivos`, output);
     return c.json({
       message: t("conversion_success") || "Conversion successful",

@@ -1,6 +1,6 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
-import { parseBankStatementStr } from "../services/pdfService.js";
+import { detectCurrency, parseBankStatementStr } from "../services/pdfService.js";
 
 // All statement text below is fictitious.
 const parse = (...lines) => parseBankStatementStr(lines.join("\n"));
@@ -125,4 +125,15 @@ describe("US and international statements", () => {
   test("US balance lines are skipped", () => {
     assert.deepEqual(parse("Beginning Balance $1,000.00", "Ending balance $2,345.67"), []);
   });
+});
+
+describe("detectCurrency", () => {
+  test("Brazilian real", () => assert.equal(detectCurrency("MERCADO R$ 89,90\nPADARIA R$ 12,00"), "BRL"));
+  test("US dollar", () => assert.equal(detectCurrency("AMAZON -$42.10\nPAYROLL $2,500.00"), "USD"));
+  test("US$ prefix", () => assert.equal(detectCurrency("COMPRA US$ 15.00"), "USD"));
+  test("euro", () => assert.equal(detectCurrency("CARREFOUR -€1.234,50"), "EUR"));
+  test("pound", () => assert.equal(detectCurrency("TESCO -£23.40"), "GBP"));
+  test("no symbol defaults to real", () => assert.equal(detectCurrency("05/11/2026 PIX 50,00"), "BRL"));
+  test("the most frequent symbol wins", () =>
+    assert.equal(detectCurrency("A $1.00\nB $2.00\nIOF R$ 0,38"), "USD"));
 });

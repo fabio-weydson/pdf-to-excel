@@ -74,6 +74,22 @@ const NON_TRANSACTION_RE = new RegExp(
   "i",
 );
 
+const CURRENCY_CODES = { "R$": "BRL", "US$": "USD", $: "USD", "€": "EUR", "£": "GBP" };
+
+/**
+ * The statement's currency, from the symbols printed next to amounts. The most
+ * frequent one wins; no symbol at all means a Brazilian statement (BRL).
+ */
+export const detectCurrency = (text) => {
+  const counts = {};
+  for (const [, symbol] of String(text ?? "").matchAll(/(R\$|US\$|\$|€|£)\s?-?\d/g)) {
+    const code = CURRENCY_CODES[symbol];
+    counts[code] = (counts[code] ?? 0) + 1;
+  }
+  const [best] = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  return best ? best[0] : "BRL";
+};
+
 /** "PARC 02/10", "PARCELA 2 DE 10" or a trailing "02/10" become "2/10". */
 export const detectInstallment = (description) => {
   const m =

@@ -50,3 +50,17 @@ describe("convertToOfx date order", () => {
     assert.deepEqual(postedDates(ofx), ["20261103"]);
   });
 });
+
+describe("convertToOfx currency", () => {
+  const tx = [{ date: "11/03/2026", description: "STARBUCKS", amount: -5.75 }];
+  test("defaults to Brazilian real in Portuguese", () => {
+    const ofx = convertToOfx(tx, NOW);
+    assert.match(ofx, /<CURDEF>BRL\n/);
+    assert.match(ofx, /<LANGUAGE>POR\n/);
+  });
+  test("uses the statement currency", () => {
+    const ofx = convertToOfx(tx, NOW, { currency: "USD" });
+    assert.match(ofx, /<CURDEF>USD\n/);
+    assert.match(ofx, /<LANGUAGE>ENG\n/);
+  });
+});

@@ -108,15 +108,6 @@ const sgmlEscape = (value) =>
 const ofxAmount = (value) => Number(value).toFixed(2);
 
 /**
- * Builds an OFX 1.0.2 (SGML) bank statement, readable by Quicken, GnuCash,
- * Money and most personal finance apps. The PDF does not carry the bank or
- * account identifiers, so BANKID/ACCTID are placeholders; importers ask the
- * user to map the account.
- *
- * Transactions without a parseable date inherit the previous date in the
- * statement, since OFX requires DTPOSTED on every entry.
- */
-/**
  * US statements print month/day. A statement is read that way only when some
  * date proves it (second number above 12) and none contradicts it; otherwise
  * day/month, the Brazilian order.
@@ -132,7 +123,19 @@ const isMonthFirst = (data) => {
   return monthFirst;
 };
 
-export const convertToOfx = (data, now = new Date()) => {
+/**
+ * Builds an OFX 1.0.2 (SGML) bank statement, readable by Quicken, GnuCash,
+ * Money and most personal finance apps. The PDF does not carry the bank or
+ * account identifiers, so BANKID/ACCTID are placeholders; importers ask the
+ * user to map the account.
+ *
+ * `currency` is the ISO code detected in the statement (detectCurrency in
+ * pdfService.js); BRL statements are labelled Portuguese, others English.
+ *
+ * Transactions without a parseable date inherit the previous date in the
+ * statement, since OFX requires DTPOSTED on every entry.
+ */
+export const convertToOfx = (data, now = new Date(), { currency = 'BRL' } = {}) => {
   const stamp = now.toISOString().replace(/[-:T]/g, '').slice(0, 14);
   const monthFirst = isMonthFirst(data);
   const dated = [];
@@ -182,13 +185,13 @@ export const convertToOfx = (data, now = new Date()) => {
     '<SIGNONMSGSRSV1><SONRS>',
     '<STATUS><CODE>0<SEVERITY>INFO</STATUS>',
     `<DTSERVER>${stamp}`,
-    '<LANGUAGE>POR',
+    `<LANGUAGE>${currency === 'BRL' ? 'POR' : 'ENG'}`,
     '</SONRS></SIGNONMSGSRSV1>',
     '<BANKMSGSRSV1><STMTTRNRS>',
     '<TRNUID>1',
     '<STATUS><CODE>0<SEVERITY>INFO</STATUS>',
     '<STMTRS>',
-    '<CURDEF>BRL',
+    `<CURDEF>${currency}`,
     '<BANKACCTFROM>',
     '<BANKID>0',
     '<ACCTID>0',
