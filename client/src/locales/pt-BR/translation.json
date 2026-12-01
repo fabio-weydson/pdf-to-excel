@@ -154,17 +154,25 @@
       ]
     },
     "extrato_para_csv": {
-      "title": "Converter Extrato Bancário PDF para CSV",
-      "description": "Extraia as transações do seu extrato bancário em PDF e salve em CSV. Compatível com a maioria dos bancos e softwares financeiros.",
-      "keywords": "Extrato para CSV, Extrato PDF, separar transações, bancário para CSV",
+      "title": "Extrato Bancário PDF para CSV: Converta Grátis Online",
+      "description": "Transforme o extrato do banco em PDF em CSV em segundos, grátis e sem cadastro. Abre no Excel e no Google Planilhas. Aceita PDF com senha.",
+      "keywords": "extrato para CSV, extrato bancário PDF para CSV, converter extrato em CSV, extrato CSV, exportar extrato CSV",
       "faq": [
         {
           "q": "Como exportar extrato bancário em CSV?",
-          "a": "Envie o PDF e escolha CSV. O arquivo pode ser importado em planilhas e em softwares de finanças."
+          "a": "Envie o PDF do extrato, confira se o formato de saída está em CSV e clique em converter. O arquivo pode ser importado em planilhas e em softwares de finanças."
         },
         {
           "q": "Quais informações vêm no CSV?",
           "a": "Data, descrição e valor de cada transação, uma por linha."
+        },
+        {
+          "q": "O CSV abre direto no Excel?",
+          "a": "Sim. No site em português, o CSV usa ponto e vírgula como separador e vírgula nos centavos, o padrão do Excel no Brasil. Os acentos aparecem corretamente."
+        },
+        {
+          "q": "Meu extrato tem senha. Consigo converter?",
+          "a": "Sim. Informe a senha no campo que aparece abaixo do nome do arquivo. O PDF é aberto no seu navegador, e a senha não é enviada ao nosso servidor."
         },
         {
           "q": "É seguro enviar meu extrato?",
@@ -243,13 +251,13 @@
       ]
     },
     "fatura_para_txt": {
-      "title": "Converter Fatura de Cartão PDF para Texto (TXT)",
-      "description": "Converta faturas de cartão PDF em arquivos de texto simples. Rápido, gratuito e totalmente seguro.",
-      "keywords": "Fatura para TXT, extrair texto fatura, PDF para texto, conversor fatura",
+      "title": "Fatura de Cartão PDF para TXT: Converta Grátis Online",
+      "description": "Converta a fatura do cartão de crédito em PDF para TXT, grátis e sem cadastro. Um lançamento por linha, com data, descrição e valor.",
+      "keywords": "fatura para TXT, fatura de cartão PDF para TXT, converter fatura em texto, PDF para TXT, extrair lançamentos da fatura",
       "faq": [
         {
           "q": "Como converter fatura de cartão para TXT?",
-          "a": "Envie o PDF e escolha TXT. O arquivo traz os lançamentos em texto simples."
+          "a": "Envie o PDF da fatura, confira se o formato de saída está em TXT e clique em converter. O arquivo traz um lançamento por linha."
         },
         {
           "q": "Para que serve o TXT?",
@@ -257,7 +265,11 @@
         },
         {
           "q": "O TXT mantém as colunas?",
-          "a": "Os campos ficam em linhas de texto. Se precisar de colunas, use CSV ou Excel."
+          "a": "Sim. Data, descrição e valor ficam separados por tabulação. Ao colar o conteúdo no Excel ou no Google Planilhas, cada campo cai na sua coluna."
+        },
+        {
+          "q": "A fatura tem senha. Consigo converter?",
+          "a": "Sim. Informe a senha no campo que aparece abaixo do nome do arquivo. O PDF é aberto no seu navegador, e a senha não é enviada ao nosso servidor."
         }
       ]
     },
