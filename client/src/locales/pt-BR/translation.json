@@ -81,13 +81,21 @@
   },
   "seo": {
     "default": {
-      "title": "Converter Fatura de Cartão e Extrato Bancário PDF para Excel",
-      "description": "Envie a fatura do cartão de crédito ou o extrato do banco em PDF (com ou sem senha) e baixe em Excel, CSV, TXT ou OFX.",
-      "keywords": "fatura de cartão para Excel, fatura PDF para Excel, extrato bancário PDF para Excel, PDF com senha, OFX",
+      "title": "Converter Extrato Bancário e Fatura PDF em Excel Grátis",
+      "description": "Converta extrato bancário e fatura de cartão em PDF para Excel, grátis e sem cadastro. Aceita PDF com senha e vários arquivos. Também CSV, TXT e OFX.",
+      "keywords": "converter extrato bancário PDF em Excel, extrato bancário PDF para Excel, converter extrato em Excel, fatura de cartão PDF para Excel, PDF com senha, OFX",
       "faq": [
         {
+          "q": "Como converter extrato bancário PDF em Excel?",
+          "a": "Envie o PDF do extrato, deixe o formato de saída em Excel e clique em converter. Em poucos segundos você baixa a planilha com data, descrição e valor de cada lançamento."
+        },
+        {
+          "q": "É grátis?",
+          "a": "Sim. A conversão é gratuita, sem cadastro e sem instalar programa."
+        },
+        {
           "q": "Quais arquivos posso converter?",
-          "a": "PDFs de extratos bancários e faturas de cartão de crédito. Você escolhe o formato de saída: Excel (.xlsx), CSV ou TXT."
+          "a": "PDFs de extratos bancários e faturas de cartão de crédito. Você escolhe o formato de saída: Excel (.xlsx), CSV, TXT ou OFX."
         },
         {
           "q": "Posso converter vários PDFs de uma vez?",
