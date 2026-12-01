@@ -126,7 +126,8 @@
           "q": "Some values look wrong. What should I do?",
           "a": "In CSV, the decimal separator depends on your program's settings. When importing, choose the separator your locale uses."
         }
-      ]
+      ],
+      "link": "PDF to CSV"
     },
     "pdf_to_excel": {
       "title": "Bank Statement & Bill PDF to Excel (XLSX) Converter",
@@ -149,7 +150,8 @@
           "q": "My PDF is password protected. Can I convert it?",
           "a": "Yes. Enter the password before converting. The file is opened in your browser, and the password is never sent to our server."
         }
-      ]
+      ],
+      "link": "PDF to Excel"
     },
     "extrato_para_csv": {
       "title": "Bank Statement PDF to CSV Converter - Free",
@@ -172,7 +174,8 @@
           "q": "Is it safe to upload my statement?",
           "a": "The original PDF is never kept, the converted file is automatically deleted about 1 hour after conversion, and you can delete it earlier with the delete button. If you prefer, test first with a document without sensitive data."
         }
-      ]
+      ],
+      "link": "Bank statement PDF to CSV"
     },
     "extrato_para_excel": {
       "title": "Bank Statement PDF to Excel Converter - Free",
@@ -199,7 +202,8 @@
           "q": "No transactions were found. What should I do?",
           "a": "Try the original PDF downloaded from online banking, not a photo or scan. Also check that you entered the password correctly."
         }
-      ]
+      ],
+      "link": "Bank statement PDF to Excel"
     },
     "analisador_de_gastos": {
       "title": "AI Spending Analyzer - Coming Soon",
@@ -227,7 +231,8 @@
           "q": "Do I need to enter the bill's password?",
           "a": "Only if the PDF is password protected. In that case, enter the password before converting."
         }
-      ]
+      ],
+      "link": "Credit card bill PDF to CSV"
     },
     "fatura_para_excel": {
       "title": "Credit Card Statement PDF to Excel Converter - Free",
@@ -254,7 +259,8 @@
           "q": "My bill is password protected. What should I do?",
           "a": "Enter the password before converting. If you don't know it, contact your bank."
         }
-      ]
+      ],
+      "link": "Credit card bill PDF to Excel"
     },
     "fatura_para_txt": {
       "title": "Credit Card Statement PDF to TXT Converter - Free",
@@ -277,7 +283,8 @@
           "q": "Does TXT keep the columns?",
           "a": "Yes. Date, description and amount are separated by tabs. When you paste the content into Excel or Google Sheets, each field lands in its own column."
         }
-      ]
+      ],
+      "link": "Credit card bill PDF to TXT"
     },
     "pdf_with_password": {
       "title": "Password-Protected Bank Statement PDF to Excel & CSV",
@@ -300,7 +307,8 @@
           "q": "I forgot the PDF password. Can I still convert it?",
           "a": "No, the converter needs the password to open the file. Contact the bank or issuer of the document to recover it."
         }
-      ]
+      ],
+      "link": "PDF with password"
     },
     "nfce": {
       "title": "NFC-e Receipt Converter to Excel, CSV and TXT",
@@ -376,5 +384,10 @@
       "no_transactions": "no transactions found",
       "unreadable": "unreadable file"
     }
+  },
+  "related": {
+    "heading": "Other converters",
+    "formats": "Other formats",
+    "banks": "By bank"
   }
 }

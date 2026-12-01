@@ -132,3 +132,70 @@ export function localizedPath(ptPath: string, lang: Lang): string {
   if (page?.en) return page.en;
   return ptPath === "/" ? "/en" : `/en${ptPath}`;
 }
+
+/**
+ * Internal links between landing pages, keyed by the Portuguese seoKey. Each
+ * page links to the same document type in other formats and to the banks
+ * that have their own page. Only pages that exist in the current language
+ * (and are indexable) are shown.
+ */
+export const RELATED: Record<string, { formats?: string[]; banks?: string[] }> = {
+  default: {
+    formats: ["extrato_para_excel", "extrato_para_csv", "fatura_para_excel", "pdf_com_senha", "nfce"],
+    banks: ["extrato_nubank", "extrato_itau", "extrato_santander", "fatura_santander", "fatura_itau"],
+  },
+  extrato_para_excel: {
+    formats: ["extrato_para_csv", "fatura_para_excel", "pdf_com_senha", "nfce"],
+    banks: ["extrato_nubank", "extrato_itau", "extrato_bradesco", "extrato_banco_do_brasil", "extrato_santander", "extrato_wise", "extrato_caixa"],
+  },
+  extrato_para_csv: {
+    formats: ["extrato_para_excel", "fatura_para_csv", "pdf_to_csv", "pdf_com_senha"],
+    banks: ["extrato_nubank", "extrato_itau", "extrato_bradesco", "extrato_banco_do_brasil", "extrato_santander", "extrato_wise", "extrato_caixa"],
+  },
+  fatura_para_excel: {
+    formats: ["fatura_para_csv", "fatura_para_txt", "extrato_para_excel", "pdf_com_senha"],
+    banks: ["fatura_santander", "fatura_bradesco", "fatura_itau"],
+  },
+  fatura_para_csv: {
+    formats: ["fatura_para_excel", "fatura_para_txt", "pdf_to_csv", "pdf_com_senha"],
+    banks: ["fatura_santander", "fatura_bradesco", "fatura_itau"],
+  },
+  fatura_para_txt: {
+    formats: ["fatura_para_excel", "fatura_para_csv", "pdf_com_senha"],
+    banks: ["fatura_santander", "fatura_bradesco", "fatura_itau"],
+  },
+  pdf_to_excel: {
+    formats: ["pdf_to_csv", "extrato_para_excel", "fatura_para_excel", "pdf_com_senha"],
+    banks: ["extrato_nubank", "extrato_itau", "extrato_bradesco"],
+  },
+  pdf_to_csv: {
+    formats: ["pdf_to_excel", "extrato_para_csv", "fatura_para_csv", "pdf_com_senha"],
+    banks: ["extrato_nubank", "extrato_itau", "extrato_bradesco"],
+  },
+  pdf_com_senha: {
+    formats: ["pdf_to_excel", "extrato_para_excel", "fatura_para_excel"],
+    banks: ["extrato_nubank", "extrato_itau", "fatura_santander", "fatura_itau"],
+  },
+  extrato_nubank: { formats: ["extrato_para_excel", "extrato_para_csv", "pdf_com_senha"], banks: ["extrato_itau", "extrato_bradesco", "extrato_santander"] },
+  extrato_itau: { formats: ["extrato_para_excel", "extrato_para_csv", "pdf_com_senha"], banks: ["fatura_itau", "extrato_nubank", "extrato_bradesco", "extrato_banco_do_brasil"] },
+  extrato_bradesco: { formats: ["extrato_para_excel", "extrato_para_csv", "pdf_com_senha"], banks: ["fatura_bradesco", "extrato_nubank", "extrato_itau", "extrato_banco_do_brasil"] },
+  extrato_banco_do_brasil: { formats: ["extrato_para_excel", "extrato_para_csv", "pdf_com_senha"], banks: ["extrato_itau", "extrato_bradesco", "extrato_caixa"] },
+  extrato_santander: { formats: ["extrato_para_excel", "extrato_para_csv", "pdf_com_senha"], banks: ["fatura_santander", "extrato_itau", "extrato_nubank"] },
+  extrato_wise: { formats: ["extrato_para_excel", "extrato_para_csv", "pdf_com_senha"], banks: ["extrato_nubank", "extrato_santander"] },
+  extrato_caixa: { formats: ["extrato_para_excel", "extrato_para_csv", "pdf_com_senha"], banks: ["extrato_banco_do_brasil", "extrato_itau", "extrato_bradesco"] },
+  fatura_santander: { formats: ["fatura_para_excel", "fatura_para_csv", "pdf_com_senha"], banks: ["extrato_santander", "fatura_itau", "fatura_bradesco"] },
+  fatura_bradesco: { formats: ["fatura_para_excel", "fatura_para_csv", "pdf_com_senha"], banks: ["extrato_bradesco", "fatura_santander", "fatura_itau"] },
+  fatura_itau: { formats: ["fatura_para_excel", "fatura_para_csv", "pdf_com_senha"], banks: ["extrato_itau", "fatura_santander", "fatura_bradesco"] },
+};
+
+/**
+ * The route for a Portuguese seoKey in the given language, or undefined when
+ * that page does not exist in the language or is not indexable.
+ */
+export function routeForKey(ptSeoKey: string, lang: Lang): SeoRoute | undefined {
+  const pair = PAGES.find((p) => p.seoKey === ptSeoKey);
+  if (!pair) return undefined;
+  const path = lang === "en" ? pair.en : pair.pt;
+  if (!path) return undefined;
+  return SEO_ROUTES.find((r) => r.path === path && r.indexable);
+}

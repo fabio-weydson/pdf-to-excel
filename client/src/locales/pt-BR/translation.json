@@ -140,7 +140,8 @@
           "q": "Alguns valores ficaram com formato estranho. O que fazer?",
           "a": "Em CSV, o separador decimal depende da configuração do programa. Ao importar, escolha o mesmo separador usado no seu idioma."
         }
-      ]
+      ],
+      "link": "PDF para CSV"
     },
     "pdf_to_excel": {
       "title": "Converter PDF para Excel (XLSX) Online",
@@ -159,7 +160,8 @@
           "q": "Meu PDF tem senha. Consigo converter?",
           "a": "Sim. Informe a senha antes de converter. O arquivo é aberto no seu navegador, e a senha não é enviada ao nosso servidor."
         }
-      ]
+      ],
+      "link": "PDF para Excel"
     },
     "extrato_para_csv": {
       "title": "Extrato Bancário PDF para CSV: Converta Grátis Online",
@@ -186,7 +188,8 @@
           "q": "É seguro enviar meu extrato?",
           "a": "O PDF original não é guardado, o arquivo convertido é apagado automaticamente cerca de 1 hora após a conversão, e você pode apagá-lo antes pelo botão de exclusão. Se preferir, teste primeiro com um documento sem dados sensíveis."
         }
-      ]
+      ],
+      "link": "Extrato PDF para CSV"
     },
     "extrato_para_excel": {
       "title": "Converter Extrato Bancário PDF para Excel",
@@ -209,7 +212,8 @@
           "q": "A conversão não encontrou as transações. O que fazer?",
           "a": "Tente o PDF original baixado do internet banking, em vez de foto ou escaneamento. Confira também se a senha foi informada corretamente."
         }
-      ]
+      ],
+      "link": "Extrato PDF para Excel"
     },
     "analisador_de_gastos": {
       "title": "Analisador de Gastos com IA - Em Breve",
@@ -233,7 +237,8 @@
           "q": "Preciso informar a senha da fatura?",
           "a": "Só se o PDF estiver protegido por senha. Nesse caso, informe a senha antes de converter."
         }
-      ]
+      ],
+      "link": "Fatura PDF para CSV"
     },
     "fatura_para_excel": {
       "title": "Converter Fatura de Cartão PDF para Excel",
@@ -256,7 +261,8 @@
           "q": "Minha fatura tem senha. O que devo fazer?",
           "a": "Informe a senha antes de converter. Se não souber a senha, consulte o seu banco."
         }
-      ]
+      ],
+      "link": "Fatura PDF para Excel"
     },
     "fatura_para_txt": {
       "title": "Fatura de Cartão PDF para TXT: Converta Grátis Online",
@@ -279,7 +285,8 @@
           "q": "A fatura tem senha. Consigo converter?",
           "a": "Sim. Informe a senha no campo que aparece abaixo do nome do arquivo. O PDF é aberto no seu navegador, e a senha não é enviada ao nosso servidor."
         }
-      ]
+      ],
+      "link": "Fatura PDF para TXT"
     },
     "pdf_com_senha": {
       "title": "Converter PDF com Senha para Excel e CSV",
@@ -298,11 +305,13 @@
           "q": "Esqueci a senha do PDF. Dá para converter?",
           "a": "Não, o conversor precisa da senha para abrir o arquivo. Consulte o banco ou o emissor do documento para recuperá-la."
         }
-      ]
+      ],
+      "link": "PDF com senha"
     },
     "nfce": {
       "title": "Conversor de Nota Fiscal NFC-e para Excel, CSV e TXT",
-      "description": "Escaneie o QR Code ou digite a chave de 44 dígitos do cupom fiscal (NFC-e) e exporte os itens para Excel, CSV ou TXT. Grátis e sem cadastro."
+      "description": "Escaneie o QR Code ou digite a chave de 44 dígitos do cupom fiscal (NFC-e) e exporte os itens para Excel, CSV ou TXT. Grátis e sem cadastro.",
+      "link": "Nota fiscal NFC-e"
     },
     "privacy_policy": {
       "title": "Política de Privacidade e Dados",
@@ -333,7 +342,8 @@
           "q": "Posso converter vários PDFs do Nubank de uma vez?",
           "a": "Sim. Envie até 10 PDFs de uma vez e receba um só arquivo: no Excel, uma aba para cada PDF e uma aba \"Todos\" com todos os lançamentos e o nome do arquivo de origem."
         }
-      ]
+      ],
+      "link": "Extrato do Nubank"
     },
     "extrato_itau": {
       "title": "Converter Extrato do Itaú para Excel",
@@ -356,7 +366,8 @@
           "q": "Posso converter vários PDFs do Itaú de uma vez?",
           "a": "Sim. Envie até 10 PDFs de uma vez e receba um só arquivo: no Excel, uma aba para cada PDF e uma aba \"Todos\" com todos os lançamentos e o nome do arquivo de origem."
         }
-      ]
+      ],
+      "link": "Extrato do Itaú"
     },
     "extrato_bradesco": {
       "title": "Converter Extrato do Bradesco para Excel",
@@ -379,7 +390,8 @@
           "q": "Posso converter vários PDFs do Bradesco de uma vez?",
           "a": "Sim. Envie até 10 PDFs de uma vez e receba um só arquivo: no Excel, uma aba para cada PDF e uma aba \"Todos\" com todos os lançamentos e o nome do arquivo de origem."
         }
-      ]
+      ],
+      "link": "Extrato do Bradesco"
     },
     "extrato_banco_do_brasil": {
       "title": "Converter Extrato do Banco do Brasil para Excel",
@@ -402,7 +414,8 @@
           "q": "Posso converter vários PDFs do Banco do Brasil de uma vez?",
           "a": "Sim. Envie até 10 PDFs de uma vez e receba um só arquivo: no Excel, uma aba para cada PDF e uma aba \"Todos\" com todos os lançamentos e o nome do arquivo de origem."
         }
-      ]
+      ],
+      "link": "Extrato do Banco do Brasil"
     },
     "fatura_santander": {
       "title": "Converter Fatura do Cartão Santander PDF para Excel",
@@ -425,7 +438,8 @@
           "q": "Posso converter vários PDFs do Santander de uma vez?",
           "a": "Sim. Envie até 10 PDFs de uma vez e receba um só arquivo: no Excel, uma aba para cada PDF e uma aba \"Todos\" com todos os lançamentos e o nome do arquivo de origem."
         }
-      ]
+      ],
+      "link": "Fatura do Santander"
     },
     "fatura_bradesco": {
       "title": "Converter Fatura do Cartão Bradesco PDF para Excel",
@@ -448,7 +462,8 @@
           "q": "Posso converter vários PDFs do Bradesco de uma vez?",
           "a": "Sim. Envie até 10 PDFs de uma vez e receba um só arquivo: no Excel, uma aba para cada PDF e uma aba \"Todos\" com todos os lançamentos e o nome do arquivo de origem."
         }
-      ]
+      ],
+      "link": "Fatura do Bradesco"
     },
     "fatura_itau": {
       "title": "Converter Fatura do Cartão Itaú PDF para Excel",
@@ -471,7 +486,8 @@
           "q": "Posso converter vários PDFs do Itaú de uma vez?",
           "a": "Sim. Envie até 10 PDFs de uma vez e receba um só arquivo: no Excel, uma aba para cada PDF e uma aba \"Todos\" com todos os lançamentos e o nome do arquivo de origem."
         }
-      ]
+      ],
+      "link": "Fatura do Itaú"
     },
     "extrato_santander": {
       "title": "Converter Extrato do Santander para Excel",
@@ -490,7 +506,8 @@
           "q": "A conversão não encontrou as transações. O que fazer?",
           "a": "Use o PDF original baixado do Santander, e não uma foto ou escaneamento. Confira também se a senha foi informada corretamente. Se o problema continuar, avise pelo formulário de feedback."
         }
-      ]
+      ],
+      "link": "Extrato do Santander"
     },
     "extrato_wise": {
       "title": "Converter Extrato da Wise para Excel",
@@ -509,7 +526,8 @@
           "q": "A conversão não encontrou as transações. O que fazer?",
           "a": "Use o PDF original baixado da Wise, e não uma foto ou escaneamento. Se o problema continuar, avise pelo formulário de feedback."
         }
-      ]
+      ],
+      "link": "Extrato da Wise"
     },
     "extrato_caixa": {
       "title": "Converter Extrato da Caixa para Excel",
@@ -528,7 +546,8 @@
           "q": "A conversão não encontrou as transações. O que fazer?",
           "a": "Use o PDF original baixado da Caixa, e não uma foto ou escaneamento. Confira também se a senha foi informada corretamente. Se o problema continuar, avise pelo formulário de feedback."
         }
-      ]
+      ],
+      "link": "Extrato da Caixa"
     }
   },
   "nav": {
@@ -592,5 +611,10 @@
       "no_transactions": "nenhuma transação encontrada",
       "unreadable": "arquivo ilegível"
     }
+  },
+  "related": {
+    "heading": "Outros conversores",
+    "formats": "Outros formatos",
+    "banks": "Por banco"
   }
 }

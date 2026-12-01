@@ -11,6 +11,7 @@ import { CookieBanner } from "./components/CookieBanner";
 import { DeletionControl } from "./components/DeletionControl";
 import { LgpdBadge } from "./components/LgpdBadge";
 import { Faq } from "./components/Faq";
+import { RelatedLinks } from "./components/RelatedLinks";
 import { TestimonialForm } from "./components/TestimonialForm";
 import { FeedbackWidget } from "./components/FeedbackWidget";
 import { NFCeConverterPage } from "./pages/NFCeConverterPage";
@@ -499,6 +500,8 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
       )}
 
       <Faq seoKey={seoKey} />
+
+      <RelatedLinks seoKey={seoKey} />
 
       <div className="max-w-4xl w-full mx-auto mt-8 flex justify-center">
         <LgpdBadge />
