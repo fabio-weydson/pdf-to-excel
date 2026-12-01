@@ -220,7 +220,7 @@ export const FileUpload = ({
               {items.map((item) => (
                 <li key={item.id} className="text-sm border border-gray-100 rounded-lg p-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-green-700">
+                    <span className="truncate text-green-700" data-hj-suppress data-clarity-mask="True">
                       {item.encrypted ? "🔒 " : ""}
                       {item.file.name}
                     </span>
@@ -235,6 +235,8 @@ export const FileUpload = ({
                   {item.encrypted && (
                     <input
                       type="password"
+                      data-hj-suppress
+                      data-clarity-mask="True"
                       value={item.password}
                       onChange={(e) => setPassword(item.id, e.target.value)}
                       placeholder={t("batch.password_for", { name: item.file.name })}

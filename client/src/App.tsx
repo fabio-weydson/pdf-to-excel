@@ -10,8 +10,6 @@ import { FileUpload } from "./components/FileUpload";
 import { CookieBanner } from "./components/CookieBanner";
 import { DeletionControl } from "./components/DeletionControl";
 import { LgpdBadge } from "./components/LgpdBadge";
-import { LiveStats } from "./components/LiveStats";
-import { Testimonials } from "./components/Testimonials";
 import { Faq } from "./components/Faq";
 import { TestimonialForm } from "./components/TestimonialForm";
 import { FeedbackWidget } from "./components/FeedbackWidget";
@@ -361,8 +359,6 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
         {t(`seo.${seoKey}.description`)}
       </p>
 
-      <LiveStats />
-
       {/* Prominent NFC-e CTA Card */}
       <div className="w-full bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 my-8 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 border border-blue-800">
         <div className="flex items-center gap-4 text-center sm:text-left">
@@ -418,7 +414,11 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
           </div>
 
           {lastResult.transactions && lastResult.transactions.length > 0 && (
-            <div className="overflow-hidden border border-gray-100 rounded-xl shadow-sm overflow-y-auto max-h-[400px]">
+            <div
+              className="overflow-hidden border border-gray-100 rounded-xl shadow-sm overflow-y-auto max-h-[400px]"
+              data-hj-suppress
+              data-clarity-mask="True"
+            >
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-gray-200">
                   <thead className="bg-gray-50">
@@ -486,8 +486,6 @@ function Home({ setLastResult, lastResult, handleUploadStart, seoKey }: any) {
       )}
 
       <Faq seoKey={seoKey} />
-
-      <Testimonials />
 
       <div className="max-w-4xl w-full mx-auto mt-8 flex justify-center">
         <LgpdBadge />
